@@ -351,6 +351,60 @@
     font-size: 13px;
   }
   
+  
+  #chatBox.collapsed #chatLog, #chatBox.collapsed #chatInputRow { display: none; }
+  .chat-toggle-btn {
+    background: rgba(255,255,255,0.22);
+    border: 1px solid rgba(255,255,255,0.5);
+    color: #fff;
+    border-radius: 3px;
+    padding: 0 6px;
+    font-size: 10px;
+    cursor: pointer;
+    margin-left: 6px;
+  }
+  #bossBanner {
+    position: fixed;
+    top: max(8px, env(safe-area-inset-top));
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(90deg, rgba(127,29,29,0.92), rgba(180,83,9,0.92), rgba(127,29,29,0.92));
+    color: #fef08a;
+    border: 1.5px solid #fbbf24;
+    border-radius: 999px;
+    padding: 4px 14px;
+    font-size: 11px;
+    font-weight: 700;
+    z-index: 21;
+    display: none;
+    white-space: nowrap;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.45);
+  }
+
+  
+  .stat-detail-box {
+    margin-top: 8px;
+    background: #fff;
+    border: 1px solid #94a3b8;
+    border-radius: 5px;
+    padding: 7px 8px;
+    font-size: 11.5px;
+    line-height: 1.5;
+    color: #0f172a;
+  }
+  .stat-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 4px 10px;
+    margin-top: 4px;
+  }
+  .stat-detail-item {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px dotted #e2e8f0;
+    padding: 1px 0;
+  }
+
   .equip-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-bottom: 8px; }
   .equip-slot {
     background: #fff;
@@ -492,6 +546,7 @@
   </div>
 </div>
 
+<div id="bossBanner">👑 Map Boss Active</div>
 <div id="hudBasic" class="ro-window" style="display:none;">
   <div class="ro-titlebar">
     <span id="hudName">Player</span>
@@ -603,6 +658,13 @@
     <div class="stat-row"><span>VIT (เลือดสูงสุด)</span><div><b id="stVit">5</b> <button class="ro-btn" style="padding:3px 10px;" onclick="addStat('vit')">+</button></div></div>
     <div class="stat-row"><span>INT (พลังเวท/SP)</span><div><b id="stInt">5</b> <button class="ro-btn" style="padding:3px 10px;" onclick="addStat('int')">+</button></div></div>
     <div class="stat-row"><span>DEX (แม่นยำ/ธนู)</span><div><b id="stDex">5</b> <button class="ro-btn" style="padding:3px 10px;" onclick="addStat('dex')">+</button></div></div>
+    <div class="stat-detail-box" id="statDetailBox">
+      <div style="font-weight:700; color:#1e3a8a; display:flex; justify-content:space-between;">
+        <span>📊 Status Detail</span>
+        <span id="sdClassTitle" style="color:#475569;">Novice</span>
+      </div>
+      <div class="stat-detail-grid" id="statDetailGrid"></div>
+    </div>
   </div>
 </div>
 
@@ -677,6 +739,10 @@
 </div>
 
 <div id="chatBox" class="ro-window" style="display:none;">
+  <div class="ro-titlebar" style="padding:3px 8px;">
+    <span>💬 Chat</span>
+    <button type="button" class="chat-toggle-btn" id="btnToggleChat" onclick="toggleChatCollapse()">ซ่อน/แสดง</button>
+  </div>
   <div id="chatLog"></div>
   <div id="chatInputRow">
     <input id="chatInput" type="text" maxlength="80" placeholder="พิมพ์แชทกับเพื่อน..." />
@@ -734,6 +800,110 @@ const JOBS = {
 };
 
 // Diverse Monster Roster up to Lv.99 (Tier 1..4 + Mini/MVP Bosses)
+
+const CLASS_ADVANCEMENT = {
+  Novice: {
+    t1: 'Novice',
+    t2: 'Super Novice',
+    t3: 'Royal Novice',
+    t2Bonus: { atk: 18, def: 12, hp: 180, sp: 80, mult: 1.12 },
+    t3Bonus: { atk: 42, def: 28, hp: 420, sp: 180, mult: 1.28 }
+  },
+  Swordsman: {
+    t1: 'Swordsman',
+    t2: 'Knight',
+    t3: 'Lord Knight',
+    t2Bonus: { atk: 28, def: 22, hp: 280, sp: 60, mult: 1.18 },
+    t3Bonus: { atk: 65, def: 48, hp: 650, sp: 140, mult: 1.38 }
+  },
+  Mage: {
+    t1: 'Mage',
+    t2: 'Wizard',
+    t3: 'High Wizard',
+    t2Bonus: { atk: 32, def: 10, hp: 140, sp: 190, mult: 1.22 },
+    t3Bonus: { atk: 74, def: 24, hp: 320, sp: 420, mult: 1.44 }
+  },
+  Archer: {
+    t1: 'Archer',
+    t2: 'Hunter',
+    t3: 'Sniper',
+    t2Bonus: { atk: 30, def: 14, hp: 170, sp: 110, mult: 1.20 },
+    t3Bonus: { atk: 70, def: 32, hp: 390, sp: 240, mult: 1.40 }
+  }
+};
+
+const STARTER_WEAPONS = {
+  Novice:    { id: 'eq_wp_novice', name: 'Novice Knife', icon: '🗡️', slot: 'weapon', grade: 'Normal', count: 1, atk: 10, def: 0, hp: 0, sp: 0, desc: 'อาวุธประจำอาชีพ ATK +10' },
+  Swordsman: { id: 'eq_wp_sword',  name: 'Broad Sword',  icon: '⚔️', slot: 'weapon', grade: 'Normal', count: 1, atk: 14, def: 0, hp: 0, sp: 0, desc: 'อาวุธประจำอาชีพ ATK +14' },
+  Mage:      { id: 'eq_wp_staff',  name: 'Oak Staff',    icon: '🪄', slot: 'weapon', grade: 'Normal', count: 1, atk: 13, def: 0, hp: 0, sp: 25, desc: 'อาวุธประจำอาชีพ ATK +13, SP +25' },
+  Archer:    { id: 'eq_wp_bow',    name: 'Hunter Bow',   icon: '🏹', slot: 'weapon', grade: 'Normal', count: 1, atk: 14, def: 0, hp: 0, sp: 0, desc: 'อาวุธประจำอาชีพ ATK +14' }
+};
+
+function getCurrentClassTitle() {
+  const cfg = CLASS_ADVANCEMENT[player.job] || CLASS_ADVANCEMENT.Novice;
+  if (player.lv >= 65) return cfg.t3;
+  if (player.lv >= 30) return cfg.t2;
+  return cfg.t1;
+}
+
+function getClassAdvancementBonus() {
+  const cfg = CLASS_ADVANCEMENT[player.job] || CLASS_ADVANCEMENT.Novice;
+  if (player.lv >= 65) return cfg.t3Bonus;
+  if (player.lv >= 30) return cfg.t2Bonus;
+  return { atk: 0, def: 0, hp: 0, sp: 0, mult: 1.0 };
+}
+
+function checkClassAdvancement(prevLv) {
+  const cfg = CLASS_ADVANCEMENT[player.job] || CLASS_ADVANCEMENT.Novice;
+  if (prevLv < 30 && player.lv >= 30) {
+    addChat('เปลี่ยนคลาส!', `🎉 เปลี่ยนคลาสเป็น ${cfg.t2} แล้ว! (Lv.30)`, 'chat-drop');
+    appendActivityLog('JOB_CHANGE', `เปลี่ยนคลาสเป็น ${cfg.t2} ที่ Lv.30`);
+    spawnFloatingText(player.x, player.y - 72, `CLASS UP: ${cfg.t2}!`, '#60a5fa', 18);
+  }
+  if (prevLv < 65 && player.lv >= 65) {
+    addChat('เปลี่ยนคลาส!', `🔥 เปลี่ยนคลาสขั้นสูงเป็น ${cfg.t3} แล้ว! (Lv.65)`, 'chat-drop');
+    appendActivityLog('JOB_CHANGE', `เปลี่ยนคลาสเป็น ${cfg.t3} ที่ Lv.65`);
+    spawnFloatingText(player.x, player.y - 72, `MASTER CLASS: ${cfg.t3}!`, '#fb923c', 20);
+  }
+}
+
+const ZONE_BOSS_CONFIG = {
+  t1: { name: 'Golden Poring King', lv: 21, tier: 't1', hp: 3800, atk: 120, def: 45, exp: 950, zeny: 750, color: '#facc15', size: 40, speed: 78, boss: true, mapBoss: true, skillName: 'Slime Slam', card: 'Golden Poring King Card' },
+  t2: { name: 'Pharaoh Guard', lv: 46, tier: 't2', hp: 14500, atk: 340, def: 130, exp: 3200, zeny: 2400, color: '#d97706', size: 42, speed: 84, boss: true, mapBoss: true, skillName: 'Sand Quake', card: 'Pharaoh Guard Card' },
+  t3: { name: 'Moonlight Fox Lord', lv: 73, tier: 't3', hp: 42000, atk: 760, def: 280, exp: 9200, zeny: 6400, color: '#f97316', size: 44, speed: 96, boss: true, mapBoss: true, skillName: 'Spirit Bolt', card: 'Moonlight Fox Lord Card' },
+  t4: { name: 'Lord of Death', lv: 99, tier: 't4', hp: 115000, atk: 1650, def: 560, exp: 24000, zeny: 16500, color: '#1e1b4b', size: 48, speed: 102, boss: true, mapBoss: true, skillName: 'Soul Burst', card: 'Lord of Death Card' }
+};
+
+const MONSTER_SKILLS = {
+  'Poring': { name: 'Jelly Bounce', cd: 6.5, mult: 1.4, fx: 'ring', color: '#f472b6' },
+  'Lunatic': { name: 'Quick Hop', cd: 5.5, mult: 1.5, fx: 'slash', color: '#e2e8f0' },
+  'Fabre': { name: 'Spit', cd: 6.0, mult: 1.5, fx: 'ring', color: '#84cc16' },
+  'Rocker': { name: 'Sonic Chirp', cd: 6.0, mult: 1.6, fx: 'ring', color: '#facc15' },
+  'Drops': { name: 'Acid Splash', cd: 5.8, mult: 1.65, fx: 'nova', color: '#fb923c' },
+  'Muka': { name: 'Thorn Shot', cd: 6.2, mult: 1.7, fx: 'volley', color: '#22c55e' },
+  'Sandman': { name: 'Dust Storm', cd: 5.5, mult: 1.75, fx: 'storm', color: '#fde68a' },
+  'Orc Warrior': { name: 'Cleave', cd: 5.0, mult: 1.85, fx: 'slash', color: '#ef4444' },
+  'Nine Tail': { name: 'Fox Flame', cd: 4.8, mult: 1.9, fx: 'fireball', color: '#f97316' },
+  'Raydric': { name: 'Dark Pierce', cd: 4.8, mult: 2.0, fx: 'slash', color: '#a855f7' },
+  'Baphomet Jr.': { name: 'Horn Charge', cd: 4.5, mult: 2.05, fx: 'nova', color: '#fbbf24' },
+  'Dark Priest': { name: 'Shadow Bolt', cd: 4.5, mult: 2.1, fx: 'frost', color: '#c084fc' },
+  'Archangeling': { name: 'Judgment', cd: 4.2, mult: 2.25, fx: 'storm', color: '#7dd3fc' },
+  'Golden Poring King': { name: 'Slime Slam', cd: 4.2, mult: 2.3, fx: 'nova', color: '#facc15' },
+  'Pharaoh Guard': { name: 'Sand Quake', cd: 4.0, mult: 2.35, fx: 'storm', color: '#f59e0b' },
+  'Moonlight Fox Lord': { name: 'Spirit Bolt', cd: 3.8, mult: 2.4, fx: 'fireball', color: '#fb923c' },
+  'Lord of Death': { name: 'Soul Burst', cd: 3.6, mult: 2.6, fx: 'nova', color: '#a855f7' }
+};
+
+function getMonsterStats(t) {
+  const lvScale = 1 + (t.lv - 1) * 0.032;
+  const def = t.def ?? Math.round(t.lv * (t.boss ? 5.2 : 2.1));
+  return {
+    hp: Math.round(t.hp * lvScale),
+    atk: Math.round(t.atk * (1 + (t.lv - 1) * 0.018)),
+    def
+  };
+}
+
 const MONSTER_TYPES = [
   { name: 'Poring', lv: 1, tier: 't1', hp: 70, atk: 6, exp: 20, zeny: 18, color: '#f472b6', size: 21, speed: 55, card: 'Poring Card' },
   { name: 'Lunatic', lv: 6, tier: 't1', hp: 125, atk: 12, exp: 38, zeny: 32, color: '#f8fafc', size: 22, speed: 78, card: 'Lunatic Card' },
@@ -780,10 +950,7 @@ const player = {
   skillCd: [0, 0],
   chatBubble: '',
   chatTimer: 0,
-  inventory: [
-    { id: 'red', name: 'Red Potion', icon: '🧪', grade: 'Normal', count: 5, desc: 'ฟื้นฟู HP' },
-    { id: 'blue', name: 'Blue Potion', icon: '💧', grade: 'Normal', count: 3, desc: 'ฟื้นฟู SP' }
-  ]
+  inventory: []
 };
 
 let monsters = [];
@@ -1042,10 +1209,9 @@ function resetSavedCharacter() {
   try { localStorage.removeItem(getSaveKey()); } catch (e) {}
   player.lv = 1; player.exp = 0; player.maxExp = 50; player.zeny = 100; player.statPt = 0;
   player.stats = { ...JOBS[player.job].stats };
-  player.inventory = [
-    { id: 'red', name: 'Red Potion', icon: '🧪', grade: 'Normal', count: 5, desc: 'ฟื้นฟู HP' },
-    { id: 'blue', name: 'Blue Potion', icon: '💧', grade: 'Normal', count: 3, desc: 'ฟื้นฟู SP' }
-  ];
+  player.equipment = { weapon: null, armor: null, headgear: null, accessory: null };
+  player.inventory = [];
+  ensureStarterEquipment();
   recalcStats(true); renderInventory(); updateHud();
   appendActivityLog('RESET', `รีเซตตัวละคร ${player.name} เป็น Lv.1`);
 }
@@ -1084,13 +1250,12 @@ player.equipment = {
 };
 
 function ensureStarterEquipment() {
-  STARTER_EQUIP_ITEMS.forEach(item => {
-    const ownedInInv = player.inventory.some(i => i.id === item.id);
-    const equipped = Object.values(player.equipment).some(e => e && e.id === item.id);
-    if (!ownedInInv && !equipped) {
-      player.inventory.push({ ...item });
-    }
-  });
+  const wp = STARTER_WEAPONS[player.job] || STARTER_WEAPONS.Novice;
+  const ownedInInv = player.inventory.some(i => i.slot === 'weapon');
+  const equipped = Boolean(player.equipment && player.equipment.weapon);
+  if (!ownedInInv && !equipped) {
+    player.inventory.push({ ...wp });
+  }
 }
 
 function getEquipmentBonuses() {
@@ -1206,8 +1371,9 @@ function setInvGradeFilter(grade) {
 // --- Stats & Inventory ---
 function recalcStats(fullHeal = false) {
   const eqBonus = typeof getEquipmentBonuses === 'function' ? getEquipmentBonuses() : { hp: 0, sp: 0, atk: 0, def: 0 };
-  player.maxHp = 80 + player.lv * 35 + player.stats.vit * 20 + eqBonus.hp;
-  player.maxSp = 30 + player.lv * 12 + player.stats.int * 12 + eqBonus.sp;
+  const clsBonus = typeof getClassAdvancementBonus === 'function' ? getClassAdvancementBonus() : { hp: 0, sp: 0 };
+  player.maxHp = 65 + player.lv * 14 + player.stats.vit * 34 + eqBonus.hp + clsBonus.hp;
+  player.maxSp = 22 + player.lv * 4 + player.stats.int * 20 + eqBonus.sp + clsBonus.sp;
   if (fullHeal) { player.hp = player.maxHp; player.sp = player.maxSp; }
   else { player.hp = Math.min(player.hp, player.maxHp); player.sp = Math.min(player.sp, player.maxSp); }
 }
@@ -1218,7 +1384,9 @@ function addStat(key) {
 function gainExp(amount, zenyGain) {
   player.exp += amount; player.zeny += zenyGain;
   while (player.exp >= player.maxExp && player.lv < 99) {
+    const prevLv = player.lv;
     player.exp -= player.maxExp; player.lv++;
+    checkClassAdvancement(prevLv);
     player.maxExp = Math.floor(player.maxExp * 1.28 + 30);
     player.statPt += 4;
     recalcStats(true);
@@ -1281,10 +1449,50 @@ function renderInventory() {
     grid.appendChild(div);
   });
 }
+
+function renderStatusDetail() {
+  const grid = document.getElementById('statDetailGrid');
+  const titleEl = document.getElementById('sdClassTitle');
+  if (!grid) return;
+
+  const s = player.stats;
+  const eq = typeof getEquipmentBonuses === 'function' ? getEquipmentBonuses() : { atk: 0, def: 0, hp: 0, sp: 0 };
+  const cls = typeof getClassAdvancementBonus === 'function' ? getClassAdvancementBonus() : { atk: 0, def: 0, mult: 1.0 };
+  const jobCfg = JOBS[player.job] || JOBS.Novice;
+
+  let baseAtk = 8 + player.lv * 4.5 + s.str * 11.5 + s.dex * 2.2;
+  if (player.job === 'Mage') baseAtk = 10 + player.lv * 4.5 + s.int * 13.0 + s.dex * 1.8;
+  if (player.job === 'Archer') baseAtk = 9 + player.lv * 4.5 + s.dex * 12.2 + s.str * 3.5;
+
+  const totalAtk = Math.round((baseAtk + eq.atk + cls.atk) * cls.mult);
+  const totalDef = Math.round(s.vit * 1.6 + eq.def + cls.def);
+  const aspd = (jobCfg.atkSpeed + s.agi * 0.04).toFixed(2);
+  const moveSpd = Math.round(205 + s.agi * 2.5);
+  const critPct = Math.min(85, Math.round(5 + s.dex * 0.45 + s.agi * 0.25));
+  const hitRate = Math.round(80 + s.dex * 1.5 + player.lv);
+  const fleeRate = Math.round(50 + s.agi * 2.0 + player.lv * 0.5);
+  const expPct = player.maxExp > 0 ? ((player.exp / player.maxExp) * 100).toFixed(1) : '0.0';
+
+  if (titleEl) titleEl.textContent = `${getCurrentClassTitle()} (x${cls.mult.toFixed(2)})`;
+
+  grid.innerHTML = [
+    ['ATK รวม', `${totalAtk}`],
+    ['DEF รวม', `${totalDef}`],
+    ['Max HP', `${player.maxHp}`],
+    ['Max SP', `${player.maxSp}`],
+    ['ASPD', `${aspd}/s`],
+    ['Move SPD', `${moveSpd}`],
+    ['HIT', `${hitRate}`],
+    ['FLEE', `${fleeRate}`],
+    ['CRIT ~', `${critPct}%`],
+    ['EXP', `${expPct}%`]
+  ].map(([k, v]) => `<div class="stat-detail-item"><span>${k}</span><b>${v}</b></div>`).join('');
+}
+
 function updateHud() {
   document.getElementById('hudLv').textContent = `Lv.${player.lv}`;
   document.getElementById('hudName').textContent = player.name;
-  document.getElementById('hudJob').textContent = player.job;
+  document.getElementById('hudJob').textContent = getCurrentClassTitle();
   document.getElementById('barHp').style.width = `${(player.hp / player.maxHp) * 100}%`;
   document.getElementById('txtHp').textContent = `${Math.ceil(player.hp)}/${player.maxHp}`;
   document.getElementById('barSp').style.width = `${(player.sp / player.maxSp) * 100}%`;
@@ -1305,6 +1513,7 @@ function updateHud() {
   const blue = player.inventory.find(i => i.id === 'blue');
   document.getElementById('potRedCnt').textContent = 'x' + (red ? red.count : 0);
   document.getElementById('potBlueCnt').textContent = 'x' + (blue ? blue.count : 0);
+  renderStatusDetail();
 }
 function togglePanel(id) {
   const el = document.getElementById(id);
@@ -1409,18 +1618,51 @@ function pickMonsterTypeIndex() {
 
 function initMonsters() {
   monsters = [];
+  const bossBanner = document.getElementById('bossBanner');
   for (let i = 0; i < 36; i++) {
     let typeIdx = pickMonsterTypeIndex();
-    if (i === 0 && activeZone === 'all') typeIdx = MONSTER_TYPES.length - 1; // Lord of Death Lv.99
+    if (i === 0 && activeZone === 'all') typeIdx = MONSTER_TYPES.length - 1;
     spawnMonster(i, typeIdx);
   }
+  const zonesToSpawn = activeZone === 'all' ? ['t1', 't2', 't3', 't4'] : [activeZone];
+  zonesToSpawn.forEach((zKey, idx) => {
+    const bCfg = ZONE_BOSS_CONFIG[zKey];
+    if (!bCfg) return;
+    const mStats = getMonsterStats(bCfg);
+    const bx = 420 + idx * 540;
+    const by = 380 + (idx % 2) * 860;
+    monsters.push({
+      id: 100 + idx, typeIdx: -1, customType: bCfg, name: bCfg.name,
+      x: bx, y: by, tx: bx, ty: by,
+      hp: mStats.hp, maxHp: mStats.hp, alive: true,
+      respawnTimer: 0, aiTimer: 1.5, skillCd: 2.5
+    });
+  });
+  if (bossBanner) {
+    const activeBoss = monsters.find(m => m.alive && m.customType && m.customType.mapBoss);
+    if (activeBoss) {
+      bossBanner.style.display = 'block';
+      bossBanner.textContent = `👑 Map Boss: Lv.${activeBoss.customType.lv} ${activeBoss.name} (${activeBoss.customType.skillName})`;
+    } else {
+      bossBanner.style.display = 'none';
+    }
+  }
+}
+
+function getMobType(m) {
+  return m.customType || MONSTER_TYPES[m.typeIdx];
 }
 
 function spawnMonster(id, typeIdx) {
   const t = MONSTER_TYPES[typeIdx];
+  const mStats = getMonsterStats(t);
   const x = 180 + Math.random() * (WORLD_W - 360);
   const y = 180 + Math.random() * (WORLD_H - 360);
-  monsters[id] = { id, typeIdx, name: t.name, x, y, tx: x, ty: y, hp: t.hp, maxHp: t.hp, alive: true, respawnTimer: 0, aiTimer: Math.random() * 3 };
+  monsters[id] = {
+    id, typeIdx, customType: null, name: t.name, x, y, tx: x, ty: y,
+    hp: mStats.hp, maxHp: mStats.hp, alive: true, respawnTimer: 0,
+    aiTimer: Math.random() * 3, skillCd: 3 + Math.random() * 3
+  };
 }
 
 function autoTargetNearest() {
@@ -1432,11 +1674,12 @@ function autoTargetNearest() {
 
 function calcPlayerDamage(mult = 1) {
   const s = player.stats;
-  let base = 18 + player.lv * 14 + s.str * 6.5;
-  if (player.job === 'Mage') base = 22 + player.lv * 16 + s.int * 8.0;
-  if (player.job === 'Archer') base = 20 + player.lv * 15 + s.dex * 7.2 + s.str * 2.0;
+  const clsBonus = getClassAdvancementBonus();
+  let base = 8 + player.lv * 4.5 + s.str * 11.5 + s.dex * 2.2;
+  if (player.job === 'Mage') base = 10 + player.lv * 4.5 + s.int * 13.0 + s.dex * 1.8;
+  if (player.job === 'Archer') base = 9 + player.lv * 4.5 + s.dex * 12.2 + s.str * 3.5;
   const eqBonus = typeof getEquipmentBonuses === 'function' ? getEquipmentBonuses() : { atk: 0 };
-  base += eqBonus.atk;
+  base = (base + eqBonus.atk + clsBonus.atk) * clsBonus.mult;
   return Math.max(1, Math.round(base * mult * (0.88 + Math.random() * 0.24)));
 }
 
@@ -1451,18 +1694,38 @@ function hitMonster(mob, dmg, color = '#ffffff', fxType = 'slash') {
 function applyDamageToMob(mobId, dmg, attackerName) {
   const mob = monsters[mobId];
   if (!mob || !mob.alive) return;
-  mob.hp -= dmg;
+  const t = getMobType(mob);
+  const mStats = getMonsterStats(t);
+  const finalDmg = Math.max(1, Math.round(dmg - mStats.def * 0.35));
+  mob.hp -= finalDmg;
   if (mob.hp <= 0) {
     mob.hp = 0; mob.alive = false;
-    const t = MONSTER_TYPES[mob.typeIdx];
-    mob.respawnTimer = t.boss ? 20 : 7;
+    mob.respawnTimer = t.mapBoss ? 30 : (t.boss ? 20 : 7);
     spawnSkillEffect('nova', mob.x, mob.y, t.color, t.size + 36);
     if (isHost || Object.keys(connections).length === 0) {
       awardPartyKillRewards(mob, t, attackerName);
     }
     if (attackerName === player.name) {
       if (Math.random() < 0.35) addItem({ id: 'red', name: 'Red Potion', icon: '🧪', grade: 'Normal', count: 1, desc: 'ฟื้นฟู HP' });
-      if (Math.random() < (t.boss ? 0.65 : 0.18)) {
+      if (t.mapBoss && Math.random() < 0.75) {
+        const bossGrade = t.lv >= 95 ? 'Unique' : (t.lv >= 70 ? 'Epic' : 'Rare');
+        const eqSlot = ['weapon', 'armor', 'headgear', 'accessory'][Math.floor(Math.random() * 4)];
+        const mult = ITEM_GRADES[bossGrade].mult;
+        const eqItem = {
+          id: `boss_eq_${t.name}_${eqSlot}`,
+          name: `${t.name} ${eqSlot.toUpperCase()}`,
+          icon: eqSlot === 'weapon' ? '⚔️' : (eqSlot === 'armor' ? '🛡️' : (eqSlot === 'headgear' ? '👑' : '💍')),
+          slot: eqSlot, grade: bossGrade, count: 1,
+          atk: Math.round(t.lv * 0.85 * mult),
+          def: Math.round(t.lv * 0.65 * mult),
+          hp: Math.round(t.lv * 8 * mult),
+          sp: Math.round(t.lv * 3 * mult),
+          desc: `ดรอปจาก Map Boss ${t.name}`
+        };
+        addItem(eqItem);
+        addChat('บอสดรอป!', `👑 ได้รับอุปกรณ์ [${bossGrade}] ${eqItem.name} จาก ${t.name}!`, 'chat-drop');
+      }
+      if (Math.random() < (t.boss ? 0.72 : 0.18)) {
         const grade = getMonsterCardGrade(t);
         const bonus = ITEM_GRADES[grade].statBonus;
         addItem({ id: 'card_' + t.name, name: t.card, icon: '🃏', grade, count: 1, isCard: true, desc: `ดูดซับ All Stats +${bonus}` });
@@ -1655,8 +1918,11 @@ function update(dt) {
   if (isHost || Object.keys(connections).length === 0) {
     monsters.forEach(m => {
       if (!m.alive) { m.respawnTimer -= dt; if (m.respawnTimer <= 0) spawnMonster(m.id, pickMonsterTypeIndex()); return; }
-      const t = MONSTER_TYPES[m.typeIdx];
+      const t = getMobType(m);
+      const mStats = getMonsterStats(t);
+      const mSkill = MONSTER_SKILLS[t.name] || { name: 'Smash', cd: 5.5, mult: 1.6, fx: 'nova', color: '#f97316' };
       m.aiTimer -= dt;
+      m.skillCd = Math.max(0, (m.skillCd || 4) - dt);
       if (m.aiTimer <= 0) {
         m.aiTimer = 2 + Math.random() * 3.5;
         m.tx = Math.max(80, Math.min(WORLD_W - 80, m.x + (Math.random() - 0.5) * 260));
@@ -1664,10 +1930,20 @@ function update(dt) {
       }
       const mdx = m.tx - m.x, mdy = m.ty - m.y, mdist = Math.hypot(mdx, mdy);
       if (mdist > 4) { m.x += (mdx / mdist) * t.speed * dt; m.y += (mdy / mdist) * t.speed * dt; }
-      if (m.hp < m.maxHp && Math.hypot(player.x - m.x, player.y - m.y) < 56) {
+      const pDist = Math.hypot(player.x - m.x, player.y - m.y);
+      const eqBonus = typeof getEquipmentBonuses === 'function' ? getEquipmentBonuses() : { def: 0 };
+      const clsBonus = typeof getClassAdvancementBonus === 'function' ? getClassAdvancementBonus() : { def: 0 };
+      const totalDef = player.stats.vit * 1.6 + eqBonus.def + clsBonus.def;
+      if (m.hp < m.maxHp && pDist < 140 && m.skillCd <= 0) {
+        m.skillCd = mSkill.cd;
+        const skillDmg = Math.max(1, Math.round(mStats.atk * 0.35 * mSkill.mult - totalDef * 0.6));
+        player.hp = Math.max(1, player.hp - skillDmg);
+        spawnSkillEffect(mSkill.fx, player.x, player.y, mSkill.color, t.mapBoss ? 96 : 56);
+        spawnFloatingText(player.x, player.y - 34, `${mSkill.name}! -${skillDmg}`, '#fb923c', 14);
+        updateHud();
+      } else if (m.hp < m.maxHp && pDist < 58) {
         if (Math.random() < dt * 0.85) {
-          const eqBonus = typeof getEquipmentBonuses === 'function' ? getEquipmentBonuses() : { def: 0 };
-          const taken = Math.max(1, Math.round(t.atk * 0.25) - Math.floor(player.stats.vit * 1.5 + eqBonus.def));
+          const taken = Math.max(1, Math.round(mStats.atk * 0.25) - Math.floor(totalDef));
           player.hp = Math.max(1, player.hp - taken);
           spawnFloatingText(player.x, player.y - 25, `-${taken}`, '#f87171', 13);
           updateHud();
@@ -1749,7 +2025,10 @@ const MONSTER_SPRITES = {
   'Baphomet Jr.': { icon: '😈', shape: 'horn', horn: '#fbbf24' },
   'Dark Priest': { icon: '🕯️', shape: 'mage', trim: '#c084fc' },
   'Archangeling': { icon: '👼', shape: 'angel', wing: '#ffffff' },
-  'Lord of Death': { icon: '💀', shape: 'skull', aura: '#a855f7' }
+  'Lord of Death': { icon: '💀', shape: 'skull', aura: '#a855f7' },
+  'Golden Poring King': { icon: '👑', shape: 'blob', crown: '#facc15' },
+  'Pharaoh Guard': { icon: '🏺', shape: 'golem', visor: '#fde047' },
+  'Moonlight Fox Lord': { icon: '🦊', shape: 'fox', tail: '#fb923c' }
 };
 
 function drawMonsterShape(t, x, y, bounce) {
@@ -1849,7 +2128,7 @@ function drawMonsterShape(t, x, y, bounce) {
 
 function drawMonster(m) {
   if (!m.alive) return;
-  const t = MONSTER_TYPES[m.typeIdx];
+  const t = getMobType(m);
   if (player.targetMobId === m.id) {
     ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 2.5;
     ctx.beginPath(); ctx.ellipse(m.x, m.y + t.size * 0.6, t.size + 8, (t.size + 8) * 0.5, 0, 0, Math.PI * 2); ctx.stroke();
