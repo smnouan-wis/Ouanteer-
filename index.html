@@ -33,7 +33,6 @@
     touch-action: none;
   }
 
-  /* RO Classic Window Theme */
   .ro-window {
     background: linear-gradient(180deg, #f7f9fc 0%, #e4eaf3 100%);
     border: 2px solid #4a628a;
@@ -75,7 +74,6 @@
     color: #fff;
   }
 
-  /* Login Modal (Mobile Scroll Friendly) */
   #loginOverlay {
     position: fixed;
     inset: 0;
@@ -102,7 +100,7 @@
     border-radius: 4px;
     padding: 8px 10px;
     font-family: inherit;
-    font-size: 15px; /* Prevents iOS auto-zoom */
+    font-size: 15px;
     background: #fff;
     outline: none;
     user-select: text;
@@ -110,11 +108,7 @@
   }
   .ro-input:focus { border-color: #3b63b0; box-shadow: 0 0 0 2px rgba(59,99,176,0.2); }
 
-  .job-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 8px;
-  }
+  .job-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
   .job-card {
     border: 1.5px solid #9fb1cf;
     border-radius: 6px;
@@ -130,12 +124,11 @@
   .job-card .j-name { font-weight: 700; font-size: 13px; color: #1e3a8a; }
   .job-card .j-desc { font-size: 11px; color: #475569; margin-top: 2px; }
 
-  /* HUD Elements (Desktop & Mobile Responsive) */
   #hudBasic {
     position: fixed;
     top: max(8px, env(safe-area-inset-top));
     left: max(8px, env(safe-area-inset-left));
-    width: 240px;
+    width: 248px;
     z-index: 20;
   }
   .hud-content { padding: 6px 8px; }
@@ -167,7 +160,7 @@
     text-shadow: 0 0 2px #fff;
   }
   .hud-actions { display: flex; gap: 4px; margin-top: 5px; }
-  .hud-actions .ro-btn { flex: 1; padding: 5px 4px; font-size: 11px; position: relative; }
+  .hud-actions .ro-btn { flex: 1; padding: 5px 3px; font-size: 10.5px; position: relative; }
   .stat-badge {
     position: absolute;
     top: -4px;
@@ -181,12 +174,11 @@
     display: none;
   }
 
-  /* Room Box */
   #hudRoom {
     position: fixed;
     top: max(8px, env(safe-area-inset-top));
     right: max(8px, env(safe-area-inset-right));
-    width: 230px;
+    width: 245px;
     z-index: 20;
   }
   .room-body { padding: 6px 8px; display: flex; flex-direction: column; gap: 4px; }
@@ -203,6 +195,17 @@
     flex: 1;
     text-align: center;
   }
+  .zone-select {
+    width: 100%;
+    border: 1px solid #8fa3c4;
+    border-radius: 4px;
+    padding: 3px 6px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    background: #fff;
+    color: #1e293b;
+  }
   .status-dot {
     display: inline-block;
     width: 7px;
@@ -214,7 +217,6 @@
   .status-dot.online { background: #22c55e; box-shadow: 0 0 5px #22c55e; }
   .status-dot.connecting { background: #f59e0b; }
 
-  /* Mobile Virtual Joystick (Bottom Left) */
   #joystickZone {
     position: fixed;
     bottom: max(18px, env(safe-area-inset-bottom));
@@ -246,7 +248,6 @@
     box-shadow: 0 3px 8px rgba(0,0,0,0.4);
   }
 
-  /* Skill & Action Hotbar (Bottom Right on Mobile, Bottom Center on Desktop) */
   #skillBar {
     position: fixed;
     bottom: max(14px, env(safe-area-inset-bottom));
@@ -258,8 +259,8 @@
     z-index: 25;
   }
   .skill-slot {
-    width: 54px;
-    height: 54px;
+    width: 56px;
+    height: 56px;
     background: #1e293b;
     border: 2px solid #64748b;
     border-radius: 8px;
@@ -270,7 +271,7 @@
     justify-content: center;
     cursor: pointer;
     position: relative;
-    font-size: 11px;
+    font-size: 10.5px;
     text-align: center;
     padding: 2px;
   }
@@ -283,10 +284,7 @@
     color: #fbbf24;
     font-weight: 700;
   }
-  .skill-slot .sp-cost {
-    font-size: 9px;
-    color: #93c5fd;
-  }
+  .skill-slot .sp-cost { font-size: 9px; color: #93c5fd; }
   .cd-overlay {
     position: absolute;
     inset: 0;
@@ -300,7 +298,6 @@
     border-radius: 6px;
   }
 
-  /* Chat Box */
   #chatBox {
     position: fixed;
     bottom: max(12px, env(safe-area-inset-bottom));
@@ -320,10 +317,7 @@
   .chat-msg { margin-bottom: 2px; word-break: break-word; }
   .chat-sys { color: #2563eb; font-weight: 600; }
   .chat-drop { color: #b45309; font-weight: 700; }
-  #chatInputRow {
-    display: flex;
-    border-top: 1px solid #94a3b8;
-  }
+  #chatInputRow { display: flex; border-top: 1px solid #94a3b8; }
   #chatInput {
     flex: 1;
     border: none;
@@ -335,20 +329,14 @@
     user-select: text;
     -webkit-user-select: text;
   }
-  #chatSendBtn {
-    border: none;
-    border-left: 1px solid #94a3b8;
-    border-radius: 0 0 4px 0;
-    padding: 0 12px;
-  }
+  #chatSendBtn { border: none; border-left: 1px solid #94a3b8; border-radius: 0 0 4px 0; padding: 0 12px; }
 
-  /* Floating Panels (Stats / Inventory) */
   .side-panel {
     position: fixed;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    width: 280px;
+    width: 300px;
     max-width: 92vw;
     z-index: 60;
     display: none;
@@ -362,12 +350,57 @@
     border-bottom: 1px dashed #cbd5e1;
     font-size: 13px;
   }
-  .inv-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 6px;
-    margin-top: 6px;
+  
+  .equip-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-bottom: 8px; }
+  .equip-slot {
+    background: #fff;
+    border: 1.5px solid #94a3b8;
+    border-radius: 6px;
+    padding: 7px 6px;
+    text-align: center;
+    cursor: pointer;
+    min-height: 76px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
   }
+  .equip-slot .slot-lbl { font-size: 10px; color: #64748b; font-weight: 700; }
+  .equip-slot .eq-name { font-size: 11px; font-weight: 700; color: #0f172a; }
+  .equip-bonus-box {
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    padding: 6px 8px;
+    font-size: 11px;
+    color: #1e293b;
+    line-height: 1.45;
+  }
+
+  .inv-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 6px; }
+  
+  .grade-badge {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 700;
+    padding: 1px 5px;
+    border-radius: 4px;
+    margin-bottom: 2px;
+    letter-spacing: 0.2px;
+  }
+  .grade-Normal { background: #e2e8f0; color: #334155; border: 1px solid #94a3b8; }
+  .grade-Magic  { background: #dbeafe; color: #1d4ed8; border: 1px solid #60a5fa; }
+  .grade-Rare   { background: #fef9c3; color: #a16207; border: 1px solid #facc15; }
+  .grade-Epic   { background: #f3e8ff; color: #7e22ce; border: 1px solid #c084fc; }
+  .grade-Unique { background: #ffedd5; color: #c2410c; border: 1px solid #fb923c; }
+
+  .inv-item.grade-Normal { border-color: #94a3b8; background: #f8fafc; }
+  .inv-item.grade-Magic  { border-color: #3b82f6; background: #eff6ff; }
+  .inv-item.grade-Rare   { border-color: #eab308; background: #fefce8; }
+  .inv-item.grade-Epic   { border-color: #a855f7; background: #faf5ff; }
+  .inv-item.grade-Unique { border-color: #f97316; background: #fff7ed; box-shadow: 0 0 8px rgba(249,115,22,0.35); }
+
   .inv-item {
     background: #fff;
     border: 1px solid #94a3b8;
@@ -378,54 +411,34 @@
     font-size: 11px;
   }
 
-  /* Mobile Portrait & Landscape Adjustments */
   @media (max-width: 860px) {
-    #hudBasic {
-      width: 47vw;
-      max-width: 205px;
-    }
-    #hudRoom {
-      width: 47vw;
-      max-width: 195px;
-    }
+    #hudBasic { width: 47vw; max-width: 208px; }
+    #hudRoom { width: 47vw; max-width: 200px; }
     .room-code { font-size: 11px; padding: 3px 4px; }
     #btnCopyRoom { padding: 4px 6px; font-size: 11px; }
     #netStatusText { font-size: 10px !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-    #joystickZone {
-      display: block;
-    }
-
+    #joystickZone { display: block; }
     #skillBar {
       left: auto;
       right: max(10px, env(safe-area-inset-right));
       bottom: max(14px, env(safe-area-inset-bottom));
       transform: none;
       display: grid;
-      grid-template-columns: repeat(3, 52px);
+      grid-template-columns: repeat(3, 54px);
       gap: 6px;
       padding: 6px;
     }
-    .skill-slot {
-      width: 52px;
-      height: 52px;
-      font-size: 10px;
-    }
+    .skill-slot { width: 54px; height: 54px; font-size: 10px; }
     .key-badge { display: none; }
-
-    /* Compact Chat Drawer on Mobile */
     #chatBox {
       bottom: auto;
-      top: 138px;
+      top: 150px;
       left: max(8px, env(safe-area-inset-left));
       width: 220px;
       max-width: 56vw;
       opacity: 0.92;
     }
-    #chatBox.collapsed #chatLog,
-    #chatBox.collapsed #chatInputRow {
-      display: none;
-    }
+    #chatBox.collapsed #chatLog, #chatBox.collapsed #chatInputRow { display: none; }
     #chatLog { height: 74px; font-size: 11px; }
   }
 </style>
@@ -434,19 +447,17 @@
 
 <canvas id="gameCanvas"></canvas>
 
-<!-- Login / Character Creation -->
 <div id="loginOverlay">
   <div id="loginBox" class="ro-window">
     <div class="ro-titlebar">
-      <span>⚔️ Midgard Online — Mobile & PC</span>
-      <span>Prontera Field</span>
+      <span>⚔️ Midgard Online — Lv.1–99</span>
+      <span>Prontera → Glast Heim</span>
     </div>
     <div class="login-body">
       <div class="form-group">
         <label>ชื่อตัวละคร (Character Name)</label>
         <input id="inputName" class="ro-input" type="text" maxlength="16" placeholder="เช่น NoviceTH, Knight01" />
       </div>
-
       <div class="form-group">
         <label>เลือกอาชีพ (Select Job)</label>
         <div class="job-grid" id="jobGrid">
@@ -468,7 +479,6 @@
           </div>
         </div>
       </div>
-
       <div class="form-group">
         <label>รหัสห้องเล่นกับเพื่อน (Room ID)</label>
         <div style="display:flex; gap:6px;">
@@ -477,13 +487,11 @@
         </div>
         <span style="font-size:11px; color:#475569;">* ใส่รหัสห้องเดียวกับเพื่อนเพื่อเจอกันแบบเรียลไทม์</span>
       </div>
-
       <button id="btnStartGame" class="ro-btn ro-btn-primary" style="padding:11px; font-size:15px;">เข้าสู่โลก Midgard</button>
     </div>
   </div>
 </div>
 
-<!-- Basic Info HUD -->
 <div id="hudBasic" class="ro-window" style="display:none;">
   <div class="ro-titlebar">
     <span id="hudName">Player</span>
@@ -518,12 +526,13 @@
     <div class="hud-actions">
       <button class="ro-btn" onclick="togglePanel('statPanel')">Stat <span id="statBadge" class="stat-badge">0</span></button>
       <button class="ro-btn" onclick="togglePanel('invPanel')">Item</button>
+      <button class="ro-btn" onclick="togglePanel('equipPanel')">Equip</button>
+      <button class="ro-btn" onclick="togglePanel('logPanel')">Log</button>
       <button class="ro-btn" onclick="toggleChatCollapse()">Chat</button>
     </div>
   </div>
 </div>
 
-<!-- Room & Multiplayer HUD -->
 <div id="hudRoom" class="ro-window" style="display:none;">
   <div class="ro-titlebar">
     <span><span id="netDot" class="status-dot"></span>Party</span>
@@ -534,11 +543,55 @@
       <div class="room-code" id="displayRoomId">------</div>
       <button class="ro-btn" id="btnCopyRoom">คัดลอก</button>
     </div>
+    <select id="zoneSelect" class="zone-select" onchange="switchZone(this.value)">
+      <option value="all">🌍 ทุกโซน (Lv.1–99)</option>
+      <option value="t1">🌱 ทุ่ง Prontera (Lv.1–20)</option>
+      <option value="t2">🏜️ ทะเลทราย Morroc (Lv.22–45)</option>
+      <option value="t3">🌲 ป่า Payon (Lv.48–72)</option>
+      <option value="t4">🔥 ดันเจี้ยน Glast Heim (Lv.75–99)</option>
+    </select>
+    <div id="partyBonusLine" style="font-size:11px; color:#1d4ed8; font-weight:700;">Party: 1 คน | EXP Bonus: +0%</div>
+    <div style="display:flex; gap:4px;">
+      <button class="ro-btn" style="flex:1; padding:4px 6px; font-size:11px;" onclick="togglePanel('partyPanel')">รายชื่อปาร์ตี้</button>
+      <button class="ro-btn" style="flex:1; padding:4px 6px; font-size:11px;" onclick="toggleShareExpMode()">โหมดแชร์: <b id="shareModeLabel">Even</b></button>
+    </div>
     <div id="netStatusText" style="font-size:11px; color:#475569;">กำลังเชื่อมต่อ...</div>
   </div>
 </div>
 
-<!-- Status Panel (Centered Modal for Mobile & PC) -->
+<!-- Party Panel -->
+<div id="partyPanel" class="ro-window side-panel">
+  <div class="ro-titlebar">
+    <span>Party Members & EXP Bonus</span>
+    <span style="cursor:pointer; padding:0 4px;" onclick="togglePanel('partyPanel')">✖</span>
+  </div>
+  <div class="panel-body">
+    <div id="partyBonusSummary" style="font-size:12px; font-weight:700; color:#1e3a8a; margin-bottom:6px;"></div>
+    <div id="partyMemberList" style="max-height:170px; overflow-y:auto; background:#fff; border:1px solid #cbd5e1; border-radius:4px; padding:6px; font-size:12px; margin-bottom:8px;"></div>
+    <div style="font-size:11px; color:#475569; line-height:1.45;">
+      • <b>Even Share:</b> แชร์ EXP เท่ากันในสมาชิกที่อยู่ใกล้กัน (ภายใน 950px)<br>
+      • <b>Kill Bonus:</b> ผู้ฆ่าได้ EXP เต็ม + โบนัสปาร์ตี้<br>
+      • <b>โบนัสสมาชิก:</b> 2 คน +20%, 3 คน +35%, 4+ คน +50%
+    </div>
+  </div>
+</div>
+
+
+<!-- Equipment Panel -->
+<div id="equipPanel" class="ro-window side-panel">
+  <div class="ro-titlebar">
+    <span>Equipment (อุปกรณ์สวมใส่)</span>
+    <span style="cursor:pointer; padding:0 4px;" onclick="togglePanel('equipPanel')">✖</span>
+  </div>
+  <div class="panel-body">
+    <div class="equip-grid" id="equipGrid"></div>
+    <div class="equip-bonus-box" id="equipBonusBox"></div>
+    <div style="font-size:10.5px; color:#475569; margin-top:6px;">
+      * แตะช่องอุปกรณ์เพื่อถอดออก หรือแตะไอเทมประเภทอุปกรณ์ใน Inventory เพื่อสวมใส่
+    </div>
+  </div>
+</div>
+
 <div id="statPanel" class="ro-window side-panel">
   <div class="ro-titlebar">
     <span>Status (แต้มคงเหลือ: <b id="hudStatPt">0</b>)</span>
@@ -553,25 +606,46 @@
   </div>
 </div>
 
-<!-- Inventory Panel -->
 <div id="invPanel" class="ro-window side-panel">
   <div class="ro-titlebar">
     <span>Inventory (แตะเพื่อใช้)</span>
     <span style="cursor:pointer; padding:0 4px;" onclick="togglePanel('invPanel')">✖</span>
   </div>
   <div class="panel-body">
+    <div id="invGradeFilter" style="display:flex; flex-wrap:wrap; gap:3px; margin-bottom:6px;">
+      <button class="ro-btn ro-btn-primary" data-grade="ALL" style="padding:2px 6px; font-size:10px;" onclick="setInvGradeFilter('ALL')">ทั้งหมด</button>
+      <button class="ro-btn" data-grade="Normal" style="padding:2px 6px; font-size:10px;" onclick="setInvGradeFilter('Normal')">Normal</button>
+      <button class="ro-btn" data-grade="Magic" style="padding:2px 6px; font-size:10px;" onclick="setInvGradeFilter('Magic')">Magic</button>
+      <button class="ro-btn" data-grade="Rare" style="padding:2px 6px; font-size:10px;" onclick="setInvGradeFilter('Rare')">Rare</button>
+      <button class="ro-btn" data-grade="Epic" style="padding:2px 6px; font-size:10px;" onclick="setInvGradeFilter('Epic')">Epic</button>
+      <button class="ro-btn" data-grade="Unique" style="padding:2px 6px; font-size:10px;" onclick="setInvGradeFilter('Unique')">Unique</button>
+    </div>
     <div class="inv-grid" id="invGrid"></div>
   </div>
 </div>
 
-<!-- Virtual Joystick for Mobile -->
+<div id="logPanel" class="ro-window side-panel">
+  <div class="ro-titlebar">
+    <span>Save & Activity Log</span>
+    <span style="cursor:pointer; padding:0 4px;" onclick="togglePanel('logPanel')">✖</span>
+  </div>
+  <div class="panel-body">
+    <div id="saveStatusText" style="font-size:11px; color:#15803d; font-weight:700; margin-bottom:6px;">Auto-save: เปิดใช้งาน (localStorage)</div>
+    <div style="display:flex; gap:6px; margin-bottom:8px;">
+      <button class="ro-btn ro-btn-primary" style="flex:1;" onclick="saveGameState(true)">เซฟตอนนี้</button>
+      <button class="ro-btn" style="flex:1;" onclick="exportLogsCsv()">โหลด Log</button>
+      <button class="ro-btn" style="background:#fee2e2; border-color:#f87171; color:#991b1b;" onclick="resetSavedCharacter()">รีเซต</button>
+    </div>
+    <div id="activityLogList" style="max-height:175px; overflow-y:auto; background:#fff; border:1px solid #cbd5e1; border-radius:4px; padding:6px; font-size:11px; line-height:1.4;"></div>
+  </div>
+</div>
+
 <div id="joystickZone">
   <div id="joystickBase">
     <div id="joystickKnob"></div>
   </div>
 </div>
 
-<!-- Skill & Combat Action Hotbar -->
 <div id="skillBar" class="ro-window" style="display:none;">
   <div class="skill-slot" onclick="triggerSkill(0)">
     <span class="key-badge">1</span>
@@ -602,7 +676,6 @@
   </div>
 </div>
 
-<!-- Chat Window -->
 <div id="chatBox" class="ro-window" style="display:none;">
   <div id="chatLog"></div>
   <div id="chatInputRow">
@@ -622,66 +695,76 @@ function resizeCanvas() {
 window.addEventListener('resize', resizeCanvas);
 resizeCanvas();
 
-// --- Game Config & Job Definitions ---
-const WORLD_W = 2400;
-const WORLD_H = 1800;
+const WORLD_W = 2600;
+const WORLD_H = 1900;
 
 const JOBS = {
   Novice: {
-    color: '#94a3b8', hat: '#f8fafc', range: 65, atkSpeed: 1.1,
+    color: '#94a3b8', hat: '#f8fafc', range: 70, atkSpeed: 1.15,
     stats: { str: 6, agi: 6, vit: 6, int: 5, dex: 6 },
     skills: [
-      { name: 'First Strike', sp: 8, cd: 2.5, type: 'single', mult: 1.8, color: '#fde047' },
-      { name: 'First Aid', sp: 10, cd: 4.0, type: 'heal', mult: 2.5, color: '#4ade80' }
+      { name: 'First Strike', sp: 8, cd: 2.2, type: 'single', mult: 1.9, fx: 'slash', color: '#fde047' },
+      { name: 'First Aid', sp: 10, cd: 3.8, type: 'heal', mult: 2.5, fx: 'heal', color: '#4ade80' }
     ]
   },
   Swordsman: {
-    color: '#dc2626', hat: '#fca5a5', range: 70, atkSpeed: 1.2,
+    color: '#dc2626', hat: '#fca5a5', range: 78, atkSpeed: 1.25,
     stats: { str: 10, agi: 5, vit: 9, int: 2, dex: 5 },
     skills: [
-      { name: 'Bash', sp: 12, cd: 2.2, type: 'single', mult: 2.3, color: '#ef4444' },
-      { name: 'Magnum Break', sp: 22, cd: 5.0, type: 'aoe', radius: 150, mult: 2.0, color: '#f97316' }
+      { name: 'Bash', sp: 12, cd: 2.0, type: 'single', mult: 2.4, fx: 'slash', color: '#ef4444' },
+      { name: 'Magnum Break', sp: 22, cd: 4.8, type: 'aoe', radius: 175, mult: 2.2, fx: 'nova', color: '#f97316' }
     ]
   },
   Mage: {
-    color: '#2563eb', hat: '#93c5fd', range: 230, atkSpeed: 1.0,
+    color: '#2563eb', hat: '#93c5fd', range: 250, atkSpeed: 1.05,
     stats: { str: 2, agi: 4, vit: 4, int: 12, dex: 8 },
     skills: [
-      { name: 'Fire Bolt', sp: 15, cd: 2.0, type: 'single', mult: 2.6, color: '#f97316' },
-      { name: 'Frost Nova', sp: 25, cd: 5.5, type: 'aoe', radius: 170, mult: 2.1, color: '#38bdf8' }
+      { name: 'Fire Bolt', sp: 15, cd: 1.9, type: 'single', mult: 2.7, fx: 'fireball', color: '#f97316' },
+      { name: 'Frost Nova', sp: 25, cd: 5.2, type: 'aoe', radius: 190, mult: 2.3, fx: 'frost', color: '#38bdf8' }
     ]
   },
   Archer: {
-    color: '#16a34a', hat: '#86efac', range: 260, atkSpeed: 1.45,
+    color: '#16a34a', hat: '#86efac', range: 280, atkSpeed: 1.5,
     stats: { str: 4, agi: 9, vit: 4, int: 3, dex: 11 },
     skills: [
-      { name: 'Double Strafe', sp: 14, cd: 2.0, type: 'single', mult: 2.4, color: '#a3e635' },
-      { name: 'Arrow Shower', sp: 24, cd: 5.0, type: 'aoe', radius: 165, mult: 1.9, color: '#22c55e' }
+      { name: 'Double Strafe', sp: 14, cd: 1.9, type: 'single', mult: 2.5, fx: 'volley', color: '#a3e635' },
+      { name: 'Arrow Shower', sp: 24, cd: 4.8, type: 'aoe', radius: 185, mult: 2.1, fx: 'storm', color: '#22c55e' }
     ]
   }
 };
 
+// Diverse Monster Roster up to Lv.99 (Tier 1..4 + Mini/MVP Bosses)
 const MONSTER_TYPES = [
-  { name: 'Poring', hp: 65, atk: 6, exp: 18, zeny: 15, color: '#f472b6', size: 22, speed: 55, card: 'Poring Card (+2 LUK/AGI)' },
-  { name: 'Lunatic', hp: 95, atk: 10, exp: 28, zeny: 24, color: '#f8fafc', size: 23, speed: 75, card: 'Lunatic Card (+2 DEX)' },
-  { name: 'Fabre', hp: 80, atk: 8, exp: 22, zeny: 18, color: '#84cc16', size: 20, speed: 60, card: 'Fabre Card (+2 VIT)' },
-  { name: 'Rocker', hp: 165, atk: 18, exp: 52, zeny: 45, color: '#ca8a04', size: 27, speed: 68, card: 'Rocker Card (+2 STR)' },
-  { name: 'Angeling', hp: 520, atk: 36, exp: 220, zeny: 250, color: '#fbcfe8', size: 34, speed: 82, boss: true, card: 'Angeling Card (All Stats +2)' }
+  { name: 'Poring', lv: 1, tier: 't1', hp: 70, atk: 6, exp: 20, zeny: 18, color: '#f472b6', size: 21, speed: 55, card: 'Poring Card' },
+  { name: 'Lunatic', lv: 6, tier: 't1', hp: 125, atk: 12, exp: 38, zeny: 32, color: '#f8fafc', size: 22, speed: 78, card: 'Lunatic Card' },
+  { name: 'Fabre', lv: 12, tier: 't1', hp: 210, atk: 20, exp: 65, zeny: 55, color: '#84cc16', size: 21, speed: 62, card: 'Fabre Card' },
+  { name: 'Rocker', lv: 18, tier: 't1', hp: 360, atk: 34, exp: 110, zeny: 90, color: '#ca8a04', size: 26, speed: 68, card: 'Rocker Card' },
+  { name: 'Drops', lv: 24, tier: 't2', hp: 620, atk: 55, exp: 185, zeny: 150, color: '#fb923c', size: 23, speed: 64, card: 'Drops Card' },
+  { name: 'Muka', lv: 32, tier: 't2', hp: 1080, atk: 88, exp: 320, zeny: 260, color: '#15803d', size: 27, speed: 56, card: 'Muka Card' },
+  { name: 'Sandman', lv: 40, tier: 't2', hp: 1850, atk: 135, exp: 540, zeny: 420, color: '#d6d3d1', size: 29, speed: 70, card: 'Sandman Card' },
+  { name: 'Orc Warrior', lv: 50, tier: 't3', hp: 3400, atk: 215, exp: 920, zeny: 700, color: '#4d7c0f', size: 31, speed: 76, card: 'Orc Warrior Card' },
+  { name: 'Nine Tail', lv: 60, tier: 't3', hp: 5800, atk: 310, exp: 1450, zeny: 1100, color: '#f59e0b', size: 30, speed: 92, card: 'Nine Tail Card' },
+  { name: 'Raydric', lv: 70, tier: 't3', hp: 9600, atk: 440, exp: 2350, zeny: 1750, color: '#475569', size: 32, speed: 82, card: 'Raydric Card' },
+  { name: 'Baphomet Jr.', lv: 78, tier: 't4', hp: 15200, atk: 610, exp: 3600, zeny: 2600, color: '#7c2d12', size: 31, speed: 95, card: 'Baphomet Jr. Card' },
+  { name: 'Dark Priest', lv: 86, tier: 't4', hp: 24500, atk: 840, exp: 5600, zeny: 4100, color: '#581c87', size: 33, speed: 80, card: 'Dark Priest Card' },
+  { name: 'Archangeling', lv: 92, tier: 't4', hp: 39000, atk: 1120, exp: 8400, zeny: 6200, color: '#bae6fd', size: 35, speed: 88, boss: true, card: 'Archangeling Card' },
+  { name: 'Lord of Death', lv: 99, tier: 't4', hp: 78000, atk: 1650, exp: 16500, zeny: 12500, color: '#1e1b4b', size: 42, speed: 94, boss: true, card: 'Lord of Death Card' }
 ];
 
-// --- Player & World State ---
 let selectedJob = 'Novice';
+let activeZone = 'all';
 let roomCode = '';
 let gameStarted = false;
+let screenShake = 0;
 
 const player = {
   id: 'p_' + Math.random().toString(36).slice(2, 8),
   name: 'Novice',
   job: 'Novice',
-  x: 1200,
-  y: 900,
-  tx: 1200,
-  ty: 900,
+  x: 1300,
+  y: 950,
+  tx: 1300,
+  ty: 950,
   lv: 1,
   exp: 0,
   maxExp: 50,
@@ -698,8 +781,8 @@ const player = {
   chatBubble: '',
   chatTimer: 0,
   inventory: [
-    { id: 'red', name: 'Red Potion', icon: '🧪', count: 5, desc: 'ฟื้นฟู 65 HP' },
-    { id: 'blue', name: 'Blue Potion', icon: '💧', count: 3, desc: 'ฟื้นฟู 40 SP' }
+    { id: 'red', name: 'Red Potion', icon: '🧪', grade: 'Normal', count: 5, desc: 'ฟื้นฟู HP' },
+    { id: 'blue', name: 'Blue Potion', icon: '💧', grade: 'Normal', count: 3, desc: 'ฟื้นฟู SP' }
   ]
 };
 
@@ -707,14 +790,13 @@ let monsters = [];
 let remotePlayers = {};
 let floatingTexts = [];
 let effects = [];
+let particles = [];
 let projectiles = [];
 
-// Virtual Joystick State
 const joy = { active: false, pointerId: null, dx: 0, dy: 0 };
 
-// Decorations
 const props = [];
-for (let i = 0; i < 95; i++) {
+for (let i = 0; i < 100; i++) {
   props.push({
     x: 100 + Math.random() * (WORLD_W - 200),
     y: 100 + Math.random() * (WORLD_H - 200),
@@ -722,7 +804,6 @@ for (let i = 0; i < 95; i++) {
   });
 }
 
-// --- UI Event Setup ---
 document.querySelectorAll('.job-card').forEach(card => {
   card.addEventListener('click', () => {
     document.querySelectorAll('.job-card').forEach(c => c.classList.remove('selected'));
@@ -740,10 +821,9 @@ function randomRoomId() {
 document.getElementById('btnGenRoom').addEventListener('click', () => {
   document.getElementById('inputRoom').value = randomRoomId();
 });
-
 document.getElementById('btnCopyRoom').addEventListener('click', () => {
   navigator.clipboard?.writeText(roomCode);
-  addChat('ระบบ', `คัดลอกรหัสห้อง ${roomCode} แล้ว! ส่งให้เพื่อนกรอกเข้าห้องเดียวกันได้เลย`, 'chat-sys');
+  addChat('ระบบ', `คัดลอกรหัสห้อง ${roomCode} แล้ว!`, 'chat-sys');
 });
 
 document.getElementById('btnStartGame').addEventListener('click', () => {
@@ -752,6 +832,7 @@ document.getElementById('btnStartGame').addEventListener('click', () => {
   player.job = selectedJob;
   player.stats = { ...JOBS[selectedJob].stats };
   recalcStats(true);
+  const loadedSave = loadGameState();
 
   const rawRoom = document.getElementById('inputRoom').value.trim().toUpperCase();
   roomCode = rawRoom || randomRoomId();
@@ -769,24 +850,31 @@ document.getElementById('btnStartGame').addEventListener('click', () => {
   document.getElementById('sk1Name').textContent = sk[1].name;
   document.getElementById('sk1Sp').textContent = sk[1].sp + ' SP';
 
+  ensureStarterEquipment();
+  renderEquipmentPanel();
   initMonsters();
   initMultiplayer(roomCode);
   updateHud();
   renderInventory();
   gameStarted = true;
 
-  addChat('ระบบ', `ยินดีต้อนรับ ${player.name} (${player.job})!`, 'chat-sys');
-  addChat('ระบบ', `ใช้จอยซ้ายหรือแตะพื้นเพื่อเดิน และกดปุ่ม "ตีใกล้สุด" เพื่อล่ามอนสเตอร์`, 'chat-sys');
+  addChat('ระบบ', loadedSave ? `โหลดเซฟ ${player.name} (Lv.${player.lv}) สำเร็จ!` : `ยินดีต้อนรับ ${player.name} (${player.job})!`, 'chat-sys');
+  appendActivityLog('LOGIN', `เข้าเกมห้อง ${roomCode} (Lv.${player.lv}, โหลดเซฟ=${loadedSave})`);
 });
+
+function switchZone(zone) {
+  activeZone = zone;
+  initMonsters();
+  addChat('ระบบ', `เปลี่ยนโซนเกิดมอนสเตอร์เป็น: ${document.getElementById('zoneSelect').selectedOptions[0].text}`, 'chat-sys');
+}
 
 function toggleChatCollapse() {
   document.getElementById('chatBox').classList.toggle('collapsed');
 }
 
-// --- Virtual Joystick Logic ---
+// --- Virtual Joystick ---
 const joyZone = document.getElementById('joystickZone');
 const joyKnob = document.getElementById('joystickKnob');
-
 joyZone.addEventListener('pointerdown', (e) => {
   e.stopPropagation();
   joy.active = true;
@@ -794,83 +882,48 @@ joyZone.addEventListener('pointerdown', (e) => {
   joyZone.setPointerCapture(e.pointerId);
   updateJoystick(e);
 });
-
 joyZone.addEventListener('pointermove', (e) => {
   if (!joy.active || e.pointerId !== joy.pointerId) return;
   updateJoystick(e);
 });
-
 function resetJoystick() {
-  joy.active = false;
-  joy.pointerId = null;
-  joy.dx = 0;
-  joy.dy = 0;
+  joy.active = false; joy.pointerId = null; joy.dx = 0; joy.dy = 0;
   joyKnob.style.transform = 'translate(0px, 0px)';
 }
 joyZone.addEventListener('pointerup', resetJoystick);
 joyZone.addEventListener('pointercancel', resetJoystick);
-
 function updateJoystick(e) {
   const rect = joyZone.getBoundingClientRect();
-  const cx = rect.left + rect.width / 2;
-  const cy = rect.top + rect.height / 2;
+  const cx = rect.left + rect.width / 2, cy = rect.top + rect.height / 2;
   const maxR = rect.width * 0.34;
-  let vx = e.clientX - cx;
-  let vy = e.clientY - cy;
+  let vx = e.clientX - cx, vy = e.clientY - cy;
   const dist = Math.hypot(vx, vy);
-  if (dist > maxR) {
-    vx = (vx / dist) * maxR;
-    vy = (vy / dist) * maxR;
-  }
+  if (dist > maxR) { vx = (vx / dist) * maxR; vy = (vy / dist) * maxR; }
   joyKnob.style.transform = `translate(${vx}px, ${vy}px)`;
-  joy.dx = vx / maxR;
-  joy.dy = vy / maxR;
-  if (dist > 6) {
-    player.targetMobId = null;
-  }
+  joy.dx = vx / maxR; joy.dy = vy / maxR;
+  if (dist > 6) player.targetMobId = null;
 }
 
-// --- Multiplayer via PeerJS ---
-let peer = null;
-let isHost = false;
-let connections = {};
-
+// --- PeerJS Multiplayer ---
+let peer = null, isHost = false, connections = {};
 function initMultiplayer(room) {
   const cleanRoom = room.replace(/[^A-Z0-9-]/g, '');
   const hostPeerId = 'midgard-ro-host-' + cleanRoom;
   setNetStatus('connecting', 'กำลังค้นหาห้อง...');
-
   peer = new Peer(hostPeerId);
-
-  peer.on('open', () => {
-    isHost = true;
-    setNetStatus('online', 'หัวหน้าห้อง (Host) รอเพื่อน...');
-    updatePlayerCount();
-  });
-
-  peer.on('connection', (conn) => {
-    setupConnection(conn);
-  });
-
+  peer.on('open', () => { isHost = true; setNetStatus('online', 'หัวหน้าห้อง (Host) รอเพื่อน...'); updatePlayerCount(); });
+  peer.on('connection', (conn) => setupConnection(conn));
   peer.on('error', (err) => {
     if (err.type === 'unavailable-id') {
-      isHost = false;
-      peer.destroy();
-      peer = new Peer();
+      isHost = false; peer.destroy(); peer = new Peer();
       peer.on('open', () => {
         setNetStatus('connecting', 'กำลังเข้าห้องเพื่อน...');
-        const conn = peer.connect(hostPeerId, { reliable: true });
-        setupConnection(conn);
+        setupConnection(peer.connect(hostPeerId, { reliable: true }));
       });
-      peer.on('error', () => {
-        setNetStatus('', 'โหมดเล่นคนเดียว');
-      });
-    } else {
-      setNetStatus('', 'โหมดเล่นคนเดียว');
-    }
+      peer.on('error', () => setNetStatus('', 'โหมดเล่นคนเดียว'));
+    } else setNetStatus('', 'โหมดเล่นคนเดียว');
   });
 }
-
 function setupConnection(conn) {
   conn.on('open', () => {
     connections[conn.peer] = conn;
@@ -878,10 +931,8 @@ function setupConnection(conn) {
     sendNetData({ type: 'hello', player: serializePlayer() }, conn);
     updatePlayerCount();
   });
-
   conn.on('data', (data) => {
     if (!data || !data.type) return;
-
     if (data.type === 'hello') {
       remotePlayers[data.player.id] = { ...data.player, lastSeen: Date.now() };
       addChat('ปาร์ตี้', `${data.player.name} (${data.player.job}) เข้าแมปแล้ว!`, 'chat-sys');
@@ -896,179 +947,340 @@ function setupConnection(conn) {
       if (isHost) broadcastExcept(conn.peer, data);
     } else if (data.type === 'worldSync' && !isHost) {
       monsters = data.monsters;
-      Object.values(data.players).forEach(p => {
-        if (p.id !== player.id) remotePlayers[p.id] = { ...p, lastSeen: Date.now() };
-      });
+      Object.values(data.players).forEach(p => { if (p.id !== player.id) remotePlayers[p.id] = { ...p, lastSeen: Date.now() }; });
       updatePlayerCount();
     } else if (data.type === 'mobSync' && !isHost) {
       monsters = data.monsters;
     } else if (data.type === 'hitMob' && isHost) {
       applyDamageToMob(data.mobId, data.dmg, data.attackerName);
+    } else if (data.type === 'partyExp') {
+      gainExp(data.exp, data.zeny);
+      spawnFloatingText(player.x, player.y - 56, `+${data.exp} EXP (Party +${data.bonusPct}%)`, '#fde047', 12);
+      appendActivityLog('PARTY_EXP', `รับแชร์ EXP +${data.exp} / +${data.zeny}z จาก Lv.${data.mobLv} ${data.mobName}`);
     } else if (data.type === 'fx') {
-      spawnVisualEffect(data.x, data.y, data.color, data.radius || 45);
+      spawnSkillEffect(data.fx || 'nova', data.x, data.y, data.color, data.radius || 60);
       if (isHost) broadcastExcept(conn.peer, data);
     } else if (data.type === 'chat') {
       addChat(data.name, data.text);
-      if (remotePlayers[data.id]) {
-        remotePlayers[data.id].chatBubble = data.text;
-        remotePlayers[data.id].chatTimer = 4.5;
-      }
+      if (remotePlayers[data.id]) { remotePlayers[data.id].chatBubble = data.text; remotePlayers[data.id].chatTimer = 4.5; }
       if (isHost) broadcastExcept(conn.peer, data);
     }
   });
-
-  conn.on('close', () => {
-    delete connections[conn.peer];
-    updatePlayerCount();
-  });
+  conn.on('close', () => { delete connections[conn.peer]; updatePlayerCount(); });
 }
-
 function serializePlayer() {
-  return {
-    id: player.id,
-    name: player.name,
-    job: player.job,
-    x: Math.round(player.x),
-    y: Math.round(player.y),
-    lv: player.lv,
-    hp: player.hp,
-    maxHp: player.maxHp,
-    chatBubble: player.chatTimer > 0 ? player.chatBubble : ''
-  };
+  return { id: player.id, name: player.name, job: player.job, x: Math.round(player.x), y: Math.round(player.y), lv: player.lv, hp: player.hp, maxHp: player.maxHp, chatBubble: player.chatTimer > 0 ? player.chatBubble : '' };
 }
-
 function getAllPlayersMap() {
   const map = { [player.id]: serializePlayer() };
   Object.values(remotePlayers).forEach(rp => { map[rp.id] = rp; });
   return map;
 }
-
 function sendNetData(payload, specificConn = null) {
-  if (specificConn && specificConn.open) {
-    specificConn.send(payload);
-    return;
-  }
-  Object.values(connections).forEach(c => {
-    if (c.open) c.send(payload);
-  });
+  if (specificConn && specificConn.open) { specificConn.send(payload); return; }
+  Object.values(connections).forEach(c => { if (c.open) c.send(payload); });
 }
-
 function broadcastExcept(excludePeerId, payload) {
-  Object.entries(connections).forEach(([pid, c]) => {
-    if (pid !== excludePeerId && c.open) c.send(payload);
-  });
+  Object.entries(connections).forEach(([pid, c]) => { if (pid !== excludePeerId && c.open) c.send(payload); });
 }
-
 function setNetStatus(state, text) {
-  const dot = document.getElementById('netDot');
-  dot.className = 'status-dot ' + state;
+  document.getElementById('netDot').className = 'status-dot ' + state;
   document.getElementById('netStatusText').textContent = text;
 }
-
 function updatePlayerCount() {
-  const count = 1 + Object.keys(remotePlayers).length;
-  document.getElementById('playerCount').textContent = `${count} คน`;
+  document.getElementById('playerCount').textContent = `${1 + Object.keys(remotePlayers).length} คน`;
+  renderPartyPanel();
 }
 
-// --- Stats, Leveling & Inventory ---
+// --- Local Save & Activity Log ---
+const SAVE_PREFIX = 'midgard_ro_save_v1_';
+const LOG_KEY = 'midgard_ro_logs_v1';
+let activityLogs = [], autoSaveTimer = 0;
+function getSaveKey() { return SAVE_PREFIX + encodeURIComponent(player.name) + '_' + player.job; }
+function appendActivityLog(type, detail) {
+  activityLogs.unshift({ time: new Date().toLocaleTimeString('th-TH', { hour12: false }), player: player.name, job: player.job, type, detail });
+  if (activityLogs.length > 150) activityLogs.length = 150;
+  try { localStorage.setItem(LOG_KEY, JSON.stringify(activityLogs)); } catch (e) {}
+  renderActivityLog();
+}
+function loadActivityLogs() {
+  try { const raw = localStorage.getItem(LOG_KEY); if (raw) activityLogs = JSON.parse(raw) || []; } catch (e) { activityLogs = []; }
+  renderActivityLog();
+}
+function renderActivityLog() {
+  const el = document.getElementById('activityLogList');
+  if (!el) return;
+  el.innerHTML = activityLogs.length
+    ? activityLogs.slice(0, 50).map(r => `<div style="border-bottom:1px dashed #e2e8f0; padding:2px 0;"><b>[${r.time}]</b> ${r.type}: ${r.detail}</div>`).join('')
+    : '<div style="color:#64748b;">ยังไม่มีบันทึก Log</div>';
+}
+function saveGameState(manual = false) {
+  if (!gameStarted) return;
+  const payload = { name: player.name, job: player.job, lv: player.lv, exp: player.exp, maxExp: player.maxExp, zeny: player.zeny, statPt: player.statPt, stats: { ...player.stats }, equipment: player.equipment, inventory: player.inventory, savedAt: Date.now() };
+  try {
+    localStorage.setItem(getSaveKey(), JSON.stringify(payload));
+    const el = document.getElementById('saveStatusText');
+    if (el) el.textContent = `เซฟล่าสุด: ${new Date().toLocaleTimeString('th-TH', { hour12: false })}`;
+    if (manual) { appendActivityLog('SAVE', `บันทึกตัวละคร ${player.name} (Lv.${player.lv})`); addChat('ระบบ', `บันทึกข้อมูลตัวละคร Lv.${player.lv} ลงเครื่องแล้ว`, 'chat-sys'); }
+  } catch (e) {}
+}
+function loadGameState() {
+  try {
+    const raw = localStorage.getItem(getSaveKey());
+    if (!raw) return false;
+    const d = JSON.parse(raw);
+    player.lv = d.lv || 1; player.exp = d.exp || 0; player.maxExp = d.maxExp || 50; player.zeny = d.zeny ?? 100; player.statPt = d.statPt || 0;
+    if (d.stats) player.stats = { ...JOBS[player.job].stats, ...d.stats };
+    if (d.equipment && typeof d.equipment === 'object') player.equipment = { weapon: null, armor: null, headgear: null, accessory: null, ...d.equipment };
+    if (Array.isArray(d.inventory) && d.inventory.length) player.inventory = d.inventory;
+    recalcStats(true);
+    return true;
+  } catch (e) { return false; }
+}
+function resetSavedCharacter() {
+  if (!confirm(`ยืนยันรีเซตตัวละคร ${player.name} (${player.job}) กลับเป็น Lv.1?`)) return;
+  try { localStorage.removeItem(getSaveKey()); } catch (e) {}
+  player.lv = 1; player.exp = 0; player.maxExp = 50; player.zeny = 100; player.statPt = 0;
+  player.stats = { ...JOBS[player.job].stats };
+  player.inventory = [
+    { id: 'red', name: 'Red Potion', icon: '🧪', grade: 'Normal', count: 5, desc: 'ฟื้นฟู HP' },
+    { id: 'blue', name: 'Blue Potion', icon: '💧', grade: 'Normal', count: 3, desc: 'ฟื้นฟู SP' }
+  ];
+  recalcStats(true); renderInventory(); updateHud();
+  appendActivityLog('RESET', `รีเซตตัวละคร ${player.name} เป็น Lv.1`);
+}
+function exportLogsCsv() {
+  const header = 'time,player,job,type,detail\n';
+  const rows = activityLogs.map(r => `"${r.time}","${r.player}","${r.job}","${r.type}","${String(r.detail).replace(/"/g, '""')}"`).join('\n');
+  const blob = new Blob([header + rows], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url; a.download = `midgard_log_${player.name || 'player'}.csv`; a.click();
+  URL.revokeObjectURL(url);
+}
+loadActivityLogs();
+
+
+
+// --- Equipment System (Weapon / Armor / Accessory / Headgear) ---
+const EQUIP_SLOTS = [
+  { key: 'weapon', label: 'อาวุธ (Weapon)' },
+  { key: 'armor', label: 'เกราะ (Armor)' },
+  { key: 'headgear', label: 'หมวก (Headgear)' },
+  { key: 'accessory', label: 'เครื่องประดับ (Acc)' }
+];
+
+const STARTER_EQUIP_ITEMS = [
+  { id: 'eq_wp_novice', name: 'Novice Blade', icon: '🗡️', slot: 'weapon', grade: 'Normal', count: 1, atk: 12, def: 0, hp: 0, sp: 0, desc: 'ATK +12' },
+  { id: 'eq_ar_novice', name: 'Cotton Shirt', icon: '🧥', slot: 'armor', grade: 'Normal', count: 1, atk: 0, def: 8, hp: 40, sp: 0, desc: 'DEF +8, HP +40' },
+  { id: 'eq_hg_magic', name: 'Sapphire Circlet', icon: '👑', slot: 'headgear', grade: 'Magic', count: 1, atk: 10, def: 12, hp: 60, sp: 30, desc: 'ATK +10, DEF +12, SP +30' },
+  { id: 'eq_ac_rare', name: 'Ring of Valor', icon: '💍', slot: 'accessory', grade: 'Rare', count: 1, atk: 24, def: 10, hp: 120, sp: 25, desc: 'ATK +24, DEF +10, HP +120' }
+];
+
+player.equipment = {
+  weapon: null,
+  armor: null,
+  headgear: null,
+  accessory: null
+};
+
+function ensureStarterEquipment() {
+  STARTER_EQUIP_ITEMS.forEach(item => {
+    const ownedInInv = player.inventory.some(i => i.id === item.id);
+    const equipped = Object.values(player.equipment).some(e => e && e.id === item.id);
+    if (!ownedInInv && !equipped) {
+      player.inventory.push({ ...item });
+    }
+  });
+}
+
+function getEquipmentBonuses() {
+  let atk = 0, def = 0, hp = 0, sp = 0;
+  Object.values(player.equipment).forEach(eq => {
+    if (!eq) return;
+    const mult = (ITEM_GRADES[normalizeItemGrade(eq)] || ITEM_GRADES.Normal).mult;
+    atk += Math.round((eq.atk || 0) * mult);
+    def += Math.round((eq.def || 0) * mult);
+    hp += Math.round((eq.hp || 0) * mult);
+    sp += Math.round((eq.sp || 0) * mult);
+  });
+  return { atk, def, hp, sp };
+}
+
+function equipItemFromInventory(index) {
+  const item = player.inventory[index];
+  if (!item || !item.slot || item.count <= 0) return;
+  const slotKey = item.slot;
+  const prev = player.equipment[slotKey];
+
+  item.count--;
+  if (item.count <= 0) player.inventory.splice(index, 1);
+
+  player.equipment[slotKey] = {
+    id: item.id, name: item.name, icon: item.icon, slot: slotKey,
+    grade: normalizeItemGrade(item), atk: item.atk || 0, def: item.def || 0,
+    hp: item.hp || 0, sp: item.sp || 0, desc: item.desc || ''
+  };
+
+  if (prev) addItem({ ...prev, count: 1 });
+  recalcStats(false);
+  renderEquipmentPanel();
+  renderInventory();
+  updateHud();
+  addChat('อุปกรณ์', `สวมใส่ [${player.equipment[slotKey].grade}] ${player.equipment[slotKey].name}`, 'chat-sys');
+  saveGameState(false);
+}
+
+function unequipSlot(slotKey) {
+  const eq = player.equipment[slotKey];
+  if (!eq) return;
+  player.equipment[slotKey] = null;
+  addItem({ ...eq, count: 1 });
+  recalcStats(false);
+  renderEquipmentPanel();
+  renderInventory();
+  updateHud();
+  addChat('อุปกรณ์', `ถอด [${eq.grade}] ${eq.name} เก็บเข้ากระเป๋า`, 'chat-sys');
+  saveGameState(false);
+}
+
+function renderEquipmentPanel() {
+  const grid = document.getElementById('equipGrid');
+  const box = document.getElementById('equipBonusBox');
+  if (!grid || !box) return;
+
+  grid.innerHTML = EQUIP_SLOTS.map(s => {
+    const eq = player.equipment[s.key];
+    if (!eq) {
+      return `<div class="equip-slot">
+        <span class="slot-lbl">${s.label}</span>
+        <span style="font-size:16px; opacity:0.35;">＋</span>
+        <span style="font-size:10px; color:#94a3b8;">ว่าง</span>
+      </div>`;
+    }
+    const grade = normalizeItemGrade(eq);
+    return `<div class="equip-slot grade-${grade}" onclick="unequipSlot('${s.key}')" title="แตะเพื่อถอด">
+      <span class="slot-lbl">${s.label}</span>
+      <span class="grade-badge grade-${grade}">${grade}</span>
+      <span style="font-size:16px;">${eq.icon}</span>
+      <span class="eq-name">${eq.name}</span>
+    </div>`;
+  }).join('');
+
+  const b = getEquipmentBonuses();
+  box.innerHTML = `<b>โบนัสจากอุปกรณ์:</b> ATK +${b.atk} | DEF +${b.def} | MaxHP +${b.hp} | MaxSP +${b.sp}`;
+}
+
+// --- Item Rarity Grades (Normal / Magic / Rare / Epic / Unique) ---
+const ITEM_GRADES = {
+  Normal: { label: 'Normal', statBonus: 1, color: '#cbd5e1', mult: 1.0 },
+  Magic:  { label: 'Magic',  statBonus: 2, color: '#60a5fa', mult: 1.25 },
+  Rare:   { label: 'Rare',   statBonus: 3, color: '#facc15', mult: 1.5 },
+  Epic:   { label: 'Epic',   statBonus: 5, color: '#c084fc', mult: 2.0 },
+  Unique: { label: 'Unique', statBonus: 8, color: '#fb923c', mult: 2.8 }
+};
+let invGradeFilter = 'ALL';
+
+function getMonsterCardGrade(t) {
+  if (t.name === 'Lord of Death') return 'Unique';
+  if (t.boss) return 'Epic';
+  if (t.lv >= 70) return 'Rare';
+  if (t.lv >= 24) return 'Magic';
+  return 'Normal';
+}
+
+function normalizeItemGrade(item) {
+  if (item.grade && ITEM_GRADES[item.grade]) return item.grade;
+  if (item.id === 'red' || item.id === 'blue') return 'Normal';
+  if (item.isCard) return 'Magic';
+  return 'Normal';
+}
+
+function setInvGradeFilter(grade) {
+  invGradeFilter = grade;
+  document.querySelectorAll('#invGradeFilter button').forEach(btn => {
+    btn.classList.toggle('ro-btn-primary', btn.dataset.grade === grade);
+  });
+  renderInventory();
+}
+
+// --- Stats & Inventory ---
 function recalcStats(fullHeal = false) {
-  player.maxHp = 80 + player.lv * 22 + player.stats.vit * 14;
-  player.maxSp = 30 + player.lv * 8 + player.stats.int * 9;
-  if (fullHeal) {
-    player.hp = player.maxHp;
-    player.sp = player.maxSp;
-  } else {
-    player.hp = Math.min(player.hp, player.maxHp);
-    player.sp = Math.min(player.sp, player.maxSp);
-  }
+  const eqBonus = typeof getEquipmentBonuses === 'function' ? getEquipmentBonuses() : { hp: 0, sp: 0, atk: 0, def: 0 };
+  player.maxHp = 80 + player.lv * 35 + player.stats.vit * 20 + eqBonus.hp;
+  player.maxSp = 30 + player.lv * 12 + player.stats.int * 12 + eqBonus.sp;
+  if (fullHeal) { player.hp = player.maxHp; player.sp = player.maxSp; }
+  else { player.hp = Math.min(player.hp, player.maxHp); player.sp = Math.min(player.sp, player.maxSp); }
 }
-
 function addStat(key) {
   if (player.statPt <= 0) return;
-  player.statPt--;
-  player.stats[key]++;
-  recalcStats(false);
-  updateHud();
+  player.statPt--; player.stats[key]++; recalcStats(false); updateHud();
 }
-
 function gainExp(amount, zenyGain) {
-  player.exp += amount;
-  player.zeny += zenyGain;
-  while (player.exp >= player.maxExp) {
-    player.exp -= player.maxExp;
-    player.lv++;
-    player.maxExp = Math.floor(player.maxExp * 1.45);
-    player.statPt += 3;
+  player.exp += amount; player.zeny += zenyGain;
+  while (player.exp >= player.maxExp && player.lv < 99) {
+    player.exp -= player.maxExp; player.lv++;
+    player.maxExp = Math.floor(player.maxExp * 1.28 + 30);
+    player.statPt += 4;
     recalcStats(true);
-    spawnFloatingText(player.x, player.y - 45, 'LEVEL UP!', '#fde047', 18);
-    spawnVisualEffect(player.x, player.y, '#fde047', 85);
-    addChat('ระบบ', `เลเวลอัป! Base Lv.${player.lv} (+3 Stat Points)`, 'chat-sys');
+    spawnFloatingText(player.x, player.y - 45, `LEVEL UP! Lv.${player.lv}`, '#fde047', 18);
+    spawnSkillEffect('heal', player.x, player.y, '#fde047', 95);
+    addChat('ระบบ', `เลเวลอัป! Base Lv.${player.lv} (+4 Stat Points)`, 'chat-sys');
+    appendActivityLog('LEVEL_UP', `ขึ้น Base Lv.${player.lv}`);
+    saveGameState(false);
   }
   updateHud();
 }
-
 function addItem(itemObj) {
   const existing = player.inventory.find(i => i.id === itemObj.id);
   if (existing) existing.count += (itemObj.count || 1);
   else player.inventory.push({ ...itemObj, count: itemObj.count || 1 });
-  renderInventory();
-  updateHud();
+  renderInventory(); updateHud();
 }
-
 function usePotion(type) {
   const item = player.inventory.find(i => i.id === type);
   if (!item || item.count <= 0) return;
   if (type === 'red' && player.hp < player.maxHp) {
-    item.count--;
-    const heal = 65 + player.stats.vit * 3;
+    item.count--; const heal = 90 + player.lv * 18 + player.stats.vit * 6;
     player.hp = Math.min(player.maxHp, player.hp + heal);
     spawnFloatingText(player.x, player.y - 30, `+${heal}`, '#4ade80');
   } else if (type === 'blue' && player.sp < player.maxSp) {
-    item.count--;
-    const spHeal = 40 + player.stats.int * 2;
+    item.count--; const spHeal = 60 + player.lv * 10 + player.stats.int * 5;
     player.sp = Math.min(player.maxSp, player.sp + spHeal);
     spawnFloatingText(player.x, player.y - 30, `+${spHeal} SP`, '#60a5fa');
   }
-  renderInventory();
-  updateHud();
+  renderInventory(); updateHud();
 }
-
 function useInventoryItem(index) {
   const item = player.inventory[index];
   if (!item || item.count <= 0) return;
-  if (item.id === 'red' || item.id === 'blue') {
-    usePotion(item.id);
-    return;
-  }
+  if (item.id === 'red' || item.id === 'blue') { usePotion(item.id); return; }
+  if (item.slot) { equipItemFromInventory(index); return; }
   if (item.isCard) {
-    item.count--;
-    if (item.count <= 0) player.inventory.splice(index, 1);
-    player.stats.str += 1;
-    player.stats.agi += 1;
-    player.stats.vit += 1;
-    player.stats.int += 1;
-    player.stats.dex += 1;
+    const grade = normalizeItemGrade(item);
+    const bonus = (ITEM_GRADES[grade] || ITEM_GRADES.Normal).statBonus;
+    item.count--; if (item.count <= 0) player.inventory.splice(index, 1);
+    player.stats.str += bonus; player.stats.agi += bonus; player.stats.vit += bonus; player.stats.int += bonus; player.stats.dex += bonus;
     recalcStats(false);
-    spawnVisualEffect(player.x, player.y, '#c084fc', 75);
-    addChat('ระบบ', `ดูดซับ ${item.name} สำเร็จ! All Stats +1`, 'chat-drop');
-    renderInventory();
-    updateHud();
+    spawnSkillEffect('heal', player.x, player.y, (ITEM_GRADES[grade] || ITEM_GRADES.Normal).color, 95);
+    addChat('ระบบ', `ดูดซับ [${grade}] ${item.name} สำเร็จ! All Stats +${bonus}`, 'chat-drop');
+    appendActivityLog('CARD_ABSORB', `[${grade}] ${item.name} (All Stats +${bonus})`);
+    renderInventory(); updateHud();
   }
 }
-
 function renderInventory() {
-  const grid = document.getElementById('invGrid');
-  grid.innerHTML = '';
+  const grid = document.getElementById('invGrid'); grid.innerHTML = '';
   player.inventory.forEach((item, idx) => {
     if (item.count <= 0) return;
+    const grade = normalizeItemGrade(item);
+    if (invGradeFilter !== 'ALL' && grade !== invGradeFilter) return;
     const div = document.createElement('div');
-    div.className = 'inv-item';
-    div.innerHTML = `<div style="font-size:18px;">${item.icon}</div><div style="font-weight:700; font-size:10px;">${item.name}</div><div style="color:#475569;">x${item.count}</div>`;
+    div.className = `inv-item grade-${grade}`;
+    div.title = `${grade} — ${item.desc || ''}`;
+    div.innerHTML = `<span class="grade-badge grade-${grade}">${grade}</span><div style="font-size:18px;">${item.icon}</div><div style="font-weight:700; font-size:10px;">${item.name}</div><div style="color:#475569;">x${item.count}</div>`;
     div.onclick = () => useInventoryItem(idx);
     grid.appendChild(div);
   });
 }
-
 function updateHud() {
   document.getElementById('hudLv').textContent = `Lv.${player.lv}`;
   document.getElementById('hudName').textContent = player.name;
@@ -1081,27 +1293,19 @@ function updateHud() {
   document.getElementById('txtExp').textContent = `${Math.floor((player.exp / player.maxExp) * 100)}%`;
   document.getElementById('hudZeny').textContent = player.zeny;
   document.getElementById('hudStatPt').textContent = player.statPt;
-
   const badge = document.getElementById('statBadge');
-  if (player.statPt > 0) {
-    badge.style.display = 'inline-block';
-    badge.textContent = player.statPt;
-  } else {
-    badge.style.display = 'none';
-  }
-
+  badge.style.display = player.statPt > 0 ? 'inline-block' : 'none';
+  badge.textContent = player.statPt;
   document.getElementById('stStr').textContent = player.stats.str;
   document.getElementById('stAgi').textContent = player.stats.agi;
   document.getElementById('stVit').textContent = player.stats.vit;
   document.getElementById('stInt').textContent = player.stats.int;
   document.getElementById('stDex').textContent = player.stats.dex;
-
   const red = player.inventory.find(i => i.id === 'red');
   const blue = player.inventory.find(i => i.id === 'blue');
   document.getElementById('potRedCnt').textContent = 'x' + (red ? red.count : 0);
   document.getElementById('potBlueCnt').textContent = 'x' + (blue ? blue.count : 0);
 }
-
 function togglePanel(id) {
   const el = document.getElementById(id);
   const isOpen = el.style.display === 'block';
@@ -1109,11 +1313,106 @@ function togglePanel(id) {
   if (!isOpen) el.style.display = 'block';
 }
 
+
+// --- Party System & EXP Share Bonus ---
+let partyShareMode = 'even'; // 'even' | 'killer'
+
+function getPartyMembers() {
+  const members = [{
+    id: player.id, name: player.name, job: player.job, lv: player.lv,
+    x: player.x, y: player.y, isSelf: true,
+    isLeader: isHost || Object.keys(connections).length === 0
+  }];
+  Object.values(remotePlayers).forEach(rp => {
+    members.push({
+      id: rp.id, name: rp.name, job: rp.job, lv: rp.lv || 1,
+      x: rp.x, y: rp.y, isSelf: false, isLeader: false
+    });
+  });
+  return members;
+}
+
+function getPartyBonusMultiplier(memberCount) {
+  if (memberCount <= 1) return 1.0;
+  if (memberCount === 2) return 1.20;
+  if (memberCount === 3) return 1.35;
+  return 1.50;
+}
+
+function toggleShareExpMode() {
+  partyShareMode = partyShareMode === 'even' ? 'killer' : 'even';
+  const lbl = document.getElementById('shareModeLabel');
+  if (lbl) lbl.textContent = partyShareMode === 'even' ? 'Even' : 'Kill';
+  addChat('ปาร์ตี้', `เปลี่ยนโหมดแชร์ EXP เป็น: ${partyShareMode === 'even' ? 'Even Share (หารเท่า)' : 'Kill Bonus (ผู้ฆ่าได้เต็ม + โบนัส)'}`, 'chat-sys');
+  renderPartyPanel();
+}
+
+function renderPartyPanel() {
+  const members = getPartyMembers();
+  const count = members.length;
+  const mult = getPartyBonusMultiplier(count);
+  const bonusPct = Math.round((mult - 1) * 100);
+
+  const lineEl = document.getElementById('partyBonusLine');
+  if (lineEl) lineEl.textContent = `Party: ${count} คน | EXP Bonus: +${bonusPct}%`;
+  const sumEl = document.getElementById('partyBonusSummary');
+  if (sumEl) sumEl.textContent = `สมาชิก ${count} คน • โบนัส EXP +${bonusPct}% (x${mult.toFixed(2)})`;
+
+  const listEl = document.getElementById('partyMemberList');
+  if (!listEl) return;
+  listEl.innerHTML = members.map(m => {
+    const dist = m.isSelf ? 0 : Math.round(Math.hypot(m.x - player.x, m.y - player.y));
+    const inRange = m.isSelf || dist <= 950;
+    const badge = m.isLeader ? '👑 ' : '';
+    const rangeTxt = m.isSelf ? 'ในปาร์ตี้' : (inRange ? `ใกล้ (${dist}px)` : `ไกล (${dist}px)`);
+    return `<div style="display:flex; justify-content:space-between; padding:4px 0; border-bottom:1px dashed #e2e8f0;">
+      <span><b>${badge}${m.name}</b> <span style="color:#3b63b0;">[${m.job}]</span> Lv.${m.lv}</span>
+      <span style="color:${inRange ? '#15803d' : '#b45309'}; font-size:11px;">${rangeTxt}</span>
+    </div>`;
+  }).join('');
+}
+
+function awardPartyKillRewards(mob, t, killerName) {
+  const members = getPartyMembers();
+  const nearby = members.filter(m => m.isSelf || Math.hypot(m.x - mob.x, m.y - mob.y) <= 950);
+  const count = Math.max(1, nearby.length);
+  const mult = getPartyBonusMultiplier(count);
+  const boostedExp = Math.round(t.exp * mult);
+  const boostedZeny = Math.round(t.zeny * mult);
+
+  if (partyShareMode === 'even' && count > 1) {
+    const shareExp = Math.max(1, Math.round(boostedExp / count));
+    const shareZeny = Math.max(1, Math.round(boostedZeny / count));
+    if (nearby.some(m => m.isSelf)) {
+      gainExp(shareExp, shareZeny);
+      spawnFloatingText(player.x, player.y - 56, `+${shareExp} EXP (Party +${Math.round((mult-1)*100)}%)`, '#fde047', 12);
+      appendActivityLog('PARTY_EXP', `แชร์ EXP +${shareExp} / +${shareZeny}z จาก Lv.${t.lv} ${t.name} (${count} คน)`);
+    }
+    sendNetData({
+      type: 'partyExp', mobName: t.name, mobLv: t.lv,
+      exp: shareExp, zeny: shareZeny, count, bonusPct: Math.round((mult - 1) * 100)
+    });
+  } else if (killerName === player.name) {
+    gainExp(boostedExp, boostedZeny);
+    if (count > 1) spawnFloatingText(player.x, player.y - 56, `+${boostedExp} EXP (Bonus +${Math.round((mult-1)*100)}%)`, '#fde047', 12);
+    appendActivityLog('KILL_EXP', `ได้ EXP +${boostedExp} / +${boostedZeny}z จาก Lv.${t.lv} ${t.name}`);
+  }
+}
+
 // --- Monsters & Combat ---
+function pickMonsterTypeIndex() {
+  const pool = activeZone === 'all'
+    ? MONSTER_TYPES.map((_, i) => i)
+    : MONSTER_TYPES.map((t, i) => ({ t, i })).filter(x => x.t.tier === activeZone).map(x => x.i);
+  return pool[Math.floor(Math.random() * pool.length)];
+}
+
 function initMonsters() {
   monsters = [];
-  for (let i = 0; i < 24; i++) {
-    spawnMonster(i, i === 0 ? 4 : Math.floor(Math.random() * 4));
+  for (let i = 0; i < 36; i++) {
+    let typeIdx = pickMonsterTypeIndex();
+    if (i === 0 && activeZone === 'all') typeIdx = MONSTER_TYPES.length - 1; // Lord of Death Lv.99
+    spawnMonster(i, typeIdx);
   }
 }
 
@@ -1121,51 +1420,32 @@ function spawnMonster(id, typeIdx) {
   const t = MONSTER_TYPES[typeIdx];
   const x = 180 + Math.random() * (WORLD_W - 360);
   const y = 180 + Math.random() * (WORLD_H - 360);
-  monsters[id] = {
-    id,
-    typeIdx,
-    name: t.name,
-    x, y,
-    tx: x, ty: y,
-    hp: t.hp,
-    maxHp: t.hp,
-    alive: true,
-    respawnTimer: 0,
-    aiTimer: Math.random() * 3
-  };
+  monsters[id] = { id, typeIdx, name: t.name, x, y, tx: x, ty: y, hp: t.hp, maxHp: t.hp, alive: true, respawnTimer: 0, aiTimer: Math.random() * 3 };
 }
 
 function autoTargetNearest() {
   if (!gameStarted) return;
-  const nearest = findNearestMonster(player.x, player.y, 700);
-  if (nearest) {
-    player.targetMobId = nearest.id;
-    spawnVisualEffect(nearest.x, nearest.y, '#ef4444', 28);
-  } else {
-    spawnFloatingText(player.x, player.y - 35, 'ไม่พบมอนสเตอร์ใกล้ๆ', '#fca5a5', 12);
-  }
+  const nearest = findNearestMonster(player.x, player.y, 760);
+  if (nearest) { player.targetMobId = nearest.id; spawnSkillEffect('slash', nearest.x, nearest.y, '#ef4444', 36); }
+  else spawnFloatingText(player.x, player.y - 35, 'ไม่พบมอนสเตอร์ใกล้ๆ', '#fca5a5', 12);
 }
 
 function calcPlayerDamage(mult = 1) {
   const s = player.stats;
-  let base = 12 + s.str * 2.4;
-  if (player.job === 'Mage') base = 14 + s.int * 3.1;
-  if (player.job === 'Archer') base = 13 + s.dex * 2.6 + s.str * 0.8;
-  const variance = 0.88 + Math.random() * 0.24;
-  return Math.max(1, Math.round(base * mult * variance));
+  let base = 18 + player.lv * 14 + s.str * 6.5;
+  if (player.job === 'Mage') base = 22 + player.lv * 16 + s.int * 8.0;
+  if (player.job === 'Archer') base = 20 + player.lv * 15 + s.dex * 7.2 + s.str * 2.0;
+  const eqBonus = typeof getEquipmentBonuses === 'function' ? getEquipmentBonuses() : { atk: 0 };
+  base += eqBonus.atk;
+  return Math.max(1, Math.round(base * mult * (0.88 + Math.random() * 0.24)));
 }
 
-function hitMonster(mob, dmg, color = '#ffffff') {
+function hitMonster(mob, dmg, color = '#ffffff', fxType = 'slash') {
   if (!mob || !mob.alive) return;
-  spawnFloatingText(mob.x, mob.y - 24, dmg, color, dmg > 45 ? 17 : 14);
-  spawnVisualEffect(mob.x, mob.y, color, 35);
-
-  if (isHost || Object.keys(connections).length === 0) {
-    applyDamageToMob(mob.id, dmg, player.name);
-  } else {
-    mob.hp = Math.max(0, mob.hp - dmg);
-    sendNetData({ type: 'hitMob', mobId: mob.id, dmg, attackerName: player.name });
-  }
+  spawnFloatingText(mob.x, mob.y - 24, dmg, color, dmg > 500 ? 18 : 14);
+  spawnSkillEffect(fxType, mob.x, mob.y, color, 44);
+  if (isHost || Object.keys(connections).length === 0) applyDamageToMob(mob.id, dmg, player.name);
+  else { mob.hp = Math.max(0, mob.hp - dmg); sendNetData({ type: 'hitMob', mobId: mob.id, dmg, attackerName: player.name }); }
 }
 
 function applyDamageToMob(mobId, dmg, attackerName) {
@@ -1173,19 +1453,22 @@ function applyDamageToMob(mobId, dmg, attackerName) {
   if (!mob || !mob.alive) return;
   mob.hp -= dmg;
   if (mob.hp <= 0) {
-    mob.hp = 0;
-    mob.alive = false;
-    mob.respawnTimer = MONSTER_TYPES[mob.typeIdx].boss ? 18 : 7;
+    mob.hp = 0; mob.alive = false;
     const t = MONSTER_TYPES[mob.typeIdx];
-
+    mob.respawnTimer = t.boss ? 20 : 7;
+    spawnSkillEffect('nova', mob.x, mob.y, t.color, t.size + 36);
+    if (isHost || Object.keys(connections).length === 0) {
+      awardPartyKillRewards(mob, t, attackerName);
+    }
     if (attackerName === player.name) {
-      gainExp(t.exp, t.zeny);
-      if (Math.random() < 0.35) {
-        addItem({ id: 'red', name: 'Red Potion', icon: '🧪', count: 1, desc: 'ฟื้นฟู 65 HP' });
-      }
-      if (Math.random() < (t.boss ? 0.55 : 0.14)) {
-        addItem({ id: 'card_' + t.name, name: t.card, icon: '🃏', count: 1, isCard: true, desc: 'แตะเพื่อดูดซับพลังการ์ด' });
-        addChat('ดรอปแรร์!', `✨ ได้รับ [${t.card}] จาก ${t.name}!`, 'chat-drop');
+      if (Math.random() < 0.35) addItem({ id: 'red', name: 'Red Potion', icon: '🧪', grade: 'Normal', count: 1, desc: 'ฟื้นฟู HP' });
+      if (Math.random() < (t.boss ? 0.65 : 0.18)) {
+        const grade = getMonsterCardGrade(t);
+        const bonus = ITEM_GRADES[grade].statBonus;
+        addItem({ id: 'card_' + t.name, name: t.card, icon: '🃏', grade, count: 1, isCard: true, desc: `ดูดซับ All Stats +${bonus}` });
+        addChat('ดรอปแรร์!', `✨ ได้รับ [${grade}] ${t.card} จาก Lv.${t.lv} ${t.name}!`, 'chat-drop');
+        appendActivityLog('DROP', `ได้การ์ด [${grade}] ${t.card} จาก Lv.${t.lv} ${t.name}`);
+        saveGameState(false);
       }
     }
   }
@@ -1195,53 +1478,45 @@ function triggerSkill(idx) {
   if (!gameStarted) return;
   const sk = JOBS[player.job].skills[idx];
   if (!sk || player.skillCd[idx] > 0) return;
-  if (player.sp < sk.sp) {
-    spawnFloatingText(player.x, player.y - 35, 'SP ไม่พอ!', '#93c5fd', 12);
-    return;
-  }
+  if (player.sp < sk.sp) { spawnFloatingText(player.x, player.y - 35, 'SP ไม่พอ!', '#93c5fd', 12); return; }
 
   if (sk.type === 'heal') {
-    player.sp -= sk.sp;
-    player.skillCd[idx] = sk.cd;
-    const heal = Math.round(35 + player.stats.int * 4 + player.stats.vit * 2);
+    player.sp -= sk.sp; player.skillCd[idx] = sk.cd;
+    const heal = Math.round(60 + player.lv * 22 + player.stats.int * 9 + player.stats.vit * 5);
     player.hp = Math.min(player.maxHp, player.hp + heal);
     spawnFloatingText(player.x, player.y - 35, `+${heal}`, '#4ade80', 16);
-    spawnVisualEffect(player.x, player.y, sk.color, 60);
-    sendNetData({ type: 'fx', x: player.x, y: player.y, color: sk.color, radius: 60 });
-    updateHud();
-    return;
+    spawnSkillEffect('heal', player.x, player.y, sk.color, 85);
+    sendNetData({ type: 'fx', fx: 'heal', x: player.x, y: player.y, color: sk.color, radius: 85 });
+    updateHud(); return;
   }
 
   if (sk.type === 'single') {
     let target = monsters[player.targetMobId];
-    if (!target || !target.alive) {
-      target = findNearestMonster(player.x, player.y, JOBS[player.job].range + 120);
-    }
-    if (!target) {
-      spawnFloatingText(player.x, player.y - 35, 'ไม่มีเป้าหมาย!', '#fca5a5', 12);
-      return;
-    }
+    if (!target || !target.alive) target = findNearestMonster(player.x, player.y, JOBS[player.job].range + 140);
+    if (!target) { spawnFloatingText(player.x, player.y - 35, 'ไม่มีเป้าหมาย!', '#fca5a5', 12); return; }
     player.targetMobId = target.id;
-    player.sp -= sk.sp;
-    player.skillCd[idx] = sk.cd;
+    player.sp -= sk.sp; player.skillCd[idx] = sk.cd;
     const dmg = calcPlayerDamage(sk.mult);
-    if (player.job === 'Mage' || player.job === 'Archer') {
-      projectiles.push({ x: player.x, y: player.y, tx: target.x, ty: target.y, color: sk.color, speed: 680 });
+    if (sk.fx === 'fireball' || sk.fx === 'volley') {
+      const count = sk.fx === 'volley' ? 2 : 1;
+      for (let i = 0; i < count; i++) {
+        projectiles.push({ x: player.x + (i * 10 - 5), y: player.y + (i * 8 - 4), tx: target.x, ty: target.y, color: sk.color, speed: 740, trail: true });
+      }
     }
-    hitMonster(target, dmg, sk.color);
-    sendNetData({ type: 'fx', x: target.x, y: target.y, color: sk.color, radius: 50 });
-    updateHud();
-    return;
+    screenShake = Math.max(screenShake, 5);
+    hitMonster(target, dmg, sk.color, sk.fx);
+    sendNetData({ type: 'fx', fx: sk.fx, x: target.x, y: target.y, color: sk.color, radius: 64 });
+    updateHud(); return;
   }
 
   if (sk.type === 'aoe') {
-    player.sp -= sk.sp;
-    player.skillCd[idx] = sk.cd;
-    spawnVisualEffect(player.x, player.y, sk.color, sk.radius);
-    sendNetData({ type: 'fx', x: player.x, y: player.y, color: sk.color, radius: sk.radius });
+    player.sp -= sk.sp; player.skillCd[idx] = sk.cd;
+    screenShake = Math.max(screenShake, 10);
+    spawnSkillEffect(sk.fx, player.x, player.y, sk.color, sk.radius);
+    sendNetData({ type: 'fx', fx: sk.fx, x: player.x, y: player.y, color: sk.color, radius: sk.radius });
     monsters.forEach(m => {
       if (m.alive && Math.hypot(m.x - player.x, m.y - player.y) <= sk.radius) {
-        hitMonster(m, calcPlayerDamage(sk.mult), sk.color);
+        hitMonster(m, calcPlayerDamage(sk.mult), sk.color, sk.fx);
       }
     });
     updateHud();
@@ -1249,51 +1524,30 @@ function triggerSkill(idx) {
 }
 
 function findNearestMonster(x, y, maxDist) {
-  let best = null;
-  let bestD = maxDist;
-  monsters.forEach(m => {
-    if (!m.alive) return;
-    const d = Math.hypot(m.x - x, m.y - y);
-    if (d < bestD) { bestD = d; best = m; }
-  });
+  let best = null, bestD = maxDist;
+  monsters.forEach(m => { if (!m.alive) return; const d = Math.hypot(m.x - x, m.y - y); if (d < bestD) { bestD = d; best = m; } });
   return best;
 }
 
-// --- Input Controls (Touch & Mouse Tap on Map) ---
+// --- Input & Chat ---
 canvas.addEventListener('pointerdown', (e) => {
   if (!gameStarted) return;
-  const camX = player.x - canvas.width / 2;
-  const camY = player.y - canvas.height / 2;
+  const camX = player.x - canvas.width / 2, camY = player.y - canvas.height / 2;
   const wx = Math.max(40, Math.min(WORLD_W - 40, e.clientX + camX));
   const wy = Math.max(40, Math.min(WORLD_H - 40, e.clientY + camY));
-
   let clickedMob = null;
   for (const m of monsters) {
     if (!m.alive) continue;
-    const sz = MONSTER_TYPES[m.typeIdx].size + 22; // Larger touch hitbox for mobile fingers
-    if (Math.hypot(wx - m.x, wy - m.y) <= sz) {
-      clickedMob = m;
-      break;
-    }
+    if (Math.hypot(wx - m.x, wy - m.y) <= MONSTER_TYPES[m.typeIdx].size + 22) { clickedMob = m; break; }
   }
-
-  if (clickedMob) {
-    player.targetMobId = clickedMob.id;
-  } else {
-    player.targetMobId = null;
-    player.tx = wx;
-    player.ty = wy;
-    spawnVisualEffect(wx, wy, '#38bdf8', 18);
-  }
+  if (clickedMob) player.targetMobId = clickedMob.id;
+  else { player.targetMobId = null; player.tx = wx; player.ty = wy; spawnSkillEffect('ring', wx, wy, '#38bdf8', 22); }
 });
 
 window.addEventListener('keydown', (e) => {
   if (!gameStarted) return;
   const chatInput = document.getElementById('chatInput');
-  if (document.activeElement === chatInput) {
-    if (e.key === 'Enter') sendChat();
-    return;
-  }
+  if (document.activeElement === chatInput) { if (e.key === 'Enter') sendChat(); return; }
   if (e.key === 'Enter') { chatInput.focus(); return; }
   if (e.key === 'Tab') { e.preventDefault(); autoTargetNearest(); }
   if (e.key === '1') triggerSkill(0);
@@ -1307,124 +1561,100 @@ window.addEventListener('keydown', (e) => {
 document.getElementById('chatSendBtn').addEventListener('click', sendChat);
 function sendChat() {
   const input = document.getElementById('chatInput');
-  const text = input.value.trim();
-  input.value = '';
-  input.blur();
+  const text = input.value.trim(); input.value = ''; input.blur();
   if (!text) return;
-
-  player.chatBubble = text;
-  player.chatTimer = 4.5;
+  player.chatBubble = text; player.chatTimer = 4.5;
   addChat(player.name, text);
   sendNetData({ type: 'chat', id: player.id, name: player.name, text });
 }
-
 function addChat(sender, text, cls = '') {
   const log = document.getElementById('chatLog');
-  const div = document.createElement('div');
-  div.className = 'chat-msg ' + cls;
-  div.textContent = `${sender}: ${text}`;
-  log.appendChild(div);
-  log.scrollTop = log.scrollHeight;
+  const div = document.createElement('div'); div.className = 'chat-msg ' + cls;
+  div.textContent = `${sender}: ${text}`; log.appendChild(div); log.scrollTop = log.scrollHeight;
 }
 
-// --- Visual Effects ---
+// --- Rich Skill VFX ---
 function spawnFloatingText(x, y, text, color = '#fff', size = 14) {
   floatingTexts.push({ x, y, text: String(text), color, size, life: 1.0 });
 }
-function spawnVisualEffect(x, y, color, radius) {
-  effects.push({ x, y, color, radius, life: 0.35, maxLife: 0.35 });
+function spawnSkillEffect(fx, x, y, color, radius) {
+  effects.push({ fx, x, y, color, radius, angle: Math.random() * Math.PI * 2, life: 0.45, maxLife: 0.45 });
+  const count = fx === 'nova' || fx === 'frost' || fx === 'storm' ? 18 : 9;
+  for (let i = 0; i < count; i++) {
+    const a = (Math.PI * 2 * i) / count + Math.random() * 0.4;
+    const spd = 70 + Math.random() * 140;
+    particles.push({
+      x, y,
+      vx: Math.cos(a) * spd,
+      vy: Math.sin(a) * spd,
+      color,
+      size: 2.5 + Math.random() * 3.5,
+      life: 0.35 + Math.random() * 0.25,
+      maxLife: 0.6
+    });
+  }
 }
 
-// --- Main Loop ---
-let lastTime = performance.now();
-let netSyncTimer = 0;
-let regenTimer = 0;
+// --- Game Loop ---
+let lastTime = performance.now(), netSyncTimer = 0, regenTimer = 0;
 
 function update(dt) {
   if (!gameStarted) return;
+  screenShake = Math.max(0, screenShake - dt * 28);
 
   player.skillCd[0] = Math.max(0, player.skillCd[0] - dt);
   player.skillCd[1] = Math.max(0, player.skillCd[1] - dt);
   [0, 1].forEach(i => {
     const el = document.getElementById(`sk${i}Cd`);
-    if (player.skillCd[i] > 0) {
-      el.style.display = 'flex';
-      el.textContent = player.skillCd[i].toFixed(1);
-    } else {
-      el.style.display = 'none';
-    }
+    if (player.skillCd[i] > 0) { el.style.display = 'flex'; el.textContent = player.skillCd[i].toFixed(1); }
+    else el.style.display = 'none';
   });
-
   if (player.chatTimer > 0) player.chatTimer -= dt;
 
-  // Regen
+  autoSaveTimer += dt;
+  if (autoSaveTimer >= 15) { autoSaveTimer = 0; saveGameState(false); }
+
   regenTimer += dt;
   if (regenTimer >= 2.5) {
     regenTimer = 0;
-    if (player.hp < player.maxHp) player.hp = Math.min(player.maxHp, player.hp + 3 + Math.floor(player.stats.vit * 0.5));
-    if (player.sp < player.maxSp) player.sp = Math.min(player.maxSp, player.sp + 2 + Math.floor(player.stats.int * 0.6));
+    if (player.hp < player.maxHp) player.hp = Math.min(player.maxHp, player.hp + 8 + Math.floor(player.stats.vit * 1.2));
+    if (player.sp < player.maxSp) player.sp = Math.min(player.maxSp, player.sp + 6 + Math.floor(player.stats.int * 1.4));
     updateHud();
   }
 
-  const moveSpeed = 195 + player.stats.agi * 2.5;
-
-  // Virtual Joystick Movement Override
+  const moveSpeed = 205 + player.stats.agi * 2.5;
   if (joy.active && (Math.abs(joy.dx) > 0.08 || Math.abs(joy.dy) > 0.08)) {
     player.x = Math.max(40, Math.min(WORLD_W - 40, player.x + joy.dx * moveSpeed * dt));
     player.y = Math.max(40, Math.min(WORLD_H - 40, player.y + joy.dy * moveSpeed * dt));
-    player.tx = player.x;
-    player.ty = player.y;
+    player.tx = player.x; player.ty = player.y;
   } else {
-    // Target tracking & Auto-attack
     const jobCfg = JOBS[player.job];
     if (player.targetMobId !== null) {
       const mob = monsters[player.targetMobId];
-      if (!mob || !mob.alive) {
-        player.targetMobId = null;
-      } else {
+      if (!mob || !mob.alive) player.targetMobId = null;
+      else {
         const dist = Math.hypot(mob.x - player.x, mob.y - player.y);
-        if (dist > jobCfg.range) {
-          player.tx = mob.x;
-          player.ty = mob.y;
-        } else {
-          player.tx = player.x;
-          player.ty = player.y;
+        if (dist > jobCfg.range) { player.tx = mob.x; player.ty = mob.y; }
+        else {
+          player.tx = player.x; player.ty = player.y;
           player.atkTimer -= dt;
           if (player.atkTimer <= 0) {
-            const aspd = jobCfg.atkSpeed + player.stats.agi * 0.04;
-            player.atkTimer = 1 / aspd;
+            player.atkTimer = 1 / (jobCfg.atkSpeed + player.stats.agi * 0.04);
             if (player.job === 'Mage' || player.job === 'Archer') {
-              projectiles.push({
-                x: player.x, y: player.y, tx: mob.x, ty: mob.y,
-                color: player.job === 'Mage' ? '#60a5fa' : '#fef08a',
-                speed: 620
-              });
+              projectiles.push({ x: player.x, y: player.y, tx: mob.x, ty: mob.y, color: player.job === 'Mage' ? '#60a5fa' : '#fef08a', speed: 650, trail: true });
             }
-            hitMonster(mob, calcPlayerDamage(1), '#ffffff');
+            hitMonster(mob, calcPlayerDamage(1), '#ffffff', 'slash');
           }
         }
       }
     }
-
-    // Tap-to-move
-    const dx = player.tx - player.x;
-    const dy = player.ty - player.y;
-    const dist = Math.hypot(dx, dy);
-    if (dist > 3) {
-      const step = Math.min(dist, moveSpeed * dt);
-      player.x += (dx / dist) * step;
-      player.y += (dy / dist) * step;
-    }
+    const dx = player.tx - player.x, dy = player.ty - player.y, dist = Math.hypot(dx, dy);
+    if (dist > 3) { const step = Math.min(dist, moveSpeed * dt); player.x += (dx / dist) * step; player.y += (dy / dist) * step; }
   }
 
-  // Monster AI
   if (isHost || Object.keys(connections).length === 0) {
     monsters.forEach(m => {
-      if (!m.alive) {
-        m.respawnTimer -= dt;
-        if (m.respawnTimer <= 0) spawnMonster(m.id, m.typeIdx);
-        return;
-      }
+      if (!m.alive) { m.respawnTimer -= dt; if (m.respawnTimer <= 0) spawnMonster(m.id, pickMonsterTypeIndex()); return; }
       const t = MONSTER_TYPES[m.typeIdx];
       m.aiTimer -= dt;
       if (m.aiTimer <= 0) {
@@ -1432,16 +1662,12 @@ function update(dt) {
         m.tx = Math.max(80, Math.min(WORLD_W - 80, m.x + (Math.random() - 0.5) * 260));
         m.ty = Math.max(80, Math.min(WORLD_H - 80, m.y + (Math.random() - 0.5) * 260));
       }
-      const mdx = m.tx - m.x;
-      const mdy = m.ty - m.y;
-      const mdist = Math.hypot(mdx, mdy);
-      if (mdist > 4) {
-        m.x += (mdx / mdist) * t.speed * dt;
-        m.y += (mdy / mdist) * t.speed * dt;
-      }
-      if (m.hp < m.maxHp && Math.hypot(player.x - m.x, player.y - m.y) < 52) {
+      const mdx = m.tx - m.x, mdy = m.ty - m.y, mdist = Math.hypot(mdx, mdy);
+      if (mdist > 4) { m.x += (mdx / mdist) * t.speed * dt; m.y += (mdy / mdist) * t.speed * dt; }
+      if (m.hp < m.maxHp && Math.hypot(player.x - m.x, player.y - m.y) < 56) {
         if (Math.random() < dt * 0.85) {
-          const taken = Math.max(1, t.atk - Math.floor(player.stats.vit * 0.6));
+          const eqBonus = typeof getEquipmentBonuses === 'function' ? getEquipmentBonuses() : { def: 0 };
+          const taken = Math.max(1, Math.round(t.atk * 0.25) - Math.floor(player.stats.vit * 1.5 + eqBonus.def));
           player.hp = Math.max(1, player.hp - taken);
           spawnFloatingText(player.x, player.y - 25, `-${taken}`, '#f87171', 13);
           updateHud();
@@ -1451,265 +1677,298 @@ function update(dt) {
   }
 
   projectiles.forEach(p => {
-    const pdx = p.tx - p.x;
-    const pdy = p.ty - p.y;
-    const pd = Math.hypot(pdx, pdy);
+    const pdx = p.tx - p.x, pdy = p.ty - p.y, pd = Math.hypot(pdx, pdy);
     if (pd <= p.speed * dt) p.done = true;
-    else {
-      p.x += (pdx / pd) * p.speed * dt;
-      p.y += (pdy / pd) * p.speed * dt;
-    }
+    else { p.x += (pdx / pd) * p.speed * dt; p.y += (pdy / pd) * p.speed * dt; }
   });
   projectiles = projectiles.filter(p => !p.done);
 
   effects.forEach(ef => { ef.life -= dt; });
   effects = effects.filter(ef => ef.life > 0);
 
-  floatingTexts.forEach(ft => {
-    ft.y -= 36 * dt;
-    ft.life -= dt;
-  });
+  particles.forEach(pt => { pt.x += pt.vx * dt; pt.y += pt.vy * dt; pt.life -= dt; });
+  particles = particles.filter(pt => pt.life > 0);
+
+  floatingTexts.forEach(ft => { ft.y -= 36 * dt; ft.life -= dt; });
   floatingTexts = floatingTexts.filter(ft => ft.life > 0);
 
-  // Network Sync
   netSyncTimer += dt;
   if (netSyncTimer >= 0.066) {
     netSyncTimer = 0;
     sendNetData({ type: 'playerUpdate', player: serializePlayer() });
-    if (isHost && Object.keys(connections).length > 0) {
-      sendNetData({ type: 'mobSync', monsters });
-    }
+    if (isHost && Object.keys(connections).length > 0) sendNetData({ type: 'mobSync', monsters });
     const now = Date.now();
     let changed = false;
-    Object.keys(remotePlayers).forEach(id => {
-      if (now - remotePlayers[id].lastSeen > 8000) {
-        delete remotePlayers[id];
-        changed = true;
-      }
-    });
+    Object.keys(remotePlayers).forEach(id => { if (now - remotePlayers[id].lastSeen > 8000) { delete remotePlayers[id]; changed = true; } });
     if (changed) updatePlayerCount();
+    renderPartyPanel();
   }
 }
 
-// --- Rendering ---
 function drawCharacter(ch, isSelf) {
   const jobStyle = JOBS[ch.job] || JOBS.Novice;
-
   ctx.fillStyle = 'rgba(0,0,0,0.28)';
-  ctx.beginPath();
-  ctx.ellipse(ch.x, ch.y + 16, 15, 7, 0, 0, Math.PI * 2);
-  ctx.fill();
-
-  ctx.fillStyle = jobStyle.color;
-  ctx.beginPath();
-  ctx.roundRect(ch.x - 11, ch.y - 10, 22, 24, 6);
-  ctx.fill();
-  ctx.strokeStyle = '#1e293b';
-  ctx.lineWidth = 1.5;
-  ctx.stroke();
-
-  ctx.fillStyle = '#fde68a';
-  ctx.beginPath();
-  ctx.arc(ch.x, ch.y - 19, 12, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.stroke();
-
-  ctx.fillStyle = jobStyle.hat;
-  ctx.beginPath();
-  ctx.arc(ch.x, ch.y - 22, 12, Math.PI, Math.PI * 2);
-  ctx.fill();
-  ctx.stroke();
-
-  ctx.fillStyle = '#0f172a';
-  ctx.fillRect(ch.x - 5, ch.y - 20, 2.5, 4);
-  ctx.fillRect(ch.x + 2.5, ch.y - 20, 2.5, 4);
+  ctx.beginPath(); ctx.ellipse(ch.x, ch.y + 16, 15, 7, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = jobStyle.color; ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.roundRect(ch.x - 11, ch.y - 10, 22, 24, 6); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#fde68a'; ctx.beginPath(); ctx.arc(ch.x, ch.y - 19, 12, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = jobStyle.hat; ctx.beginPath(); ctx.arc(ch.x, ch.y - 22, 12, Math.PI, Math.PI * 2); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#0f172a'; ctx.fillRect(ch.x - 5, ch.y - 20, 2.5, 4); ctx.fillRect(ch.x + 2.5, ch.y - 20, 2.5, 4);
 
   const hpPct = Math.max(0, Math.min(1, ch.hp / ch.maxHp));
-  ctx.fillStyle = '#1e293b';
-  ctx.fillRect(ch.x - 22, ch.y + 22, 44, 5);
-  ctx.fillStyle = isSelf ? '#22c55e' : '#38bdf8';
-  ctx.fillRect(ch.x - 21, ch.y + 23, 42 * hpPct, 3);
+  ctx.fillStyle = '#1e293b'; ctx.fillRect(ch.x - 22, ch.y + 22, 44, 5);
+  ctx.fillStyle = isSelf ? '#22c55e' : '#38bdf8'; ctx.fillRect(ch.x - 21, ch.y + 23, 42 * hpPct, 3);
 
-  ctx.font = 'bold 12px Sarabun, sans-serif';
-  ctx.textAlign = 'center';
-  ctx.fillStyle = 'rgba(15, 23, 42, 0.65)';
+  ctx.font = 'bold 12px Sarabun, sans-serif'; ctx.textAlign = 'center';
   const label = `${ch.name} [${ch.job}]`;
   const w = ctx.measureText(label).width + 10;
-  ctx.fillRect(ch.x - w / 2, ch.y + 30, w, 16);
-  ctx.fillStyle = isSelf ? '#fef08a' : '#e0f2fe';
-  ctx.fillText(label, ch.x, ch.y + 42);
+  ctx.fillStyle = 'rgba(15, 23, 42, 0.65)'; ctx.fillRect(ch.x - w / 2, ch.y + 30, w, 16);
+  ctx.fillStyle = isSelf ? '#fef08a' : '#e0f2fe'; ctx.fillText(label, ch.x, ch.y + 42);
 
   if (ch.chatBubble) {
     const msg = `${ch.name} : ${ch.chatBubble}`;
     ctx.font = '12px Sarabun, sans-serif';
-    const bw = Math.max(80, ctx.measureText(msg).width + 16);
-    const bx = ch.x - bw / 2;
-    const by = ch.y - 62;
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.94)';
-    ctx.strokeStyle = '#334155';
-    ctx.lineWidth = 1.2;
-    ctx.beginPath();
-    ctx.roundRect(bx, by, bw, 22, 5);
-    ctx.fill();
-    ctx.stroke();
-    ctx.fillStyle = '#0f172a';
-    ctx.fillText(msg, ch.x, by + 15);
+    const bw = Math.max(80, ctx.measureText(msg).width + 16), bx = ch.x - bw / 2, by = ch.y - 62;
+    ctx.fillStyle = 'rgba(255,255,255,0.94)'; ctx.strokeStyle = '#334155'; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.roundRect(bx, by, bw, 22, 5); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#0f172a'; ctx.fillText(msg, ch.x, by + 15);
   }
+}
+
+const MONSTER_SPRITES = {
+  'Poring': { icon: '🫧', shape: 'blob', crown: '#f9a8d4' },
+  'Lunatic': { icon: '🐰', shape: 'bunny', earColor: '#f8fafc' },
+  'Fabre': { icon: '🐛', shape: 'worm', horn: '#fb7185' },
+  'Rocker': { icon: '🦗', shape: 'bug', wing: '#fef08a' },
+  'Drops': { icon: '💧', shape: 'blob', crown: '#fed7aa' },
+  'Muka': { icon: '🌵', shape: 'cactus', flower: '#f43f5e' },
+  'Sandman': { icon: '⏳', shape: 'golem', visor: '#f59e0b' },
+  'Orc Warrior': { icon: '🪓', shape: 'orc', tusk: '#fef9c3' },
+  'Nine Tail': { icon: '🦊', shape: 'fox', tail: '#fde047' },
+  'Raydric': { icon: '🛡️', shape: 'knight', plume: '#ef4444' },
+  'Baphomet Jr.': { icon: '😈', shape: 'horn', horn: '#fbbf24' },
+  'Dark Priest': { icon: '🕯️', shape: 'mage', trim: '#c084fc' },
+  'Archangeling': { icon: '👼', shape: 'angel', wing: '#ffffff' },
+  'Lord of Death': { icon: '💀', shape: 'skull', aura: '#a855f7' }
+};
+
+function drawMonsterShape(t, x, y, bounce) {
+  const s = t.size;
+  const spec = MONSTER_SPRITES[t.name] || { shape: 'blob' };
+  ctx.save();
+  ctx.translate(x, y + bounce);
+
+  if (spec.shape === 'bunny') {
+    ctx.fillStyle = t.color; ctx.strokeStyle = '#334155'; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.ellipse(-s * 0.35, -s * 0.95, s * 0.2, s * 0.65, -0.15, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(s * 0.35, -s * 0.95, s * 0.2, s * 0.65, 0.15, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(0, 0, s * 0.95, s * 0.8, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  } else if (spec.shape === 'worm') {
+    ctx.fillStyle = t.color; ctx.strokeStyle = '#334155'; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.ellipse(-s * 0.45, s * 0.2, s * 0.55, s * 0.45, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(s * 0.2, 0, s * 0.72, s * 0.65, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = spec.horn || '#fb7185'; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.moveTo(s * 0.25, -s * 0.55); ctx.lineTo(s * 0.48, -s * 1.02); ctx.stroke();
+  } else if (spec.shape === 'bug') {
+    ctx.fillStyle = spec.wing || '#fef08a'; ctx.strokeStyle = '#334155'; ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.ellipse(-s * 0.65, -s * 0.2, s * 0.48, s * 0.3, -0.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(s * 0.65, -s * 0.2, s * 0.48, s * 0.3, 0.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = t.color;
+    ctx.beginPath(); ctx.ellipse(0, 0, s * 0.85, s * 0.75, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  } else if (spec.shape === 'cactus') {
+    ctx.fillStyle = t.color; ctx.strokeStyle = '#14532d'; ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.roundRect(-s * 0.65, -s * 0.85, s * 1.3, s * 1.65, 10); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = spec.flower || '#f43f5e';
+    ctx.beginPath(); ctx.arc(0, -s * 0.92, s * 0.28, 0, Math.PI * 2); ctx.fill();
+  } else if (spec.shape === 'golem') {
+    ctx.fillStyle = t.color; ctx.strokeStyle = '#334155'; ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.roundRect(-s * 0.85, -s * 0.8, s * 1.7, s * 1.6, 6); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = spec.visor || '#f59e0b';
+    ctx.fillRect(-s * 0.55, -s * 0.22, s * 1.1, s * 0.26);
+  } else if (spec.shape === 'orc') {
+    ctx.fillStyle = t.color; ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.roundRect(-s * 0.9, -s * 0.82, s * 1.8, s * 1.6, 9); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = spec.tusk || '#fef9c3';
+    ctx.beginPath(); ctx.moveTo(-s * 0.45, s * 0.25); ctx.lineTo(-s * 0.62, -s * 0.12); ctx.lineTo(-s * 0.25, s * 0.18); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(s * 0.45, s * 0.25); ctx.lineTo(s * 0.62, -s * 0.12); ctx.lineTo(s * 0.25, s * 0.18); ctx.fill();
+  } else if (spec.shape === 'fox') {
+    ctx.fillStyle = spec.tail || '#fde047';
+    ctx.beginPath(); ctx.ellipse(-s * 0.75, s * 0.2, s * 0.55, s * 0.32, -0.4, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(s * 0.75, s * 0.2, s * 0.55, s * 0.32, 0.4, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = t.color; ctx.strokeStyle = '#78350f'; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(-s * 0.7, -s * 0.3); ctx.lineTo(-s * 0.55, -s * 1.05); ctx.lineTo(-s * 0.15, -s * 0.55); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(s * 0.7, -s * 0.3); ctx.lineTo(s * 0.55, -s * 1.05); ctx.lineTo(s * 0.15, -s * 0.55); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(0, 0, s * 0.88, s * 0.78, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  } else if (spec.shape === 'knight') {
+    ctx.fillStyle = t.color; ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(0, -s * 1.05); ctx.lineTo(s * 0.9, -s * 0.25); ctx.lineTo(s * 0.65, s * 0.85); ctx.lineTo(-s * 0.65, s * 0.85); ctx.lineTo(-s * 0.9, -s * 0.25); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = spec.plume || '#ef4444';
+    ctx.beginPath(); ctx.arc(0, -s * 0.92, s * 0.26, 0, Math.PI * 2); ctx.fill();
+  } else if (spec.shape === 'horn') {
+    ctx.strokeStyle = spec.horn || '#fbbf24'; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.arc(-s * 0.55, -s * 0.45, s * 0.48, Math.PI * 0.4, Math.PI * 1.65); ctx.stroke();
+    ctx.beginPath(); ctx.arc(s * 0.55, -s * 0.45, s * 0.48, -Math.PI * 0.65, Math.PI * 0.6); ctx.stroke();
+    ctx.fillStyle = t.color; ctx.strokeStyle = '#1e1b4b'; ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.ellipse(0, 0, s * 0.9, s * 0.8, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  } else if (spec.shape === 'mage') {
+    ctx.fillStyle = t.color; ctx.strokeStyle = spec.trim || '#c084fc'; ctx.lineWidth = 2.2;
+    ctx.beginPath(); ctx.moveTo(0, -s * 1.15); ctx.lineTo(s * 0.95, s * 0.78); ctx.lineTo(-s * 0.95, s * 0.78); ctx.closePath(); ctx.fill(); ctx.stroke();
+  } else if (spec.shape === 'angel') {
+    ctx.fillStyle = spec.wing || '#ffffff'; ctx.strokeStyle = '#7dd3fc'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.ellipse(-s * 0.95, -s * 0.1, s * 0.55, s * 0.34, -0.35, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(s * 0.95, -s * 0.1, s * 0.55, s * 0.34, 0.35, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = t.color;
+    ctx.beginPath(); ctx.ellipse(0, 0, s * 0.86, s * 0.78, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = '#fde047'; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.ellipse(0, -s * 0.95, s * 0.52, s * 0.16, 0, 0, Math.PI * 2); ctx.stroke();
+  } else if (spec.shape === 'skull') {
+    ctx.strokeStyle = spec.aura || '#a855f7'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(0, 0, s * 1.08, 0, Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = t.color; ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2.2;
+    ctx.beginPath(); ctx.arc(0, -s * 0.1, s * 0.86, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillRect(-s * 0.45, s * 0.45, s * 0.9, s * 0.38);
+  } else {
+    ctx.fillStyle = t.color; ctx.strokeStyle = t.boss ? '#fbbf24' : '#334155'; ctx.lineWidth = t.boss ? 2.6 : 1.6;
+    ctx.beginPath(); ctx.ellipse(0, 0, s, s * 0.82, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    if (spec.crown) {
+      ctx.fillStyle = spec.crown;
+      ctx.beginPath(); ctx.arc(0, -s * 0.65, s * 0.22, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+
+  // Eyes + Icon badge
+  ctx.fillStyle = spec.shape === 'skull' ? '#ef4444' : '#0f172a';
+  ctx.beginPath(); ctx.arc(-s * 0.3, -s * 0.08, 2.5, 0, Math.PI * 2); ctx.arc(s * 0.3, -s * 0.08, 2.5, 0, Math.PI * 2); ctx.fill();
+  if (spec.icon) {
+    ctx.font = `${Math.max(11, Math.round(s * 0.42))}px sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.fillText(spec.icon, 0, -s * 0.92);
+  }
+  ctx.restore();
 }
 
 function drawMonster(m) {
   if (!m.alive) return;
   const t = MONSTER_TYPES[m.typeIdx];
-
   if (player.targetMobId === m.id) {
-    ctx.strokeStyle = '#ef4444';
-    ctx.lineWidth = 2.5;
-    ctx.beginPath();
-    ctx.ellipse(m.x, m.y + t.size * 0.6, t.size + 8, (t.size + 8) * 0.5, 0, 0, Math.PI * 2);
-    ctx.stroke();
+    ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.ellipse(m.x, m.y + t.size * 0.6, t.size + 8, (t.size + 8) * 0.5, 0, 0, Math.PI * 2); ctx.stroke();
   }
-
   ctx.fillStyle = 'rgba(0,0,0,0.24)';
-  ctx.beginPath();
-  ctx.ellipse(m.x, m.y + t.size * 0.65, t.size * 0.85, t.size * 0.38, 0, 0, Math.PI * 2);
-  ctx.fill();
+  ctx.beginPath(); ctx.ellipse(m.x, m.y + t.size * 0.65, t.size * 0.85, t.size * 0.38, 0, 0, Math.PI * 2); ctx.fill();
 
   const bounce = Math.sin(performance.now() * 0.006 + m.id) * 2.5;
-  ctx.fillStyle = t.color;
-  ctx.strokeStyle = '#334155';
-  ctx.lineWidth = 1.6;
-  ctx.beginPath();
-  ctx.ellipse(m.x, m.y + bounce, t.size, t.size * 0.82, 0, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.stroke();
-
-  if (t.boss) {
-    ctx.fillStyle = '#ffffff';
-    ctx.beginPath();
-    ctx.ellipse(m.x - t.size - 6, m.y - 6 + bounce, 12, 6, -0.4, 0, Math.PI * 2);
-    ctx.ellipse(m.x + t.size + 6, m.y - 6 + bounce, 12, 6, 0.4, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
-  }
-
-  ctx.fillStyle = '#0f172a';
-  ctx.beginPath();
-  ctx.arc(m.x - t.size * 0.32, m.y - 2 + bounce, 2.3, 0, Math.PI * 2);
-  ctx.arc(m.x + t.size * 0.32, m.y - 2 + bounce, 2.3, 0, Math.PI * 2);
-  ctx.fill();
+  drawMonsterShape(t, m.x, m.y, bounce);
 
   const hpPct = Math.max(0, m.hp / m.maxHp);
-  ctx.fillStyle = '#1e293b';
-  ctx.fillRect(m.x - 20, m.y + t.size + 6, 40, 4);
-  ctx.fillStyle = '#ef4444';
-  ctx.fillRect(m.x - 19, m.y + t.size + 7, 38 * hpPct, 2);
+  ctx.fillStyle = '#1e293b'; ctx.fillRect(m.x - 22, m.y + t.size + 6, 44, 4);
+  ctx.fillStyle = t.boss ? '#f59e0b' : '#ef4444'; ctx.fillRect(m.x - 21, m.y + t.size + 7, 42 * hpPct, 2);
 
-  ctx.font = '11px Sarabun, sans-serif';
-  ctx.textAlign = 'center';
-  ctx.fillStyle = '#ffffff';
-  ctx.strokeStyle = 'rgba(0,0,0,0.75)';
-  ctx.lineWidth = 2.5;
-  ctx.strokeText(t.name, m.x, m.y + t.size + 21);
-  ctx.fillText(t.name, m.x, m.y + t.size + 21);
+  ctx.font = 'bold 11px Sarabun, sans-serif'; ctx.textAlign = 'center';
+  const spec = MONSTER_SPRITES[t.name];
+  const tag = `${t.boss ? '👑 ' : ''}${spec && spec.icon ? spec.icon + ' ' : ''}Lv.${t.lv} ${t.name}`;
+  ctx.fillStyle = t.boss ? '#fde047' : '#ffffff'; ctx.strokeStyle = 'rgba(0,0,0,0.8)'; ctx.lineWidth = 2.6;
+  ctx.strokeText(tag, m.x, m.y + t.size + 21); ctx.fillText(tag, m.x, m.y + t.size + 21);
+}
+
+function drawSkillEffect(ef) {
+  const p = 1 - ef.life / ef.maxLife;
+  const alpha = ef.life / ef.maxLife;
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.translate(ef.x, ef.y);
+
+  if (ef.fx === 'slash') {
+    ctx.rotate(ef.angle + p * 1.4);
+    ctx.strokeStyle = ef.color; ctx.lineWidth = 6 * alpha;
+    ctx.beginPath(); ctx.arc(0, 0, ef.radius * (0.65 + p * 0.35), -1.1, 1.1); ctx.stroke();
+  } else if (ef.fx === 'frost') {
+    for (let i = 0; i < 6; i++) {
+      const a = (Math.PI * 2 * i) / 6 + p * 0.5;
+      ctx.strokeStyle = '#7dd3fc'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(a) * ef.radius * p, Math.sin(a) * ef.radius * p); ctx.stroke();
+    }
+    ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(0, 0, ef.radius * p, 0, Math.PI * 2); ctx.stroke();
+  } else if (ef.fx === 'nova' || ef.fx === 'fireball') {
+    const grad = ctx.createRadialGradient(0, 0, 4, 0, 0, ef.radius * (0.35 + p * 0.75));
+    grad.addColorStop(0, '#fff7ed');
+    grad.addColorStop(0.5, ef.color);
+    grad.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = grad;
+    ctx.beginPath(); ctx.arc(0, 0, ef.radius * (0.35 + p * 0.75), 0, Math.PI * 2); ctx.fill();
+  } else if (ef.fx === 'storm' || ef.fx === 'volley') {
+    for (let i = 0; i < 7; i++) {
+      const ox = (Math.random() - 0.5) * ef.radius * 1.3;
+      const oy = (Math.random() - 0.5) * ef.radius * 1.3;
+      ctx.strokeStyle = ef.color; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.moveTo(ox, oy - 36); ctx.lineTo(ox, oy + 8); ctx.stroke();
+    }
+  } else if (ef.fx === 'heal') {
+    ctx.strokeStyle = '#4ade80'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(0, 0, ef.radius * (0.4 + p * 0.6), 0, Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = '#86efac';
+    ctx.fillRect(-10, -3, 20, 6); ctx.fillRect(-3, -10, 6, 20);
+  } else {
+    ctx.strokeStyle = ef.color; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.arc(0, 0, ef.radius * (0.5 + p * 0.6), 0, Math.PI * 2); ctx.stroke();
+  }
+  ctx.restore();
 }
 
 function render() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-  const camX = player.x - canvas.width / 2;
-  const camY = player.y - canvas.height / 2;
+  const sx = (Math.random() - 0.5) * screenShake;
+  const sy = (Math.random() - 0.5) * screenShake;
+  const camX = player.x - canvas.width / 2 + sx;
+  const camY = player.y - canvas.height / 2 + sy;
 
   ctx.save();
   ctx.translate(-camX, -camY);
+  ctx.fillStyle = '#5da14e'; ctx.fillRect(0, 0, WORLD_W, WORLD_H);
 
-  ctx.fillStyle = '#5da14e';
-  ctx.fillRect(0, 0, WORLD_W, WORLD_H);
-
-  ctx.strokeStyle = 'rgba(255,255,255,0.08)';
-  ctx.lineWidth = 1;
-  const tile = 80;
-  for (let x = 0; x <= WORLD_W; x += tile) {
-    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, WORLD_H); ctx.stroke();
-  }
-  for (let y = 0; y <= WORLD_H; y += tile) {
-    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(WORLD_W, y); ctx.stroke();
-  }
-
-  ctx.strokeStyle = '#3f6212';
-  ctx.lineWidth = 12;
-  ctx.strokeRect(6, 6, WORLD_W - 12, WORLD_H - 12);
+  ctx.strokeStyle = 'rgba(255,255,255,0.08)'; ctx.lineWidth = 1;
+  for (let x = 0; x <= WORLD_W; x += 80) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, WORLD_H); ctx.stroke(); }
+  for (let y = 0; y <= WORLD_H; y += 80) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(WORLD_W, y); ctx.stroke(); }
 
   props.forEach(p => {
     if (p.type === 'flower') {
-      ctx.fillStyle = '#fef08a';
-      ctx.beginPath(); ctx.arc(p.x, p.y, 4, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#f43f5e';
-      ctx.beginPath(); ctx.arc(p.x + 6, p.y + 3, 3.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fef08a'; ctx.beginPath(); ctx.arc(p.x, p.y, 4, 0, Math.PI * 2); ctx.fill();
     } else if (p.type === 'rock') {
-      ctx.fillStyle = '#94a3b8';
-      ctx.beginPath(); ctx.ellipse(p.x, p.y, 14, 9, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#94a3b8'; ctx.beginPath(); ctx.ellipse(p.x, p.y, 14, 9, 0, 0, Math.PI * 2); ctx.fill();
     } else {
-      ctx.fillStyle = '#78350f';
-      ctx.fillRect(p.x - 5, p.y - 10, 10, 22);
-      ctx.fillStyle = '#2f6f26';
-      ctx.beginPath(); ctx.arc(p.x, p.y - 24, 24, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#3f8f34';
-      ctx.beginPath(); ctx.arc(p.x - 6, p.y - 28, 16, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#78350f'; ctx.fillRect(p.x - 5, p.y - 10, 10, 22);
+      ctx.fillStyle = '#2f6f26'; ctx.beginPath(); ctx.arc(p.x, p.y - 24, 24, 0, Math.PI * 2); ctx.fill();
     }
   });
 
   const renderables = [];
   monsters.forEach(m => { if (m.alive) renderables.push({ y: m.y, draw: () => drawMonster(m) }); });
   Object.values(remotePlayers).forEach(rp => { renderables.push({ y: rp.y, draw: () => drawCharacter(rp, false) }); });
-  if (gameStarted) {
-    renderables.push({
-      y: player.y,
-      draw: () => drawCharacter({ ...player, chatBubble: player.chatTimer > 0 ? player.chatBubble : '' }, true)
-    });
-  }
+  if (gameStarted) renderables.push({ y: player.y, draw: () => drawCharacter({ ...player, chatBubble: player.chatTimer > 0 ? player.chatBubble : '' }, true) });
   renderables.sort((a, b) => a.y - b.y);
   renderables.forEach(r => r.draw());
 
-  effects.forEach(ef => {
-    const alpha = ef.life / ef.maxLife;
-    ctx.save();
-    ctx.globalAlpha = alpha * 0.65;
-    ctx.strokeStyle = ef.color;
-    ctx.fillStyle = ef.color;
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.arc(ef.x, ef.y, ef.radius * (1.15 - alpha * 0.35), 0, Math.PI * 2);
-    ctx.stroke();
-    ctx.globalAlpha = alpha * 0.22;
-    ctx.fill();
-    ctx.restore();
+  effects.forEach(drawSkillEffect);
+  particles.forEach(pt => {
+    ctx.save(); ctx.globalAlpha = Math.max(0, pt.life / pt.maxLife);
+    ctx.fillStyle = pt.color; ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.size, 0, Math.PI * 2); ctx.fill(); ctx.restore();
   });
-
   projectiles.forEach(p => {
-    ctx.fillStyle = p.color;
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, 6, 0, Math.PI * 2);
-    ctx.fill();
+    ctx.fillStyle = p.color; ctx.beginPath(); ctx.arc(p.x, p.y, 7, 0, Math.PI * 2); ctx.fill();
   });
-
   floatingTexts.forEach(ft => {
-    ctx.font = `bold ${ft.size}px Sarabun, sans-serif`;
-    ctx.textAlign = 'center';
-    ctx.strokeStyle = '#0f172a';
-    ctx.lineWidth = 3;
-    ctx.strokeText(ft.text, ft.x, ft.y);
-    ctx.fillStyle = ft.color;
-    ctx.fillText(ft.text, ft.x, ft.y);
+    ctx.font = `bold ${ft.size}px Sarabun, sans-serif`; ctx.textAlign = 'center';
+    ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 3; ctx.strokeText(ft.text, ft.x, ft.y);
+    ctx.fillStyle = ft.color; ctx.fillText(ft.text, ft.x, ft.y);
   });
-
   ctx.restore();
 }
 
 function loop(now) {
   const dt = Math.min(0.05, (now - lastTime) / 1000);
   lastTime = now;
-  update(dt);
-  render();
+  update(dt); render();
   requestAnimationFrame(loop);
 }
 requestAnimationFrame(loop);
