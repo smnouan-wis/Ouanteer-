@@ -2,23 +2,35 @@
 <html lang="th">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
 <title>Midgard Online — Ragnarok Classic 2.5D Multiplayer</title>
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap');
-  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
-  body {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  html, body {
+    width: 100%;
+    height: 100%;
     background: #141923;
     font-family: 'Sarabun', Tahoma, sans-serif;
     overflow: hidden;
+    overscroll-behavior: none;
+    touch-action: none;
     color: #222;
   }
   canvas#gameCanvas {
     display: block;
     width: 100vw;
-    height: 100vh;
+    height: 100dvh;
     cursor: crosshair;
+    touch-action: none;
   }
 
   /* RO Classic Window Theme */
@@ -34,7 +46,7 @@
     background: linear-gradient(180deg, #6b8cc7 0%, #446299 100%);
     color: #fff;
     font-weight: 700;
-    padding: 4px 10px;
+    padding: 4px 8px;
     border-bottom: 1px solid #354e7a;
     border-radius: 4px 4px 0 0;
     display: flex;
@@ -47,49 +59,54 @@
     background: linear-gradient(180deg, #ffffff 0%, #dce4f2 100%);
     border: 1px solid #6b82ab;
     border-radius: 4px;
-    padding: 4px 10px;
+    padding: 5px 10px;
     font-family: inherit;
     font-size: 12px;
     font-weight: 600;
     color: #1e293b;
     cursor: pointer;
     box-shadow: 0 1px 2px rgba(0,0,0,0.15);
-    transition: all 0.1s;
+    transition: transform 0.08s;
   }
-  .ro-btn:hover { background: linear-gradient(180deg, #fff 0%, #c8d6ee 100%); }
-  .ro-btn:active { transform: translateY(1px); }
+  .ro-btn:active { transform: scale(0.96); }
   .ro-btn-primary {
     background: linear-gradient(180deg, #5c88da 0%, #3b63b0 100%);
     border-color: #2c4c8a;
     color: #fff;
   }
-  .ro-btn-primary:hover { background: linear-gradient(180deg, #6d97e6 0%, #4670c2 100%); }
 
-  /* Login Modal */
+  /* Login Modal (Mobile Scroll Friendly) */
   #loginOverlay {
     position: fixed;
     inset: 0;
-    background: radial-gradient(circle at center, rgba(24,36,58,0.78) 0%, rgba(10,14,22,0.92) 100%);
+    background: radial-gradient(circle at center, rgba(24,36,58,0.82) 0%, rgba(10,14,22,0.95) 100%);
     display: flex;
     align-items: center;
     justify-content: center;
+    padding: 12px;
     z-index: 100;
+    overflow-y: auto;
+    touch-action: pan-y;
   }
   #loginBox {
-    width: 390px;
-    max-width: 94vw;
+    width: 400px;
+    max-width: 100%;
+    max-height: 92dvh;
+    overflow-y: auto;
   }
-  .login-body { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+  .login-body { padding: 14px; display: flex; flex-direction: column; gap: 10px; }
   .form-group { display: flex; flex-direction: column; gap: 4px; }
   .form-group label { font-weight: 700; font-size: 12px; color: #334155; }
   .ro-input {
     border: 1px solid #8fa3c4;
     border-radius: 4px;
-    padding: 7px 10px;
+    padding: 8px 10px;
     font-family: inherit;
-    font-size: 13px;
+    font-size: 15px; /* Prevents iOS auto-zoom */
     background: #fff;
     outline: none;
+    user-select: text;
+    -webkit-user-select: text;
   }
   .ro-input:focus { border-color: #3b63b0; box-shadow: 0 0 0 2px rgba(59,99,176,0.2); }
 
@@ -104,9 +121,7 @@
     padding: 8px;
     background: #fff;
     cursor: pointer;
-    transition: all 0.15s;
   }
-  .job-card:hover { border-color: #4a72bd; background: #f4f8ff; }
   .job-card.selected {
     border-color: #2f5bb0;
     background: #e3edff;
@@ -115,23 +130,23 @@
   .job-card .j-name { font-weight: 700; font-size: 13px; color: #1e3a8a; }
   .job-card .j-desc { font-size: 11px; color: #475569; margin-top: 2px; }
 
-  /* HUD Elements */
+  /* HUD Elements (Desktop & Mobile Responsive) */
   #hudBasic {
     position: fixed;
-    top: 10px;
-    left: 10px;
-    width: 245px;
+    top: max(8px, env(safe-area-inset-top));
+    left: max(8px, env(safe-area-inset-left));
+    width: 240px;
     z-index: 20;
   }
-  .hud-content { padding: 8px 10px; }
-  .char-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
-  .char-name { font-weight: 700; font-size: 14px; color: #0f172a; }
+  .hud-content { padding: 6px 8px; }
+  .char-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; }
+  .char-name { font-weight: 700; font-size: 13px; color: #0f172a; }
   .char-job { font-size: 11px; color: #3b63b0; font-weight: 700; }
-  .bar-row { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; font-size: 11px; font-weight: 700; }
-  .bar-label { width: 22px; color: #334155; }
+  .bar-row { display: flex; align-items: center; gap: 5px; margin-bottom: 3px; font-size: 10px; font-weight: 700; }
+  .bar-label { width: 20px; color: #334155; }
   .bar-track {
     flex: 1;
-    height: 12px;
+    height: 11px;
     background: #cbd5e1;
     border: 1px solid #64748b;
     border-radius: 3px;
@@ -146,40 +161,52 @@
     position: absolute;
     inset: 0;
     text-align: center;
-    font-size: 10px;
+    font-size: 9px;
     line-height: 10px;
     color: #0f172a;
     text-shadow: 0 0 2px #fff;
   }
-  .hud-actions { display: flex; gap: 4px; margin-top: 6px; flex-wrap: wrap; }
-  .hud-actions .ro-btn { flex: 1; padding: 3px 6px; font-size: 11px; }
+  .hud-actions { display: flex; gap: 4px; margin-top: 5px; }
+  .hud-actions .ro-btn { flex: 1; padding: 5px 4px; font-size: 11px; position: relative; }
+  .stat-badge {
+    position: absolute;
+    top: -4px;
+    right: -3px;
+    background: #ef4444;
+    color: #fff;
+    font-size: 9px;
+    font-weight: 700;
+    padding: 0 4px;
+    border-radius: 8px;
+    display: none;
+  }
 
   /* Room Box */
   #hudRoom {
     position: fixed;
-    top: 10px;
-    right: 10px;
-    width: 245px;
+    top: max(8px, env(safe-area-inset-top));
+    right: max(8px, env(safe-area-inset-right));
+    width: 230px;
     z-index: 20;
   }
-  .room-body { padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; }
+  .room-body { padding: 6px 8px; display: flex; flex-direction: column; gap: 4px; }
   .room-row { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
   .room-code {
     background: #fff;
     border: 1px solid #94a3b8;
-    padding: 3px 8px;
+    padding: 3px 6px;
     border-radius: 4px;
     font-family: monospace;
     font-weight: 700;
-    font-size: 13px;
+    font-size: 12px;
     color: #1e3a8a;
     flex: 1;
     text-align: center;
   }
   .status-dot {
     display: inline-block;
-    width: 8px;
-    height: 8px;
+    width: 7px;
+    height: 7px;
     border-radius: 50%;
     background: #94a3b8;
     margin-right: 4px;
@@ -187,23 +214,55 @@
   .status-dot.online { background: #22c55e; box-shadow: 0 0 5px #22c55e; }
   .status-dot.connecting { background: #f59e0b; }
 
-  /* Skill Hotbar */
+  /* Mobile Virtual Joystick (Bottom Left) */
+  #joystickZone {
+    position: fixed;
+    bottom: max(18px, env(safe-area-inset-bottom));
+    left: max(18px, env(safe-area-inset-left));
+    width: 120px;
+    height: 120px;
+    z-index: 25;
+    display: none;
+    touch-action: none;
+  }
+  #joystickBase {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.18);
+    border: 2px solid rgba(255, 255, 255, 0.45);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    position: relative;
+  }
+  #joystickKnob {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #ffffff, #cbd5e1);
+    border: 2px solid #4a628a;
+    position: absolute;
+    top: 34px;
+    left: 34px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.4);
+  }
+
+  /* Skill & Action Hotbar (Bottom Right on Mobile, Bottom Center on Desktop) */
   #skillBar {
     position: fixed;
-    bottom: 12px;
+    bottom: max(14px, env(safe-area-inset-bottom));
     left: 50%;
     transform: translateX(-50%);
     display: flex;
     gap: 6px;
-    padding: 6px 10px;
-    z-index: 20;
+    padding: 6px 8px;
+    z-index: 25;
   }
   .skill-slot {
     width: 54px;
     height: 54px;
     background: #1e293b;
     border: 2px solid #64748b;
-    border-radius: 6px;
+    border-radius: 8px;
     color: #fff;
     display: flex;
     flex-direction: column;
@@ -215,12 +274,12 @@
     text-align: center;
     padding: 2px;
   }
-  .skill-slot:hover { border-color: #93c5fd; }
+  .skill-slot:active { transform: scale(0.93); border-color: #fbbf24; }
   .skill-slot .key-badge {
     position: absolute;
     top: 2px;
     left: 4px;
-    font-size: 10px;
+    font-size: 9px;
     color: #fbbf24;
     font-weight: 700;
   }
@@ -231,32 +290,32 @@
   .cd-overlay {
     position: absolute;
     inset: 0;
-    background: rgba(0,0,0,0.68);
+    background: rgba(0,0,0,0.72);
     display: flex;
     align-items: center;
     justify-content: center;
     font-weight: 700;
     font-size: 13px;
     color: #fde047;
-    border-radius: 4px;
+    border-radius: 6px;
   }
 
   /* Chat Box */
   #chatBox {
     position: fixed;
-    bottom: 12px;
-    left: 10px;
-    width: 310px;
-    max-width: 44vw;
-    z-index: 20;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    left: max(10px, env(safe-area-inset-left));
+    width: 300px;
+    z-index: 22;
   }
   #chatLog {
-    height: 105px;
+    height: 95px;
     overflow-y: auto;
-    padding: 6px 8px;
+    padding: 5px 8px;
     font-size: 12px;
-    background: rgba(255,255,255,0.88);
+    background: rgba(255,255,255,0.9);
     line-height: 1.35;
+    touch-action: pan-y;
   }
   .chat-msg { margin-bottom: 2px; word-break: break-word; }
   .chat-sys { color: #2563eb; font-weight: 600; }
@@ -268,36 +327,40 @@
   #chatInput {
     flex: 1;
     border: none;
-    padding: 5px 8px;
+    padding: 6px 8px;
     font-family: inherit;
-    font-size: 12px;
+    font-size: 14px;
     outline: none;
     border-radius: 0 0 0 4px;
+    user-select: text;
+    -webkit-user-select: text;
   }
   #chatSendBtn {
     border: none;
     border-left: 1px solid #94a3b8;
     border-radius: 0 0 4px 0;
-    padding: 0 10px;
+    padding: 0 12px;
   }
 
   /* Floating Panels (Stats / Inventory) */
   .side-panel {
     position: fixed;
-    top: 135px;
-    left: 10px;
-    width: 245px;
-    z-index: 30;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 280px;
+    max-width: 92vw;
+    z-index: 60;
     display: none;
   }
-  .panel-body { padding: 8px 10px; }
+  .panel-body { padding: 10px 12px; }
   .stat-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 3px 0;
+    padding: 5px 0;
     border-bottom: 1px dashed #cbd5e1;
-    font-size: 12px;
+    font-size: 13px;
   }
   .inv-grid {
     display: grid;
@@ -308,13 +371,63 @@
   .inv-item {
     background: #fff;
     border: 1px solid #94a3b8;
-    border-radius: 4px;
-    padding: 6px 2px;
+    border-radius: 6px;
+    padding: 8px 2px;
     text-align: center;
     cursor: pointer;
     font-size: 11px;
   }
-  .inv-item:hover { border-color: #2563eb; background: #eff6ff; }
+
+  /* Mobile Portrait & Landscape Adjustments */
+  @media (max-width: 860px) {
+    #hudBasic {
+      width: 47vw;
+      max-width: 205px;
+    }
+    #hudRoom {
+      width: 47vw;
+      max-width: 195px;
+    }
+    .room-code { font-size: 11px; padding: 3px 4px; }
+    #btnCopyRoom { padding: 4px 6px; font-size: 11px; }
+    #netStatusText { font-size: 10px !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    #joystickZone {
+      display: block;
+    }
+
+    #skillBar {
+      left: auto;
+      right: max(10px, env(safe-area-inset-right));
+      bottom: max(14px, env(safe-area-inset-bottom));
+      transform: none;
+      display: grid;
+      grid-template-columns: repeat(3, 52px);
+      gap: 6px;
+      padding: 6px;
+    }
+    .skill-slot {
+      width: 52px;
+      height: 52px;
+      font-size: 10px;
+    }
+    .key-badge { display: none; }
+
+    /* Compact Chat Drawer on Mobile */
+    #chatBox {
+      bottom: auto;
+      top: 138px;
+      left: max(8px, env(safe-area-inset-left));
+      width: 220px;
+      max-width: 56vw;
+      opacity: 0.92;
+    }
+    #chatBox.collapsed #chatLog,
+    #chatBox.collapsed #chatInputRow {
+      display: none;
+    }
+    #chatLog { height: 74px; font-size: 11px; }
+  }
 </style>
 </head>
 <body>
@@ -325,7 +438,7 @@
 <div id="loginOverlay">
   <div id="loginBox" class="ro-window">
     <div class="ro-titlebar">
-      <span>⚔️ Midgard Online — Ragnarok 2.5D Multiplayer</span>
+      <span>⚔️ Midgard Online — Mobile & PC</span>
       <span>Prontera Field</span>
     </div>
     <div class="login-body">
@@ -362,10 +475,10 @@
           <input id="inputRoom" class="ro-input" style="flex:1; text-transform:uppercase;" type="text" maxlength="12" placeholder="ว่างไว้ = สร้างห้องใหม่" />
           <button type="button" id="btnGenRoom" class="ro-btn">สุ่มรหัส</button>
         </div>
-        <span style="font-size:11px; color:#475569;">* ใส่รหัสห้องเดียวกับเพื่อนเพื่อเจอกันแบบเรียลไทม์ (P2P อัตโนมัติ)</span>
+        <span style="font-size:11px; color:#475569;">* ใส่รหัสห้องเดียวกับเพื่อนเพื่อเจอกันแบบเรียลไทม์</span>
       </div>
 
-      <button id="btnStartGame" class="ro-btn ro-btn-primary" style="padding:9px; font-size:14px;">เข้าสู่โลก Midgard</button>
+      <button id="btnStartGame" class="ro-btn ro-btn-primary" style="padding:11px; font-size:15px;">เข้าสู่โลก Midgard</button>
     </div>
   </div>
 </div>
@@ -373,43 +486,39 @@
 <!-- Basic Info HUD -->
 <div id="hudBasic" class="ro-window" style="display:none;">
   <div class="ro-titlebar">
-    <span>Basic Info</span>
-    <span id="hudLv">Base Lv.1</span>
+    <span id="hudName">Player</span>
+    <span id="hudLv">Lv.1</span>
   </div>
   <div class="hud-content">
     <div class="char-header">
-      <span class="char-name" id="hudName">Player</span>
       <span class="char-job" id="hudJob">Novice</span>
+      <span style="font-size:11px; color:#334155;">Zeny: <b id="hudZeny">0</b>z</span>
     </div>
     <div class="bar-row">
       <span class="bar-label">HP</span>
       <div class="bar-track">
         <div id="barHp" class="bar-fill hp-fill" style="width:100%"></div>
-        <div id="txtHp" class="bar-text">100 / 100</div>
+        <div id="txtHp" class="bar-text">100/100</div>
       </div>
     </div>
     <div class="bar-row">
       <span class="bar-label">SP</span>
       <div class="bar-track">
         <div id="barSp" class="bar-fill sp-fill" style="width:100%"></div>
-        <div id="txtSp" class="bar-text">50 / 50</div>
+        <div id="txtSp" class="bar-text">50/50</div>
       </div>
     </div>
     <div class="bar-row">
       <span class="bar-label">EXP</span>
-      <div class="bar-track" style="height:9px;">
+      <div class="bar-track" style="height:8px;">
         <div id="barExp" class="bar-fill exp-fill" style="width:0%"></div>
-        <div id="txtExp" class="bar-text" style="font-size:9px; line-height:8px;">0%</div>
+        <div id="txtExp" class="bar-text" style="font-size:8px; line-height:7px;">0%</div>
       </div>
     </div>
-    <div style="font-size:11px; color:#334155; display:flex; justify-content:space-between; margin-top:4px;">
-      <span>Zeny: <b id="hudZeny">0</b> z</span>
-      <span>Stat Pt: <b id="hudStatPt" style="color:#dc2626;">0</b></span>
-    </div>
     <div class="hud-actions">
-      <button class="ro-btn" onclick="togglePanel('statPanel')">Status (S)</button>
-      <button class="ro-btn" onclick="togglePanel('invPanel')">Item (I)</button>
-      <button class="ro-btn" onclick="usePotion('red')">Red Pot</button>
+      <button class="ro-btn" onclick="togglePanel('statPanel')">Stat <span id="statBadge" class="stat-badge">0</span></button>
+      <button class="ro-btn" onclick="togglePanel('invPanel')">Item</button>
+      <button class="ro-btn" onclick="toggleChatCollapse()">Chat</button>
     </div>
   </div>
 </div>
@@ -417,58 +526,69 @@
 <!-- Room & Multiplayer HUD -->
 <div id="hudRoom" class="ro-window" style="display:none;">
   <div class="ro-titlebar">
-    <span><span id="netDot" class="status-dot"></span>Party / Room</span>
-    <span id="playerCount">1 คนในห้อง</span>
+    <span><span id="netDot" class="status-dot"></span>Party</span>
+    <span id="playerCount">1 คน</span>
   </div>
   <div class="room-body">
     <div class="room-row">
       <div class="room-code" id="displayRoomId">------</div>
-      <button class="ro-btn" id="btnCopyRoom">📋 คัดลอก</button>
+      <button class="ro-btn" id="btnCopyRoom">คัดลอก</button>
     </div>
-    <div id="netStatusText" style="font-size:11px; color:#475569;">กำลังเชื่อมต่อเครือข่าย...</div>
+    <div id="netStatusText" style="font-size:11px; color:#475569;">กำลังเชื่อมต่อ...</div>
   </div>
 </div>
 
-<!-- Status Panel -->
+<!-- Status Panel (Centered Modal for Mobile & PC) -->
 <div id="statPanel" class="ro-window side-panel">
   <div class="ro-titlebar">
-    <span>Status</span>
-    <span style="cursor:pointer;" onclick="togglePanel('statPanel')">✖</span>
+    <span>Status (แต้มคงเหลือ: <b id="hudStatPt">0</b>)</span>
+    <span style="cursor:pointer; padding:0 4px;" onclick="togglePanel('statPanel')">✖</span>
   </div>
   <div class="panel-body">
-    <div class="stat-row"><span>STR (พลังโจมตี)</span><div><b id="stStr">5</b> <button class="ro-btn" style="padding:1px 6px;" onclick="addStat('str')">+</button></div></div>
-    <div class="stat-row"><span>AGI (ความเร็วตี/หลบ)</span><div><b id="stAgi">5</b> <button class="ro-btn" style="padding:1px 6px;" onclick="addStat('agi')">+</button></div></div>
-    <div class="stat-row"><span>VIT (เลือดสูงสุด)</span><div><b id="stVit">5</b> <button class="ro-btn" style="padding:1px 6px;" onclick="addStat('vit')">+</button></div></div>
-    <div class="stat-row"><span>INT (พลังเวท/SP)</span><div><b id="stInt">5</b> <button class="ro-btn" style="padding:1px 6px;" onclick="addStat('int')">+</button></div></div>
-    <div class="stat-row"><span>DEX (แม่นยำ/ธนู)</span><div><b id="stDex">5</b> <button class="ro-btn" style="padding:1px 6px;" onclick="addStat('dex')">+</button></div></div>
-    <div style="font-size:11px; color:#475569; margin-top:6px;">คลิกบนพื้นเพื่อเดิน หรือคลิกมอนสเตอร์เพื่อโจมตีอัตโนมัติ</div>
+    <div class="stat-row"><span>STR (พลังโจมตี)</span><div><b id="stStr">5</b> <button class="ro-btn" style="padding:3px 10px;" onclick="addStat('str')">+</button></div></div>
+    <div class="stat-row"><span>AGI (ความเร็วตี/เดิน)</span><div><b id="stAgi">5</b> <button class="ro-btn" style="padding:3px 10px;" onclick="addStat('agi')">+</button></div></div>
+    <div class="stat-row"><span>VIT (เลือดสูงสุด)</span><div><b id="stVit">5</b> <button class="ro-btn" style="padding:3px 10px;" onclick="addStat('vit')">+</button></div></div>
+    <div class="stat-row"><span>INT (พลังเวท/SP)</span><div><b id="stInt">5</b> <button class="ro-btn" style="padding:3px 10px;" onclick="addStat('int')">+</button></div></div>
+    <div class="stat-row"><span>DEX (แม่นยำ/ธนู)</span><div><b id="stDex">5</b> <button class="ro-btn" style="padding:3px 10px;" onclick="addStat('dex')">+</button></div></div>
   </div>
 </div>
 
 <!-- Inventory Panel -->
-<div id="invPanel" class="ro-window side-panel" style="left:265px;">
+<div id="invPanel" class="ro-window side-panel">
   <div class="ro-titlebar">
-    <span>Inventory (คลิกเพื่อใช้)</span>
-    <span style="cursor:pointer;" onclick="togglePanel('invPanel')">✖</span>
+    <span>Inventory (แตะเพื่อใช้)</span>
+    <span style="cursor:pointer; padding:0 4px;" onclick="togglePanel('invPanel')">✖</span>
   </div>
   <div class="panel-body">
     <div class="inv-grid" id="invGrid"></div>
   </div>
 </div>
 
-<!-- Skill Hotbar -->
+<!-- Virtual Joystick for Mobile -->
+<div id="joystickZone">
+  <div id="joystickBase">
+    <div id="joystickKnob"></div>
+  </div>
+</div>
+
+<!-- Skill & Combat Action Hotbar -->
 <div id="skillBar" class="ro-window" style="display:none;">
   <div class="skill-slot" onclick="triggerSkill(0)">
     <span class="key-badge">1</span>
-    <span id="sk0Name">Skill 1</span>
+    <span id="sk0Name" style="font-weight:700;">Skill 1</span>
     <span class="sp-cost" id="sk0Sp">10 SP</span>
     <div id="sk0Cd" class="cd-overlay" style="display:none;"></div>
   </div>
   <div class="skill-slot" onclick="triggerSkill(1)">
     <span class="key-badge">2</span>
-    <span id="sk1Name">Skill 2</span>
+    <span id="sk1Name" style="font-weight:700;">Skill 2</span>
     <span class="sp-cost" id="sk1Sp">15 SP</span>
     <div id="sk1Cd" class="cd-overlay" style="display:none;"></div>
+  </div>
+  <div class="skill-slot" style="background:#7f1d1d; border-color:#f87171;" onclick="autoTargetNearest()">
+    <span class="key-badge">TAB</span>
+    <span style="font-weight:700;">⚔️ ตีใกล้สุด</span>
+    <span class="sp-cost" style="color:#fecaca;">Auto</span>
   </div>
   <div class="skill-slot" onclick="usePotion('red')">
     <span class="key-badge">3</span>
@@ -486,7 +606,7 @@
 <div id="chatBox" class="ro-window" style="display:none;">
   <div id="chatLog"></div>
   <div id="chatInputRow">
-    <input id="chatInput" type="text" maxlength="80" placeholder="กด Enter เพื่อพิมพ์แชทกับเพื่อน..." />
+    <input id="chatInput" type="text" maxlength="80" placeholder="พิมพ์แชทกับเพื่อน..." />
     <button id="chatSendBtn" class="ro-btn">ส่ง</button>
   </div>
 </div>
@@ -584,12 +704,15 @@ const player = {
 };
 
 let monsters = [];
-let remotePlayers = {}; // peerId -> player state
+let remotePlayers = {};
 let floatingTexts = [];
 let effects = [];
 let projectiles = [];
 
-// Decorations (Trees, Flowers, Stone Paths)
+// Virtual Joystick State
+const joy = { active: false, pointerId: null, dx: 0, dy: 0 };
+
+// Decorations
 const props = [];
 for (let i = 0; i < 95; i++) {
   props.push({
@@ -636,7 +759,7 @@ document.getElementById('btnStartGame').addEventListener('click', () => {
   document.getElementById('loginOverlay').style.display = 'none';
   document.getElementById('hudBasic').style.display = 'block';
   document.getElementById('hudRoom').style.display = 'block';
-  document.getElementById('skillBar').style.display = 'flex';
+  document.getElementById('skillBar').style.display = window.innerWidth <= 860 ? 'grid' : 'flex';
   document.getElementById('chatBox').style.display = 'block';
 
   document.getElementById('displayRoomId').textContent = roomCode;
@@ -652,26 +775,76 @@ document.getElementById('btnStartGame').addEventListener('click', () => {
   renderInventory();
   gameStarted = true;
 
-  addChat('ระบบ', `ยินดีต้อนรับ ${player.name} (${player.job}) สู่ Prontera South Field!`, 'chat-sys');
-  addChat('ระบบ', `คลิกพื้นเพื่อเดิน | คลิกมอนสเตอร์เพื่อโจมตี | กดเลข 1-2 ใช้สกิล`, 'chat-sys');
+  addChat('ระบบ', `ยินดีต้อนรับ ${player.name} (${player.job})!`, 'chat-sys');
+  addChat('ระบบ', `ใช้จอยซ้ายหรือแตะพื้นเพื่อเดิน และกดปุ่ม "ตีใกล้สุด" เพื่อล่ามอนสเตอร์`, 'chat-sys');
 });
 
-// --- Multiplayer via PeerJS (Host-Client Mesh per Room) ---
+function toggleChatCollapse() {
+  document.getElementById('chatBox').classList.toggle('collapsed');
+}
+
+// --- Virtual Joystick Logic ---
+const joyZone = document.getElementById('joystickZone');
+const joyKnob = document.getElementById('joystickKnob');
+
+joyZone.addEventListener('pointerdown', (e) => {
+  e.stopPropagation();
+  joy.active = true;
+  joy.pointerId = e.pointerId;
+  joyZone.setPointerCapture(e.pointerId);
+  updateJoystick(e);
+});
+
+joyZone.addEventListener('pointermove', (e) => {
+  if (!joy.active || e.pointerId !== joy.pointerId) return;
+  updateJoystick(e);
+});
+
+function resetJoystick() {
+  joy.active = false;
+  joy.pointerId = null;
+  joy.dx = 0;
+  joy.dy = 0;
+  joyKnob.style.transform = 'translate(0px, 0px)';
+}
+joyZone.addEventListener('pointerup', resetJoystick);
+joyZone.addEventListener('pointercancel', resetJoystick);
+
+function updateJoystick(e) {
+  const rect = joyZone.getBoundingClientRect();
+  const cx = rect.left + rect.width / 2;
+  const cy = rect.top + rect.height / 2;
+  const maxR = rect.width * 0.34;
+  let vx = e.clientX - cx;
+  let vy = e.clientY - cy;
+  const dist = Math.hypot(vx, vy);
+  if (dist > maxR) {
+    vx = (vx / dist) * maxR;
+    vy = (vy / dist) * maxR;
+  }
+  joyKnob.style.transform = `translate(${vx}px, ${vy}px)`;
+  joy.dx = vx / maxR;
+  joy.dy = vy / maxR;
+  if (dist > 6) {
+    player.targetMobId = null;
+  }
+}
+
+// --- Multiplayer via PeerJS ---
 let peer = null;
 let isHost = false;
-let connections = {}; // peerId -> DataConnection
+let connections = {};
 
 function initMultiplayer(room) {
   const cleanRoom = room.replace(/[^A-Z0-9-]/g, '');
   const hostPeerId = 'midgard-ro-host-' + cleanRoom;
-  setNetStatus('connecting', 'กำลังสร้าง/ค้นหาห้อง...');
+  setNetStatus('connecting', 'กำลังค้นหาห้อง...');
 
   peer = new Peer(hostPeerId);
 
-  peer.on('open', (id) => {
-    // Successfully claimed host ID -> We are Room Host!
+  peer.on('open', () => {
     isHost = true;
-    setNetStatus('online', 'คุณเป็นหัวหน้าห้อง (Host) รอเพื่อนเข้า...');
+    setNetStatus('online', 'หัวหน้าห้อง (Host) รอเพื่อน...');
     updatePlayerCount();
   });
 
@@ -681,20 +854,19 @@ function initMultiplayer(room) {
 
   peer.on('error', (err) => {
     if (err.type === 'unavailable-id') {
-      // Host already exists -> Connect as Client!
       isHost = false;
       peer.destroy();
       peer = new Peer();
       peer.on('open', () => {
-        setNetStatus('connecting', 'กำลังเข้าร่วมห้องของเพื่อน...');
+        setNetStatus('connecting', 'กำลังเข้าห้องเพื่อน...');
         const conn = peer.connect(hostPeerId, { reliable: true });
         setupConnection(conn);
       });
       peer.on('error', () => {
-        setNetStatus('', 'โหมดออฟไลน์ (เชื่อมต่อเครือข่ายไม่สำเร็จ)');
+        setNetStatus('', 'โหมดเล่นคนเดียว');
       });
     } else {
-      setNetStatus('', 'โหมดเล่นคนเดียว / รอการเชื่อมต่อ');
+      setNetStatus('', 'โหมดเล่นคนเดียว');
     }
   });
 }
@@ -702,7 +874,7 @@ function initMultiplayer(room) {
 function setupConnection(conn) {
   conn.on('open', () => {
     connections[conn.peer] = conn;
-    setNetStatus('online', isHost ? 'เชื่อมต่อกับเพื่อนในห้องแล้ว!' : 'เชื่อมต่อเข้าห้องสำเร็จ!');
+    setNetStatus('online', 'เชื่อมต่อเพื่อนสำเร็จ!');
     sendNetData({ type: 'hello', player: serializePlayer() }, conn);
     updatePlayerCount();
   });
@@ -712,10 +884,9 @@ function setupConnection(conn) {
 
     if (data.type === 'hello') {
       remotePlayers[data.player.id] = { ...data.player, lastSeen: Date.now() };
-      addChat('ปาร์ตี้', `${data.player.name} (${data.player.job}) เข้าร่วมแมปแล้ว!`, 'chat-sys');
+      addChat('ปาร์ตี้', `${data.player.name} (${data.player.job}) เข้าแมปแล้ว!`, 'chat-sys');
       updatePlayerCount();
       if (isHost) {
-        // Send current monsters and other players to newcomer
         sendNetData({ type: 'worldSync', monsters, players: getAllPlayersMap() }, conn);
         broadcastExcept(conn.peer, { type: 'playerUpdate', player: data.player });
       }
@@ -732,7 +903,7 @@ function setupConnection(conn) {
     } else if (data.type === 'mobSync' && !isHost) {
       monsters = data.monsters;
     } else if (data.type === 'hitMob' && isHost) {
-      applyDamageToMob(data.mobId, data.dmg, data.attackerName, data.color);
+      applyDamageToMob(data.mobId, data.dmg, data.attackerName);
     } else if (data.type === 'fx') {
       spawnVisualEffect(data.x, data.y, data.color, data.radius || 45);
       if (isHost) broadcastExcept(conn.peer, data);
@@ -796,7 +967,7 @@ function setNetStatus(state, text) {
 
 function updatePlayerCount() {
   const count = 1 + Object.keys(remotePlayers).length;
-  document.getElementById('playerCount').textContent = `${count} คนในห้อง`;
+  document.getElementById('playerCount').textContent = `${count} คน`;
 }
 
 // --- Stats, Leveling & Inventory ---
@@ -831,7 +1002,7 @@ function gainExp(amount, zenyGain) {
     recalcStats(true);
     spawnFloatingText(player.x, player.y - 45, 'LEVEL UP!', '#fde047', 18);
     spawnVisualEffect(player.x, player.y, '#fde047', 85);
-    addChat('ระบบ', `ยินดีด้วย! คุณเลื่อนระดับเป็น Base Lv.${player.lv} (+3 Stat Points)`, 'chat-sys');
+    addChat('ระบบ', `เลเวลอัป! Base Lv.${player.lv} (+3 Stat Points)`, 'chat-sys');
   }
   updateHud();
 }
@@ -879,7 +1050,7 @@ function useInventoryItem(index) {
     player.stats.dex += 1;
     recalcStats(false);
     spawnVisualEffect(player.x, player.y, '#c084fc', 75);
-    addChat('ระบบ', `ดูดซับพลัง ${item.name} สำเร็จ! All Stats +1 ถาวร`, 'chat-drop');
+    addChat('ระบบ', `ดูดซับ ${item.name} สำเร็จ! All Stats +1`, 'chat-drop');
     renderInventory();
     updateHud();
   }
@@ -892,7 +1063,6 @@ function renderInventory() {
     if (item.count <= 0) return;
     const div = document.createElement('div');
     div.className = 'inv-item';
-    div.title = item.desc;
     div.innerHTML = `<div style="font-size:18px;">${item.icon}</div><div style="font-weight:700; font-size:10px;">${item.name}</div><div style="color:#475569;">x${item.count}</div>`;
     div.onclick = () => useInventoryItem(idx);
     grid.appendChild(div);
@@ -900,17 +1070,25 @@ function renderInventory() {
 }
 
 function updateHud() {
-  document.getElementById('hudLv').textContent = `Base Lv.${player.lv}`;
+  document.getElementById('hudLv').textContent = `Lv.${player.lv}`;
   document.getElementById('hudName').textContent = player.name;
   document.getElementById('hudJob').textContent = player.job;
   document.getElementById('barHp').style.width = `${(player.hp / player.maxHp) * 100}%`;
-  document.getElementById('txtHp').textContent = `${Math.ceil(player.hp)} / ${player.maxHp}`;
+  document.getElementById('txtHp').textContent = `${Math.ceil(player.hp)}/${player.maxHp}`;
   document.getElementById('barSp').style.width = `${(player.sp / player.maxSp) * 100}%`;
-  document.getElementById('txtSp').textContent = `${Math.ceil(player.sp)} / ${player.maxSp}`;
+  document.getElementById('txtSp').textContent = `${Math.ceil(player.sp)}/${player.maxSp}`;
   document.getElementById('barExp').style.width = `${(player.exp / player.maxExp) * 100}%`;
   document.getElementById('txtExp').textContent = `${Math.floor((player.exp / player.maxExp) * 100)}%`;
   document.getElementById('hudZeny').textContent = player.zeny;
   document.getElementById('hudStatPt').textContent = player.statPt;
+
+  const badge = document.getElementById('statBadge');
+  if (player.statPt > 0) {
+    badge.style.display = 'inline-block';
+    badge.textContent = player.statPt;
+  } else {
+    badge.style.display = 'none';
+  }
 
   document.getElementById('stStr').textContent = player.stats.str;
   document.getElementById('stAgi').textContent = player.stats.agi;
@@ -926,7 +1104,9 @@ function updateHud() {
 
 function togglePanel(id) {
   const el = document.getElementById(id);
-  el.style.display = el.style.display === 'block' ? 'none' : 'block';
+  const isOpen = el.style.display === 'block';
+  document.querySelectorAll('.side-panel').forEach(p => p.style.display = 'none');
+  if (!isOpen) el.style.display = 'block';
 }
 
 // --- Monsters & Combat ---
@@ -955,6 +1135,17 @@ function spawnMonster(id, typeIdx) {
   };
 }
 
+function autoTargetNearest() {
+  if (!gameStarted) return;
+  const nearest = findNearestMonster(player.x, player.y, 700);
+  if (nearest) {
+    player.targetMobId = nearest.id;
+    spawnVisualEffect(nearest.x, nearest.y, '#ef4444', 28);
+  } else {
+    spawnFloatingText(player.x, player.y - 35, 'ไม่พบมอนสเตอร์ใกล้ๆ', '#fca5a5', 12);
+  }
+}
+
 function calcPlayerDamage(mult = 1) {
   const s = player.stats;
   let base = 12 + s.str * 2.4;
@@ -970,15 +1161,14 @@ function hitMonster(mob, dmg, color = '#ffffff') {
   spawnVisualEffect(mob.x, mob.y, color, 35);
 
   if (isHost || Object.keys(connections).length === 0) {
-    applyDamageToMob(mob.id, dmg, player.name, color);
+    applyDamageToMob(mob.id, dmg, player.name);
   } else {
-    // Optimistic local visual + send hit to host
     mob.hp = Math.max(0, mob.hp - dmg);
-    sendNetData({ type: 'hitMob', mobId: mob.id, dmg, attackerName: player.name, color });
+    sendNetData({ type: 'hitMob', mobId: mob.id, dmg, attackerName: player.name });
   }
 }
 
-function applyDamageToMob(mobId, dmg, attackerName, color) {
+function applyDamageToMob(mobId, dmg, attackerName) {
   const mob = monsters[mobId];
   if (!mob || !mob.alive) return;
   mob.hp -= dmg;
@@ -994,8 +1184,8 @@ function applyDamageToMob(mobId, dmg, attackerName, color) {
         addItem({ id: 'red', name: 'Red Potion', icon: '🧪', count: 1, desc: 'ฟื้นฟู 65 HP' });
       }
       if (Math.random() < (t.boss ? 0.55 : 0.14)) {
-        addItem({ id: 'card_' + t.name, name: t.card, icon: '🃏', count: 1, isCard: true, desc: 'คลิกเพื่อดูดซับพลังการ์ด' });
-        addChat('ดรอปแรร์!', `✨ คุณได้รับ [${t.card}] จาก ${t.name}!`, 'chat-drop');
+        addItem({ id: 'card_' + t.name, name: t.card, icon: '🃏', count: 1, isCard: true, desc: 'แตะเพื่อดูดซับพลังการ์ด' });
+        addChat('ดรอปแรร์!', `✨ ได้รับ [${t.card}] จาก ${t.name}!`, 'chat-drop');
       }
     }
   }
@@ -1025,7 +1215,7 @@ function triggerSkill(idx) {
   if (sk.type === 'single') {
     let target = monsters[player.targetMobId];
     if (!target || !target.alive) {
-      target = findNearestMonster(player.x, player.y, JOBS[player.job].range + 60);
+      target = findNearestMonster(player.x, player.y, JOBS[player.job].range + 120);
     }
     if (!target) {
       spawnFloatingText(player.x, player.y - 35, 'ไม่มีเป้าหมาย!', '#fca5a5', 12);
@@ -1069,7 +1259,7 @@ function findNearestMonster(x, y, maxDist) {
   return best;
 }
 
-// --- Input Controls ---
+// --- Input Controls (Touch & Mouse Tap on Map) ---
 canvas.addEventListener('pointerdown', (e) => {
   if (!gameStarted) return;
   const camX = player.x - canvas.width / 2;
@@ -1077,11 +1267,10 @@ canvas.addEventListener('pointerdown', (e) => {
   const wx = Math.max(40, Math.min(WORLD_W - 40, e.clientX + camX));
   const wy = Math.max(40, Math.min(WORLD_H - 40, e.clientY + camY));
 
-  // Check if clicked a monster
   let clickedMob = null;
   for (const m of monsters) {
     if (!m.alive) continue;
-    const sz = MONSTER_TYPES[m.typeIdx].size + 14;
+    const sz = MONSTER_TYPES[m.typeIdx].size + 22; // Larger touch hitbox for mobile fingers
     if (Math.hypot(wx - m.x, wy - m.y) <= sz) {
       clickedMob = m;
       break;
@@ -1106,6 +1295,7 @@ window.addEventListener('keydown', (e) => {
     return;
   }
   if (e.key === 'Enter') { chatInput.focus(); return; }
+  if (e.key === 'Tab') { e.preventDefault(); autoTargetNearest(); }
   if (e.key === '1') triggerSkill(0);
   if (e.key === '2') triggerSkill(1);
   if (e.key === '3') usePotion('red');
@@ -1153,7 +1343,6 @@ let regenTimer = 0;
 function update(dt) {
   if (!gameStarted) return;
 
-  // Cooldowns & Chat Bubble
   player.skillCd[0] = Math.max(0, player.skillCd[0] - dt);
   player.skillCd[1] = Math.max(0, player.skillCd[1] - dt);
   [0, 1].forEach(i => {
@@ -1168,7 +1357,7 @@ function update(dt) {
 
   if (player.chatTimer > 0) player.chatTimer -= dt;
 
-  // Natural HP/SP Regen
+  // Regen
   regenTimer += dt;
   if (regenTimer >= 2.5) {
     regenTimer = 0;
@@ -1177,49 +1366,58 @@ function update(dt) {
     updateHud();
   }
 
-  // Target tracking & Auto-attack
-  const jobCfg = JOBS[player.job];
-  if (player.targetMobId !== null) {
-    const mob = monsters[player.targetMobId];
-    if (!mob || !mob.alive) {
-      player.targetMobId = null;
-    } else {
-      const dist = Math.hypot(mob.x - player.x, mob.y - player.y);
-      if (dist > jobCfg.range) {
-        player.tx = mob.x;
-        player.ty = mob.y;
+  const moveSpeed = 195 + player.stats.agi * 2.5;
+
+  // Virtual Joystick Movement Override
+  if (joy.active && (Math.abs(joy.dx) > 0.08 || Math.abs(joy.dy) > 0.08)) {
+    player.x = Math.max(40, Math.min(WORLD_W - 40, player.x + joy.dx * moveSpeed * dt));
+    player.y = Math.max(40, Math.min(WORLD_H - 40, player.y + joy.dy * moveSpeed * dt));
+    player.tx = player.x;
+    player.ty = player.y;
+  } else {
+    // Target tracking & Auto-attack
+    const jobCfg = JOBS[player.job];
+    if (player.targetMobId !== null) {
+      const mob = monsters[player.targetMobId];
+      if (!mob || !mob.alive) {
+        player.targetMobId = null;
       } else {
-        player.tx = player.x;
-        player.ty = player.y;
-        player.atkTimer -= dt;
-        if (player.atkTimer <= 0) {
-          const aspd = jobCfg.atkSpeed + player.stats.agi * 0.04;
-          player.atkTimer = 1 / aspd;
-          if (player.job === 'Mage' || player.job === 'Archer') {
-            projectiles.push({
-              x: player.x, y: player.y, tx: mob.x, ty: mob.y,
-              color: player.job === 'Mage' ? '#60a5fa' : '#fef08a',
-              speed: 620
-            });
+        const dist = Math.hypot(mob.x - player.x, mob.y - player.y);
+        if (dist > jobCfg.range) {
+          player.tx = mob.x;
+          player.ty = mob.y;
+        } else {
+          player.tx = player.x;
+          player.ty = player.y;
+          player.atkTimer -= dt;
+          if (player.atkTimer <= 0) {
+            const aspd = jobCfg.atkSpeed + player.stats.agi * 0.04;
+            player.atkTimer = 1 / aspd;
+            if (player.job === 'Mage' || player.job === 'Archer') {
+              projectiles.push({
+                x: player.x, y: player.y, tx: mob.x, ty: mob.y,
+                color: player.job === 'Mage' ? '#60a5fa' : '#fef08a',
+                speed: 620
+              });
+            }
+            hitMonster(mob, calcPlayerDamage(1), '#ffffff');
           }
-          hitMonster(mob, calcPlayerDamage(1), '#ffffff');
         }
       }
     }
+
+    // Tap-to-move
+    const dx = player.tx - player.x;
+    const dy = player.ty - player.y;
+    const dist = Math.hypot(dx, dy);
+    if (dist > 3) {
+      const step = Math.min(dist, moveSpeed * dt);
+      player.x += (dx / dist) * step;
+      player.y += (dy / dist) * step;
+    }
   }
 
-  // Player Movement
-  const dx = player.tx - player.x;
-  const dy = player.ty - player.y;
-  const dist = Math.hypot(dx, dy);
-  if (dist > 3) {
-    const moveSpeed = 195 + player.stats.agi * 2.5;
-    const step = Math.min(dist, moveSpeed * dt);
-    player.x += (dx / dist) * step;
-    player.y += (dy / dist) * step;
-  }
-
-  // Monster AI (Host or Solo runs AI)
+  // Monster AI
   if (isHost || Object.keys(connections).length === 0) {
     monsters.forEach(m => {
       if (!m.alive) {
@@ -1241,7 +1439,6 @@ function update(dt) {
         m.x += (mdx / mdist) * t.speed * dt;
         m.y += (mdy / mdist) * t.speed * dt;
       }
-      // Retaliate if damaged and player is close
       if (m.hp < m.maxHp && Math.hypot(player.x - m.x, player.y - m.y) < 52) {
         if (Math.random() < dt * 0.85) {
           const taken = Math.max(1, t.atk - Math.floor(player.stats.vit * 0.6));
@@ -1253,14 +1450,12 @@ function update(dt) {
     });
   }
 
-  // Projectiles & Effects
   projectiles.forEach(p => {
     const pdx = p.tx - p.x;
     const pdy = p.ty - p.y;
     const pd = Math.hypot(pdx, pdy);
-    if (pd <= p.speed * dt) {
-      p.done = true;
-    } else {
+    if (pd <= p.speed * dt) p.done = true;
+    else {
       p.x += (pdx / pd) * p.speed * dt;
       p.y += (pdy / pd) * p.speed * dt;
     }
@@ -1276,7 +1471,7 @@ function update(dt) {
   });
   floatingTexts = floatingTexts.filter(ft => ft.life > 0);
 
-  // Network Sync (15 times/sec)
+  // Network Sync
   netSyncTimer += dt;
   if (netSyncTimer >= 0.066) {
     netSyncTimer = 0;
@@ -1284,7 +1479,6 @@ function update(dt) {
     if (isHost && Object.keys(connections).length > 0) {
       sendNetData({ type: 'mobSync', monsters });
     }
-    // Prune timed-out remote players
     const now = Date.now();
     let changed = false;
     Object.keys(remotePlayers).forEach(id => {
@@ -1297,17 +1491,15 @@ function update(dt) {
   }
 }
 
-// --- Rendering (RO Classic 2.5D Aesthetic) ---
+// --- Rendering ---
 function drawCharacter(ch, isSelf) {
   const jobStyle = JOBS[ch.job] || JOBS.Novice;
 
-  // Shadow
   ctx.fillStyle = 'rgba(0,0,0,0.28)';
   ctx.beginPath();
   ctx.ellipse(ch.x, ch.y + 16, 15, 7, 0, 0, Math.PI * 2);
   ctx.fill();
 
-  // Body (Chibi 2.5D Sprite)
   ctx.fillStyle = jobStyle.color;
   ctx.beginPath();
   ctx.roundRect(ch.x - 11, ch.y - 10, 22, 24, 6);
@@ -1316,33 +1508,28 @@ function drawCharacter(ch, isSelf) {
   ctx.lineWidth = 1.5;
   ctx.stroke();
 
-  // Head
   ctx.fillStyle = '#fde68a';
   ctx.beginPath();
   ctx.arc(ch.x, ch.y - 19, 12, 0, Math.PI * 2);
   ctx.fill();
   ctx.stroke();
 
-  // Hair / Hat
   ctx.fillStyle = jobStyle.hat;
   ctx.beginPath();
   ctx.arc(ch.x, ch.y - 22, 12, Math.PI, Math.PI * 2);
   ctx.fill();
   ctx.stroke();
 
-  // Eyes
   ctx.fillStyle = '#0f172a';
   ctx.fillRect(ch.x - 5, ch.y - 20, 2.5, 4);
   ctx.fillRect(ch.x + 2.5, ch.y - 20, 2.5, 4);
 
-  // HP Bar under character
   const hpPct = Math.max(0, Math.min(1, ch.hp / ch.maxHp));
   ctx.fillStyle = '#1e293b';
   ctx.fillRect(ch.x - 22, ch.y + 22, 44, 5);
   ctx.fillStyle = isSelf ? '#22c55e' : '#38bdf8';
   ctx.fillRect(ch.x - 21, ch.y + 23, 42 * hpPct, 3);
 
-  // Name & Job tag
   ctx.font = 'bold 12px Sarabun, sans-serif';
   ctx.textAlign = 'center';
   ctx.fillStyle = 'rgba(15, 23, 42, 0.65)';
@@ -1352,7 +1539,6 @@ function drawCharacter(ch, isSelf) {
   ctx.fillStyle = isSelf ? '#fef08a' : '#e0f2fe';
   ctx.fillText(label, ch.x, ch.y + 42);
 
-  // RO Classic Speech Bubble
   if (ch.chatBubble) {
     const msg = `${ch.name} : ${ch.chatBubble}`;
     ctx.font = '12px Sarabun, sans-serif';
@@ -1375,22 +1561,19 @@ function drawMonster(m) {
   if (!m.alive) return;
   const t = MONSTER_TYPES[m.typeIdx];
 
-  // Target ring
   if (player.targetMobId === m.id) {
     ctx.strokeStyle = '#ef4444';
-    ctx.lineWidth = 2;
+    ctx.lineWidth = 2.5;
     ctx.beginPath();
     ctx.ellipse(m.x, m.y + t.size * 0.6, t.size + 8, (t.size + 8) * 0.5, 0, 0, Math.PI * 2);
     ctx.stroke();
   }
 
-  // Shadow
   ctx.fillStyle = 'rgba(0,0,0,0.24)';
   ctx.beginPath();
   ctx.ellipse(m.x, m.y + t.size * 0.65, t.size * 0.85, t.size * 0.38, 0, 0, Math.PI * 2);
   ctx.fill();
 
-  // Slime/Monster Blob Body
   const bounce = Math.sin(performance.now() * 0.006 + m.id) * 2.5;
   ctx.fillStyle = t.color;
   ctx.strokeStyle = '#334155';
@@ -1400,7 +1583,6 @@ function drawMonster(m) {
   ctx.fill();
   ctx.stroke();
 
-  // Angeling Wings
   if (t.boss) {
     ctx.fillStyle = '#ffffff';
     ctx.beginPath();
@@ -1410,14 +1592,12 @@ function drawMonster(m) {
     ctx.stroke();
   }
 
-  // Cute Eyes
   ctx.fillStyle = '#0f172a';
   ctx.beginPath();
   ctx.arc(m.x - t.size * 0.32, m.y - 2 + bounce, 2.3, 0, Math.PI * 2);
   ctx.arc(m.x + t.size * 0.32, m.y - 2 + bounce, 2.3, 0, Math.PI * 2);
   ctx.fill();
 
-  // Monster HP & Name
   const hpPct = Math.max(0, m.hp / m.maxHp);
   ctx.fillStyle = '#1e293b';
   ctx.fillRect(m.x - 20, m.y + t.size + 6, 40, 4);
@@ -1442,11 +1622,9 @@ function render() {
   ctx.save();
   ctx.translate(-camX, -camY);
 
-  // Prontera Field Grass Ground
   ctx.fillStyle = '#5da14e';
   ctx.fillRect(0, 0, WORLD_W, WORLD_H);
 
-  // Subtle Isometric Grid Tiles
   ctx.strokeStyle = 'rgba(255,255,255,0.08)';
   ctx.lineWidth = 1;
   const tile = 80;
@@ -1457,12 +1635,10 @@ function render() {
     ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(WORLD_W, y); ctx.stroke();
   }
 
-  // World Border Fence
   ctx.strokeStyle = '#3f6212';
   ctx.lineWidth = 12;
   ctx.strokeRect(6, 6, WORLD_W - 12, WORLD_H - 12);
 
-  // Field Props
   props.forEach(p => {
     if (p.type === 'flower') {
       ctx.fillStyle = '#fef08a';
@@ -1482,7 +1658,6 @@ function render() {
     }
   });
 
-  // Render Monsters & Characters sorted by Y (2.5D depth)
   const renderables = [];
   monsters.forEach(m => { if (m.alive) renderables.push({ y: m.y, draw: () => drawMonster(m) }); });
   Object.values(remotePlayers).forEach(rp => { renderables.push({ y: rp.y, draw: () => drawCharacter(rp, false) }); });
@@ -1495,7 +1670,6 @@ function render() {
   renderables.sort((a, b) => a.y - b.y);
   renderables.forEach(r => r.draw());
 
-  // Skill Effects
   effects.forEach(ef => {
     const alpha = ef.life / ef.maxLife;
     ctx.save();
@@ -1511,7 +1685,6 @@ function render() {
     ctx.restore();
   });
 
-  // Projectiles
   projectiles.forEach(p => {
     ctx.fillStyle = p.color;
     ctx.beginPath();
@@ -1519,7 +1692,6 @@ function render() {
     ctx.fill();
   });
 
-  // Floating Damage / Heal Numbers
   floatingTexts.forEach(ft => {
     ctx.font = `bold ${ft.size}px Sarabun, sans-serif`;
     ctx.textAlign = 'center';
