@@ -1,0 +1,1546 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Midgard Online — Ragnarok Classic 2.5D Multiplayer</title>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap');
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+  body {
+    background: #141923;
+    font-family: 'Sarabun', Tahoma, sans-serif;
+    overflow: hidden;
+    color: #222;
+  }
+  canvas#gameCanvas {
+    display: block;
+    width: 100vw;
+    height: 100vh;
+    cursor: crosshair;
+  }
+
+  /* RO Classic Window Theme */
+  .ro-window {
+    background: linear-gradient(180deg, #f7f9fc 0%, #e4eaf3 100%);
+    border: 2px solid #4a628a;
+    border-radius: 6px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.45), inset 0 1px 0 #fff;
+    color: #1f2937;
+    font-size: 13px;
+  }
+  .ro-titlebar {
+    background: linear-gradient(180deg, #6b8cc7 0%, #446299 100%);
+    color: #fff;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-bottom: 1px solid #354e7a;
+    border-radius: 4px 4px 0 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    text-shadow: 0 1px 1px rgba(0,0,0,0.5);
+  }
+  .ro-btn {
+    background: linear-gradient(180deg, #ffffff 0%, #dce4f2 100%);
+    border: 1px solid #6b82ab;
+    border-radius: 4px;
+    padding: 4px 10px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    color: #1e293b;
+    cursor: pointer;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.15);
+    transition: all 0.1s;
+  }
+  .ro-btn:hover { background: linear-gradient(180deg, #fff 0%, #c8d6ee 100%); }
+  .ro-btn:active { transform: translateY(1px); }
+  .ro-btn-primary {
+    background: linear-gradient(180deg, #5c88da 0%, #3b63b0 100%);
+    border-color: #2c4c8a;
+    color: #fff;
+  }
+  .ro-btn-primary:hover { background: linear-gradient(180deg, #6d97e6 0%, #4670c2 100%); }
+
+  /* Login Modal */
+  #loginOverlay {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at center, rgba(24,36,58,0.78) 0%, rgba(10,14,22,0.92) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+  }
+  #loginBox {
+    width: 390px;
+    max-width: 94vw;
+  }
+  .login-body { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+  .form-group { display: flex; flex-direction: column; gap: 4px; }
+  .form-group label { font-weight: 700; font-size: 12px; color: #334155; }
+  .ro-input {
+    border: 1px solid #8fa3c4;
+    border-radius: 4px;
+    padding: 7px 10px;
+    font-family: inherit;
+    font-size: 13px;
+    background: #fff;
+    outline: none;
+  }
+  .ro-input:focus { border-color: #3b63b0; box-shadow: 0 0 0 2px rgba(59,99,176,0.2); }
+
+  .job-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  .job-card {
+    border: 1.5px solid #9fb1cf;
+    border-radius: 6px;
+    padding: 8px;
+    background: #fff;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .job-card:hover { border-color: #4a72bd; background: #f4f8ff; }
+  .job-card.selected {
+    border-color: #2f5bb0;
+    background: #e3edff;
+    box-shadow: inset 0 0 0 1px #2f5bb0;
+  }
+  .job-card .j-name { font-weight: 700; font-size: 13px; color: #1e3a8a; }
+  .job-card .j-desc { font-size: 11px; color: #475569; margin-top: 2px; }
+
+  /* HUD Elements */
+  #hudBasic {
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    width: 245px;
+    z-index: 20;
+  }
+  .hud-content { padding: 8px 10px; }
+  .char-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+  .char-name { font-weight: 700; font-size: 14px; color: #0f172a; }
+  .char-job { font-size: 11px; color: #3b63b0; font-weight: 700; }
+  .bar-row { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; font-size: 11px; font-weight: 700; }
+  .bar-label { width: 22px; color: #334155; }
+  .bar-track {
+    flex: 1;
+    height: 12px;
+    background: #cbd5e1;
+    border: 1px solid #64748b;
+    border-radius: 3px;
+    overflow: hidden;
+    position: relative;
+  }
+  .bar-fill { height: 100%; transition: width 0.15s; }
+  .hp-fill { background: linear-gradient(180deg, #4ade80, #16a34a); }
+  .sp-fill { background: linear-gradient(180deg, #60a5fa, #2563eb); }
+  .exp-fill { background: linear-gradient(180deg, #fbbf24, #d97706); }
+  .bar-text {
+    position: absolute;
+    inset: 0;
+    text-align: center;
+    font-size: 10px;
+    line-height: 10px;
+    color: #0f172a;
+    text-shadow: 0 0 2px #fff;
+  }
+  .hud-actions { display: flex; gap: 4px; margin-top: 6px; flex-wrap: wrap; }
+  .hud-actions .ro-btn { flex: 1; padding: 3px 6px; font-size: 11px; }
+
+  /* Room Box */
+  #hudRoom {
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    width: 245px;
+    z-index: 20;
+  }
+  .room-body { padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; }
+  .room-row { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+  .room-code {
+    background: #fff;
+    border: 1px solid #94a3b8;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-family: monospace;
+    font-weight: 700;
+    font-size: 13px;
+    color: #1e3a8a;
+    flex: 1;
+    text-align: center;
+  }
+  .status-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #94a3b8;
+    margin-right: 4px;
+  }
+  .status-dot.online { background: #22c55e; box-shadow: 0 0 5px #22c55e; }
+  .status-dot.connecting { background: #f59e0b; }
+
+  /* Skill Hotbar */
+  #skillBar {
+    position: fixed;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 6px;
+    padding: 6px 10px;
+    z-index: 20;
+  }
+  .skill-slot {
+    width: 54px;
+    height: 54px;
+    background: #1e293b;
+    border: 2px solid #64748b;
+    border-radius: 6px;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    position: relative;
+    font-size: 11px;
+    text-align: center;
+    padding: 2px;
+  }
+  .skill-slot:hover { border-color: #93c5fd; }
+  .skill-slot .key-badge {
+    position: absolute;
+    top: 2px;
+    left: 4px;
+    font-size: 10px;
+    color: #fbbf24;
+    font-weight: 700;
+  }
+  .skill-slot .sp-cost {
+    font-size: 9px;
+    color: #93c5fd;
+  }
+  .cd-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.68);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 13px;
+    color: #fde047;
+    border-radius: 4px;
+  }
+
+  /* Chat Box */
+  #chatBox {
+    position: fixed;
+    bottom: 12px;
+    left: 10px;
+    width: 310px;
+    max-width: 44vw;
+    z-index: 20;
+  }
+  #chatLog {
+    height: 105px;
+    overflow-y: auto;
+    padding: 6px 8px;
+    font-size: 12px;
+    background: rgba(255,255,255,0.88);
+    line-height: 1.35;
+  }
+  .chat-msg { margin-bottom: 2px; word-break: break-word; }
+  .chat-sys { color: #2563eb; font-weight: 600; }
+  .chat-drop { color: #b45309; font-weight: 700; }
+  #chatInputRow {
+    display: flex;
+    border-top: 1px solid #94a3b8;
+  }
+  #chatInput {
+    flex: 1;
+    border: none;
+    padding: 5px 8px;
+    font-family: inherit;
+    font-size: 12px;
+    outline: none;
+    border-radius: 0 0 0 4px;
+  }
+  #chatSendBtn {
+    border: none;
+    border-left: 1px solid #94a3b8;
+    border-radius: 0 0 4px 0;
+    padding: 0 10px;
+  }
+
+  /* Floating Panels (Stats / Inventory) */
+  .side-panel {
+    position: fixed;
+    top: 135px;
+    left: 10px;
+    width: 245px;
+    z-index: 30;
+    display: none;
+  }
+  .panel-body { padding: 8px 10px; }
+  .stat-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 3px 0;
+    border-bottom: 1px dashed #cbd5e1;
+    font-size: 12px;
+  }
+  .inv-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin-top: 6px;
+  }
+  .inv-item {
+    background: #fff;
+    border: 1px solid #94a3b8;
+    border-radius: 4px;
+    padding: 6px 2px;
+    text-align: center;
+    cursor: pointer;
+    font-size: 11px;
+  }
+  .inv-item:hover { border-color: #2563eb; background: #eff6ff; }
+</style>
+</head>
+<body>
+
+<canvas id="gameCanvas"></canvas>
+
+<!-- Login / Character Creation -->
+<div id="loginOverlay">
+  <div id="loginBox" class="ro-window">
+    <div class="ro-titlebar">
+      <span>⚔️ Midgard Online — Ragnarok 2.5D Multiplayer</span>
+      <span>Prontera Field</span>
+    </div>
+    <div class="login-body">
+      <div class="form-group">
+        <label>ชื่อตัวละคร (Character Name)</label>
+        <input id="inputName" class="ro-input" type="text" maxlength="16" placeholder="เช่น NoviceTH, Knight01" />
+      </div>
+
+      <div class="form-group">
+        <label>เลือกอาชีพ (Select Job)</label>
+        <div class="job-grid" id="jobGrid">
+          <div class="job-card selected" data-job="Novice">
+            <div class="j-name">🌱 Novice</div>
+            <div class="j-desc">สมดุล | First Strike, First Aid</div>
+          </div>
+          <div class="job-card" data-job="Swordsman">
+            <div class="j-name">🗡️ Swordsman</div>
+            <div class="j-desc">อึด ตีแรง | Bash, Magnum Break</div>
+          </div>
+          <div class="job-card" data-job="Mage">
+            <div class="j-name">🔮 Mage</div>
+            <div class="j-desc">เวทไกล | Fire Bolt, Frost Nova</div>
+          </div>
+          <div class="job-card" data-job="Archer">
+            <div class="j-name">🏹 Archer</div>
+            <div class="j-desc">ยิงไว | Double Strafe, Arrow Shower</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>รหัสห้องเล่นกับเพื่อน (Room ID)</label>
+        <div style="display:flex; gap:6px;">
+          <input id="inputRoom" class="ro-input" style="flex:1; text-transform:uppercase;" type="text" maxlength="12" placeholder="ว่างไว้ = สร้างห้องใหม่" />
+          <button type="button" id="btnGenRoom" class="ro-btn">สุ่มรหัส</button>
+        </div>
+        <span style="font-size:11px; color:#475569;">* ใส่รหัสห้องเดียวกับเพื่อนเพื่อเจอกันแบบเรียลไทม์ (P2P อัตโนมัติ)</span>
+      </div>
+
+      <button id="btnStartGame" class="ro-btn ro-btn-primary" style="padding:9px; font-size:14px;">เข้าสู่โลก Midgard</button>
+    </div>
+  </div>
+</div>
+
+<!-- Basic Info HUD -->
+<div id="hudBasic" class="ro-window" style="display:none;">
+  <div class="ro-titlebar">
+    <span>Basic Info</span>
+    <span id="hudLv">Base Lv.1</span>
+  </div>
+  <div class="hud-content">
+    <div class="char-header">
+      <span class="char-name" id="hudName">Player</span>
+      <span class="char-job" id="hudJob">Novice</span>
+    </div>
+    <div class="bar-row">
+      <span class="bar-label">HP</span>
+      <div class="bar-track">
+        <div id="barHp" class="bar-fill hp-fill" style="width:100%"></div>
+        <div id="txtHp" class="bar-text">100 / 100</div>
+      </div>
+    </div>
+    <div class="bar-row">
+      <span class="bar-label">SP</span>
+      <div class="bar-track">
+        <div id="barSp" class="bar-fill sp-fill" style="width:100%"></div>
+        <div id="txtSp" class="bar-text">50 / 50</div>
+      </div>
+    </div>
+    <div class="bar-row">
+      <span class="bar-label">EXP</span>
+      <div class="bar-track" style="height:9px;">
+        <div id="barExp" class="bar-fill exp-fill" style="width:0%"></div>
+        <div id="txtExp" class="bar-text" style="font-size:9px; line-height:8px;">0%</div>
+      </div>
+    </div>
+    <div style="font-size:11px; color:#334155; display:flex; justify-content:space-between; margin-top:4px;">
+      <span>Zeny: <b id="hudZeny">0</b> z</span>
+      <span>Stat Pt: <b id="hudStatPt" style="color:#dc2626;">0</b></span>
+    </div>
+    <div class="hud-actions">
+      <button class="ro-btn" onclick="togglePanel('statPanel')">Status (S)</button>
+      <button class="ro-btn" onclick="togglePanel('invPanel')">Item (I)</button>
+      <button class="ro-btn" onclick="usePotion('red')">Red Pot</button>
+    </div>
+  </div>
+</div>
+
+<!-- Room & Multiplayer HUD -->
+<div id="hudRoom" class="ro-window" style="display:none;">
+  <div class="ro-titlebar">
+    <span><span id="netDot" class="status-dot"></span>Party / Room</span>
+    <span id="playerCount">1 คนในห้อง</span>
+  </div>
+  <div class="room-body">
+    <div class="room-row">
+      <div class="room-code" id="displayRoomId">------</div>
+      <button class="ro-btn" id="btnCopyRoom">📋 คัดลอก</button>
+    </div>
+    <div id="netStatusText" style="font-size:11px; color:#475569;">กำลังเชื่อมต่อเครือข่าย...</div>
+  </div>
+</div>
+
+<!-- Status Panel -->
+<div id="statPanel" class="ro-window side-panel">
+  <div class="ro-titlebar">
+    <span>Status</span>
+    <span style="cursor:pointer;" onclick="togglePanel('statPanel')">✖</span>
+  </div>
+  <div class="panel-body">
+    <div class="stat-row"><span>STR (พลังโจมตี)</span><div><b id="stStr">5</b> <button class="ro-btn" style="padding:1px 6px;" onclick="addStat('str')">+</button></div></div>
+    <div class="stat-row"><span>AGI (ความเร็วตี/หลบ)</span><div><b id="stAgi">5</b> <button class="ro-btn" style="padding:1px 6px;" onclick="addStat('agi')">+</button></div></div>
+    <div class="stat-row"><span>VIT (เลือดสูงสุด)</span><div><b id="stVit">5</b> <button class="ro-btn" style="padding:1px 6px;" onclick="addStat('vit')">+</button></div></div>
+    <div class="stat-row"><span>INT (พลังเวท/SP)</span><div><b id="stInt">5</b> <button class="ro-btn" style="padding:1px 6px;" onclick="addStat('int')">+</button></div></div>
+    <div class="stat-row"><span>DEX (แม่นยำ/ธนู)</span><div><b id="stDex">5</b> <button class="ro-btn" style="padding:1px 6px;" onclick="addStat('dex')">+</button></div></div>
+    <div style="font-size:11px; color:#475569; margin-top:6px;">คลิกบนพื้นเพื่อเดิน หรือคลิกมอนสเตอร์เพื่อโจมตีอัตโนมัติ</div>
+  </div>
+</div>
+
+<!-- Inventory Panel -->
+<div id="invPanel" class="ro-window side-panel" style="left:265px;">
+  <div class="ro-titlebar">
+    <span>Inventory (คลิกเพื่อใช้)</span>
+    <span style="cursor:pointer;" onclick="togglePanel('invPanel')">✖</span>
+  </div>
+  <div class="panel-body">
+    <div class="inv-grid" id="invGrid"></div>
+  </div>
+</div>
+
+<!-- Skill Hotbar -->
+<div id="skillBar" class="ro-window" style="display:none;">
+  <div class="skill-slot" onclick="triggerSkill(0)">
+    <span class="key-badge">1</span>
+    <span id="sk0Name">Skill 1</span>
+    <span class="sp-cost" id="sk0Sp">10 SP</span>
+    <div id="sk0Cd" class="cd-overlay" style="display:none;"></div>
+  </div>
+  <div class="skill-slot" onclick="triggerSkill(1)">
+    <span class="key-badge">2</span>
+    <span id="sk1Name">Skill 2</span>
+    <span class="sp-cost" id="sk1Sp">15 SP</span>
+    <div id="sk1Cd" class="cd-overlay" style="display:none;"></div>
+  </div>
+  <div class="skill-slot" onclick="usePotion('red')">
+    <span class="key-badge">3</span>
+    <span>🧪 Red</span>
+    <span class="sp-cost" id="potRedCnt">x5</span>
+  </div>
+  <div class="skill-slot" onclick="usePotion('blue')">
+    <span class="key-badge">4</span>
+    <span>💧 Blue</span>
+    <span class="sp-cost" id="potBlueCnt">x3</span>
+  </div>
+</div>
+
+<!-- Chat Window -->
+<div id="chatBox" class="ro-window" style="display:none;">
+  <div id="chatLog"></div>
+  <div id="chatInputRow">
+    <input id="chatInput" type="text" maxlength="80" placeholder="กด Enter เพื่อพิมพ์แชทกับเพื่อน..." />
+    <button id="chatSendBtn" class="ro-btn">ส่ง</button>
+  </div>
+</div>
+
+<script>
+const canvas = document.getElementById('gameCanvas');
+const ctx = canvas.getContext('2d');
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
+
+// --- Game Config & Job Definitions ---
+const WORLD_W = 2400;
+const WORLD_H = 1800;
+
+const JOBS = {
+  Novice: {
+    color: '#94a3b8', hat: '#f8fafc', range: 65, atkSpeed: 1.1,
+    stats: { str: 6, agi: 6, vit: 6, int: 5, dex: 6 },
+    skills: [
+      { name: 'First Strike', sp: 8, cd: 2.5, type: 'single', mult: 1.8, color: '#fde047' },
+      { name: 'First Aid', sp: 10, cd: 4.0, type: 'heal', mult: 2.5, color: '#4ade80' }
+    ]
+  },
+  Swordsman: {
+    color: '#dc2626', hat: '#fca5a5', range: 70, atkSpeed: 1.2,
+    stats: { str: 10, agi: 5, vit: 9, int: 2, dex: 5 },
+    skills: [
+      { name: 'Bash', sp: 12, cd: 2.2, type: 'single', mult: 2.3, color: '#ef4444' },
+      { name: 'Magnum Break', sp: 22, cd: 5.0, type: 'aoe', radius: 150, mult: 2.0, color: '#f97316' }
+    ]
+  },
+  Mage: {
+    color: '#2563eb', hat: '#93c5fd', range: 230, atkSpeed: 1.0,
+    stats: { str: 2, agi: 4, vit: 4, int: 12, dex: 8 },
+    skills: [
+      { name: 'Fire Bolt', sp: 15, cd: 2.0, type: 'single', mult: 2.6, color: '#f97316' },
+      { name: 'Frost Nova', sp: 25, cd: 5.5, type: 'aoe', radius: 170, mult: 2.1, color: '#38bdf8' }
+    ]
+  },
+  Archer: {
+    color: '#16a34a', hat: '#86efac', range: 260, atkSpeed: 1.45,
+    stats: { str: 4, agi: 9, vit: 4, int: 3, dex: 11 },
+    skills: [
+      { name: 'Double Strafe', sp: 14, cd: 2.0, type: 'single', mult: 2.4, color: '#a3e635' },
+      { name: 'Arrow Shower', sp: 24, cd: 5.0, type: 'aoe', radius: 165, mult: 1.9, color: '#22c55e' }
+    ]
+  }
+};
+
+const MONSTER_TYPES = [
+  { name: 'Poring', hp: 65, atk: 6, exp: 18, zeny: 15, color: '#f472b6', size: 22, speed: 55, card: 'Poring Card (+2 LUK/AGI)' },
+  { name: 'Lunatic', hp: 95, atk: 10, exp: 28, zeny: 24, color: '#f8fafc', size: 23, speed: 75, card: 'Lunatic Card (+2 DEX)' },
+  { name: 'Fabre', hp: 80, atk: 8, exp: 22, zeny: 18, color: '#84cc16', size: 20, speed: 60, card: 'Fabre Card (+2 VIT)' },
+  { name: 'Rocker', hp: 165, atk: 18, exp: 52, zeny: 45, color: '#ca8a04', size: 27, speed: 68, card: 'Rocker Card (+2 STR)' },
+  { name: 'Angeling', hp: 520, atk: 36, exp: 220, zeny: 250, color: '#fbcfe8', size: 34, speed: 82, boss: true, card: 'Angeling Card (All Stats +2)' }
+];
+
+// --- Player & World State ---
+let selectedJob = 'Novice';
+let roomCode = '';
+let gameStarted = false;
+
+const player = {
+  id: 'p_' + Math.random().toString(36).slice(2, 8),
+  name: 'Novice',
+  job: 'Novice',
+  x: 1200,
+  y: 900,
+  tx: 1200,
+  ty: 900,
+  lv: 1,
+  exp: 0,
+  maxExp: 50,
+  hp: 120,
+  maxHp: 120,
+  sp: 50,
+  maxSp: 50,
+  zeny: 100,
+  statPt: 0,
+  stats: { str: 6, agi: 6, vit: 6, int: 5, dex: 6 },
+  targetMobId: null,
+  atkTimer: 0,
+  skillCd: [0, 0],
+  chatBubble: '',
+  chatTimer: 0,
+  inventory: [
+    { id: 'red', name: 'Red Potion', icon: '🧪', count: 5, desc: 'ฟื้นฟู 65 HP' },
+    { id: 'blue', name: 'Blue Potion', icon: '💧', count: 3, desc: 'ฟื้นฟู 40 SP' }
+  ]
+};
+
+let monsters = [];
+let remotePlayers = {}; // peerId -> player state
+let floatingTexts = [];
+let effects = [];
+let projectiles = [];
+
+// Decorations (Trees, Flowers, Stone Paths)
+const props = [];
+for (let i = 0; i < 95; i++) {
+  props.push({
+    x: 100 + Math.random() * (WORLD_W - 200),
+    y: 100 + Math.random() * (WORLD_H - 200),
+    type: Math.random() < 0.45 ? 'tree' : (Math.random() < 0.7 ? 'flower' : 'rock')
+  });
+}
+
+// --- UI Event Setup ---
+document.querySelectorAll('.job-card').forEach(card => {
+  card.addEventListener('click', () => {
+    document.querySelectorAll('.job-card').forEach(c => c.classList.remove('selected'));
+    card.classList.add('selected');
+    selectedJob = card.dataset.job;
+  });
+});
+
+function randomRoomId() {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let res = 'RO-';
+  for (let i = 0; i < 4; i++) res += chars[Math.floor(Math.random() * chars.length)];
+  return res;
+}
+document.getElementById('btnGenRoom').addEventListener('click', () => {
+  document.getElementById('inputRoom').value = randomRoomId();
+});
+
+document.getElementById('btnCopyRoom').addEventListener('click', () => {
+  navigator.clipboard?.writeText(roomCode);
+  addChat('ระบบ', `คัดลอกรหัสห้อง ${roomCode} แล้ว! ส่งให้เพื่อนกรอกเข้าห้องเดียวกันได้เลย`, 'chat-sys');
+});
+
+document.getElementById('btnStartGame').addEventListener('click', () => {
+  const rawName = document.getElementById('inputName').value.trim();
+  player.name = rawName || ('Player_' + Math.floor(100 + Math.random() * 899));
+  player.job = selectedJob;
+  player.stats = { ...JOBS[selectedJob].stats };
+  recalcStats(true);
+
+  const rawRoom = document.getElementById('inputRoom').value.trim().toUpperCase();
+  roomCode = rawRoom || randomRoomId();
+
+  document.getElementById('loginOverlay').style.display = 'none';
+  document.getElementById('hudBasic').style.display = 'block';
+  document.getElementById('hudRoom').style.display = 'block';
+  document.getElementById('skillBar').style.display = 'flex';
+  document.getElementById('chatBox').style.display = 'block';
+
+  document.getElementById('displayRoomId').textContent = roomCode;
+  const sk = JOBS[player.job].skills;
+  document.getElementById('sk0Name').textContent = sk[0].name;
+  document.getElementById('sk0Sp').textContent = sk[0].sp + ' SP';
+  document.getElementById('sk1Name').textContent = sk[1].name;
+  document.getElementById('sk1Sp').textContent = sk[1].sp + ' SP';
+
+  initMonsters();
+  initMultiplayer(roomCode);
+  updateHud();
+  renderInventory();
+  gameStarted = true;
+
+  addChat('ระบบ', `ยินดีต้อนรับ ${player.name} (${player.job}) สู่ Prontera South Field!`, 'chat-sys');
+  addChat('ระบบ', `คลิกพื้นเพื่อเดิน | คลิกมอนสเตอร์เพื่อโจมตี | กดเลข 1-2 ใช้สกิล`, 'chat-sys');
+});
+
+// --- Multiplayer via PeerJS (Host-Client Mesh per Room) ---
+let peer = null;
+let isHost = false;
+let connections = {}; // peerId -> DataConnection
+
+function initMultiplayer(room) {
+  const cleanRoom = room.replace(/[^A-Z0-9-]/g, '');
+  const hostPeerId = 'midgard-ro-host-' + cleanRoom;
+  setNetStatus('connecting', 'กำลังสร้าง/ค้นหาห้อง...');
+
+  peer = new Peer(hostPeerId);
+
+  peer.on('open', (id) => {
+    // Successfully claimed host ID -> We are Room Host!
+    isHost = true;
+    setNetStatus('online', 'คุณเป็นหัวหน้าห้อง (Host) รอเพื่อนเข้า...');
+    updatePlayerCount();
+  });
+
+  peer.on('connection', (conn) => {
+    setupConnection(conn);
+  });
+
+  peer.on('error', (err) => {
+    if (err.type === 'unavailable-id') {
+      // Host already exists -> Connect as Client!
+      isHost = false;
+      peer.destroy();
+      peer = new Peer();
+      peer.on('open', () => {
+        setNetStatus('connecting', 'กำลังเข้าร่วมห้องของเพื่อน...');
+        const conn = peer.connect(hostPeerId, { reliable: true });
+        setupConnection(conn);
+      });
+      peer.on('error', () => {
+        setNetStatus('', 'โหมดออฟไลน์ (เชื่อมต่อเครือข่ายไม่สำเร็จ)');
+      });
+    } else {
+      setNetStatus('', 'โหมดเล่นคนเดียว / รอการเชื่อมต่อ');
+    }
+  });
+}
+
+function setupConnection(conn) {
+  conn.on('open', () => {
+    connections[conn.peer] = conn;
+    setNetStatus('online', isHost ? 'เชื่อมต่อกับเพื่อนในห้องแล้ว!' : 'เชื่อมต่อเข้าห้องสำเร็จ!');
+    sendNetData({ type: 'hello', player: serializePlayer() }, conn);
+    updatePlayerCount();
+  });
+
+  conn.on('data', (data) => {
+    if (!data || !data.type) return;
+
+    if (data.type === 'hello') {
+      remotePlayers[data.player.id] = { ...data.player, lastSeen: Date.now() };
+      addChat('ปาร์ตี้', `${data.player.name} (${data.player.job}) เข้าร่วมแมปแล้ว!`, 'chat-sys');
+      updatePlayerCount();
+      if (isHost) {
+        // Send current monsters and other players to newcomer
+        sendNetData({ type: 'worldSync', monsters, players: getAllPlayersMap() }, conn);
+        broadcastExcept(conn.peer, { type: 'playerUpdate', player: data.player });
+      }
+    } else if (data.type === 'playerUpdate') {
+      remotePlayers[data.player.id] = { ...data.player, lastSeen: Date.now() };
+      updatePlayerCount();
+      if (isHost) broadcastExcept(conn.peer, data);
+    } else if (data.type === 'worldSync' && !isHost) {
+      monsters = data.monsters;
+      Object.values(data.players).forEach(p => {
+        if (p.id !== player.id) remotePlayers[p.id] = { ...p, lastSeen: Date.now() };
+      });
+      updatePlayerCount();
+    } else if (data.type === 'mobSync' && !isHost) {
+      monsters = data.monsters;
+    } else if (data.type === 'hitMob' && isHost) {
+      applyDamageToMob(data.mobId, data.dmg, data.attackerName, data.color);
+    } else if (data.type === 'fx') {
+      spawnVisualEffect(data.x, data.y, data.color, data.radius || 45);
+      if (isHost) broadcastExcept(conn.peer, data);
+    } else if (data.type === 'chat') {
+      addChat(data.name, data.text);
+      if (remotePlayers[data.id]) {
+        remotePlayers[data.id].chatBubble = data.text;
+        remotePlayers[data.id].chatTimer = 4.5;
+      }
+      if (isHost) broadcastExcept(conn.peer, data);
+    }
+  });
+
+  conn.on('close', () => {
+    delete connections[conn.peer];
+    updatePlayerCount();
+  });
+}
+
+function serializePlayer() {
+  return {
+    id: player.id,
+    name: player.name,
+    job: player.job,
+    x: Math.round(player.x),
+    y: Math.round(player.y),
+    lv: player.lv,
+    hp: player.hp,
+    maxHp: player.maxHp,
+    chatBubble: player.chatTimer > 0 ? player.chatBubble : ''
+  };
+}
+
+function getAllPlayersMap() {
+  const map = { [player.id]: serializePlayer() };
+  Object.values(remotePlayers).forEach(rp => { map[rp.id] = rp; });
+  return map;
+}
+
+function sendNetData(payload, specificConn = null) {
+  if (specificConn && specificConn.open) {
+    specificConn.send(payload);
+    return;
+  }
+  Object.values(connections).forEach(c => {
+    if (c.open) c.send(payload);
+  });
+}
+
+function broadcastExcept(excludePeerId, payload) {
+  Object.entries(connections).forEach(([pid, c]) => {
+    if (pid !== excludePeerId && c.open) c.send(payload);
+  });
+}
+
+function setNetStatus(state, text) {
+  const dot = document.getElementById('netDot');
+  dot.className = 'status-dot ' + state;
+  document.getElementById('netStatusText').textContent = text;
+}
+
+function updatePlayerCount() {
+  const count = 1 + Object.keys(remotePlayers).length;
+  document.getElementById('playerCount').textContent = `${count} คนในห้อง`;
+}
+
+// --- Stats, Leveling & Inventory ---
+function recalcStats(fullHeal = false) {
+  player.maxHp = 80 + player.lv * 22 + player.stats.vit * 14;
+  player.maxSp = 30 + player.lv * 8 + player.stats.int * 9;
+  if (fullHeal) {
+    player.hp = player.maxHp;
+    player.sp = player.maxSp;
+  } else {
+    player.hp = Math.min(player.hp, player.maxHp);
+    player.sp = Math.min(player.sp, player.maxSp);
+  }
+}
+
+function addStat(key) {
+  if (player.statPt <= 0) return;
+  player.statPt--;
+  player.stats[key]++;
+  recalcStats(false);
+  updateHud();
+}
+
+function gainExp(amount, zenyGain) {
+  player.exp += amount;
+  player.zeny += zenyGain;
+  while (player.exp >= player.maxExp) {
+    player.exp -= player.maxExp;
+    player.lv++;
+    player.maxExp = Math.floor(player.maxExp * 1.45);
+    player.statPt += 3;
+    recalcStats(true);
+    spawnFloatingText(player.x, player.y - 45, 'LEVEL UP!', '#fde047', 18);
+    spawnVisualEffect(player.x, player.y, '#fde047', 85);
+    addChat('ระบบ', `ยินดีด้วย! คุณเลื่อนระดับเป็น Base Lv.${player.lv} (+3 Stat Points)`, 'chat-sys');
+  }
+  updateHud();
+}
+
+function addItem(itemObj) {
+  const existing = player.inventory.find(i => i.id === itemObj.id);
+  if (existing) existing.count += (itemObj.count || 1);
+  else player.inventory.push({ ...itemObj, count: itemObj.count || 1 });
+  renderInventory();
+  updateHud();
+}
+
+function usePotion(type) {
+  const item = player.inventory.find(i => i.id === type);
+  if (!item || item.count <= 0) return;
+  if (type === 'red' && player.hp < player.maxHp) {
+    item.count--;
+    const heal = 65 + player.stats.vit * 3;
+    player.hp = Math.min(player.maxHp, player.hp + heal);
+    spawnFloatingText(player.x, player.y - 30, `+${heal}`, '#4ade80');
+  } else if (type === 'blue' && player.sp < player.maxSp) {
+    item.count--;
+    const spHeal = 40 + player.stats.int * 2;
+    player.sp = Math.min(player.maxSp, player.sp + spHeal);
+    spawnFloatingText(player.x, player.y - 30, `+${spHeal} SP`, '#60a5fa');
+  }
+  renderInventory();
+  updateHud();
+}
+
+function useInventoryItem(index) {
+  const item = player.inventory[index];
+  if (!item || item.count <= 0) return;
+  if (item.id === 'red' || item.id === 'blue') {
+    usePotion(item.id);
+    return;
+  }
+  if (item.isCard) {
+    item.count--;
+    if (item.count <= 0) player.inventory.splice(index, 1);
+    player.stats.str += 1;
+    player.stats.agi += 1;
+    player.stats.vit += 1;
+    player.stats.int += 1;
+    player.stats.dex += 1;
+    recalcStats(false);
+    spawnVisualEffect(player.x, player.y, '#c084fc', 75);
+    addChat('ระบบ', `ดูดซับพลัง ${item.name} สำเร็จ! All Stats +1 ถาวร`, 'chat-drop');
+    renderInventory();
+    updateHud();
+  }
+}
+
+function renderInventory() {
+  const grid = document.getElementById('invGrid');
+  grid.innerHTML = '';
+  player.inventory.forEach((item, idx) => {
+    if (item.count <= 0) return;
+    const div = document.createElement('div');
+    div.className = 'inv-item';
+    div.title = item.desc;
+    div.innerHTML = `<div style="font-size:18px;">${item.icon}</div><div style="font-weight:700; font-size:10px;">${item.name}</div><div style="color:#475569;">x${item.count}</div>`;
+    div.onclick = () => useInventoryItem(idx);
+    grid.appendChild(div);
+  });
+}
+
+function updateHud() {
+  document.getElementById('hudLv').textContent = `Base Lv.${player.lv}`;
+  document.getElementById('hudName').textContent = player.name;
+  document.getElementById('hudJob').textContent = player.job;
+  document.getElementById('barHp').style.width = `${(player.hp / player.maxHp) * 100}%`;
+  document.getElementById('txtHp').textContent = `${Math.ceil(player.hp)} / ${player.maxHp}`;
+  document.getElementById('barSp').style.width = `${(player.sp / player.maxSp) * 100}%`;
+  document.getElementById('txtSp').textContent = `${Math.ceil(player.sp)} / ${player.maxSp}`;
+  document.getElementById('barExp').style.width = `${(player.exp / player.maxExp) * 100}%`;
+  document.getElementById('txtExp').textContent = `${Math.floor((player.exp / player.maxExp) * 100)}%`;
+  document.getElementById('hudZeny').textContent = player.zeny;
+  document.getElementById('hudStatPt').textContent = player.statPt;
+
+  document.getElementById('stStr').textContent = player.stats.str;
+  document.getElementById('stAgi').textContent = player.stats.agi;
+  document.getElementById('stVit').textContent = player.stats.vit;
+  document.getElementById('stInt').textContent = player.stats.int;
+  document.getElementById('stDex').textContent = player.stats.dex;
+
+  const red = player.inventory.find(i => i.id === 'red');
+  const blue = player.inventory.find(i => i.id === 'blue');
+  document.getElementById('potRedCnt').textContent = 'x' + (red ? red.count : 0);
+  document.getElementById('potBlueCnt').textContent = 'x' + (blue ? blue.count : 0);
+}
+
+function togglePanel(id) {
+  const el = document.getElementById(id);
+  el.style.display = el.style.display === 'block' ? 'none' : 'block';
+}
+
+// --- Monsters & Combat ---
+function initMonsters() {
+  monsters = [];
+  for (let i = 0; i < 24; i++) {
+    spawnMonster(i, i === 0 ? 4 : Math.floor(Math.random() * 4));
+  }
+}
+
+function spawnMonster(id, typeIdx) {
+  const t = MONSTER_TYPES[typeIdx];
+  const x = 180 + Math.random() * (WORLD_W - 360);
+  const y = 180 + Math.random() * (WORLD_H - 360);
+  monsters[id] = {
+    id,
+    typeIdx,
+    name: t.name,
+    x, y,
+    tx: x, ty: y,
+    hp: t.hp,
+    maxHp: t.hp,
+    alive: true,
+    respawnTimer: 0,
+    aiTimer: Math.random() * 3
+  };
+}
+
+function calcPlayerDamage(mult = 1) {
+  const s = player.stats;
+  let base = 12 + s.str * 2.4;
+  if (player.job === 'Mage') base = 14 + s.int * 3.1;
+  if (player.job === 'Archer') base = 13 + s.dex * 2.6 + s.str * 0.8;
+  const variance = 0.88 + Math.random() * 0.24;
+  return Math.max(1, Math.round(base * mult * variance));
+}
+
+function hitMonster(mob, dmg, color = '#ffffff') {
+  if (!mob || !mob.alive) return;
+  spawnFloatingText(mob.x, mob.y - 24, dmg, color, dmg > 45 ? 17 : 14);
+  spawnVisualEffect(mob.x, mob.y, color, 35);
+
+  if (isHost || Object.keys(connections).length === 0) {
+    applyDamageToMob(mob.id, dmg, player.name, color);
+  } else {
+    // Optimistic local visual + send hit to host
+    mob.hp = Math.max(0, mob.hp - dmg);
+    sendNetData({ type: 'hitMob', mobId: mob.id, dmg, attackerName: player.name, color });
+  }
+}
+
+function applyDamageToMob(mobId, dmg, attackerName, color) {
+  const mob = monsters[mobId];
+  if (!mob || !mob.alive) return;
+  mob.hp -= dmg;
+  if (mob.hp <= 0) {
+    mob.hp = 0;
+    mob.alive = false;
+    mob.respawnTimer = MONSTER_TYPES[mob.typeIdx].boss ? 18 : 7;
+    const t = MONSTER_TYPES[mob.typeIdx];
+
+    if (attackerName === player.name) {
+      gainExp(t.exp, t.zeny);
+      if (Math.random() < 0.35) {
+        addItem({ id: 'red', name: 'Red Potion', icon: '🧪', count: 1, desc: 'ฟื้นฟู 65 HP' });
+      }
+      if (Math.random() < (t.boss ? 0.55 : 0.14)) {
+        addItem({ id: 'card_' + t.name, name: t.card, icon: '🃏', count: 1, isCard: true, desc: 'คลิกเพื่อดูดซับพลังการ์ด' });
+        addChat('ดรอปแรร์!', `✨ คุณได้รับ [${t.card}] จาก ${t.name}!`, 'chat-drop');
+      }
+    }
+  }
+}
+
+function triggerSkill(idx) {
+  if (!gameStarted) return;
+  const sk = JOBS[player.job].skills[idx];
+  if (!sk || player.skillCd[idx] > 0) return;
+  if (player.sp < sk.sp) {
+    spawnFloatingText(player.x, player.y - 35, 'SP ไม่พอ!', '#93c5fd', 12);
+    return;
+  }
+
+  if (sk.type === 'heal') {
+    player.sp -= sk.sp;
+    player.skillCd[idx] = sk.cd;
+    const heal = Math.round(35 + player.stats.int * 4 + player.stats.vit * 2);
+    player.hp = Math.min(player.maxHp, player.hp + heal);
+    spawnFloatingText(player.x, player.y - 35, `+${heal}`, '#4ade80', 16);
+    spawnVisualEffect(player.x, player.y, sk.color, 60);
+    sendNetData({ type: 'fx', x: player.x, y: player.y, color: sk.color, radius: 60 });
+    updateHud();
+    return;
+  }
+
+  if (sk.type === 'single') {
+    let target = monsters[player.targetMobId];
+    if (!target || !target.alive) {
+      target = findNearestMonster(player.x, player.y, JOBS[player.job].range + 60);
+    }
+    if (!target) {
+      spawnFloatingText(player.x, player.y - 35, 'ไม่มีเป้าหมาย!', '#fca5a5', 12);
+      return;
+    }
+    player.targetMobId = target.id;
+    player.sp -= sk.sp;
+    player.skillCd[idx] = sk.cd;
+    const dmg = calcPlayerDamage(sk.mult);
+    if (player.job === 'Mage' || player.job === 'Archer') {
+      projectiles.push({ x: player.x, y: player.y, tx: target.x, ty: target.y, color: sk.color, speed: 680 });
+    }
+    hitMonster(target, dmg, sk.color);
+    sendNetData({ type: 'fx', x: target.x, y: target.y, color: sk.color, radius: 50 });
+    updateHud();
+    return;
+  }
+
+  if (sk.type === 'aoe') {
+    player.sp -= sk.sp;
+    player.skillCd[idx] = sk.cd;
+    spawnVisualEffect(player.x, player.y, sk.color, sk.radius);
+    sendNetData({ type: 'fx', x: player.x, y: player.y, color: sk.color, radius: sk.radius });
+    monsters.forEach(m => {
+      if (m.alive && Math.hypot(m.x - player.x, m.y - player.y) <= sk.radius) {
+        hitMonster(m, calcPlayerDamage(sk.mult), sk.color);
+      }
+    });
+    updateHud();
+  }
+}
+
+function findNearestMonster(x, y, maxDist) {
+  let best = null;
+  let bestD = maxDist;
+  monsters.forEach(m => {
+    if (!m.alive) return;
+    const d = Math.hypot(m.x - x, m.y - y);
+    if (d < bestD) { bestD = d; best = m; }
+  });
+  return best;
+}
+
+// --- Input Controls ---
+canvas.addEventListener('pointerdown', (e) => {
+  if (!gameStarted) return;
+  const camX = player.x - canvas.width / 2;
+  const camY = player.y - canvas.height / 2;
+  const wx = Math.max(40, Math.min(WORLD_W - 40, e.clientX + camX));
+  const wy = Math.max(40, Math.min(WORLD_H - 40, e.clientY + camY));
+
+  // Check if clicked a monster
+  let clickedMob = null;
+  for (const m of monsters) {
+    if (!m.alive) continue;
+    const sz = MONSTER_TYPES[m.typeIdx].size + 14;
+    if (Math.hypot(wx - m.x, wy - m.y) <= sz) {
+      clickedMob = m;
+      break;
+    }
+  }
+
+  if (clickedMob) {
+    player.targetMobId = clickedMob.id;
+  } else {
+    player.targetMobId = null;
+    player.tx = wx;
+    player.ty = wy;
+    spawnVisualEffect(wx, wy, '#38bdf8', 18);
+  }
+});
+
+window.addEventListener('keydown', (e) => {
+  if (!gameStarted) return;
+  const chatInput = document.getElementById('chatInput');
+  if (document.activeElement === chatInput) {
+    if (e.key === 'Enter') sendChat();
+    return;
+  }
+  if (e.key === 'Enter') { chatInput.focus(); return; }
+  if (e.key === '1') triggerSkill(0);
+  if (e.key === '2') triggerSkill(1);
+  if (e.key === '3') usePotion('red');
+  if (e.key === '4') usePotion('blue');
+  if (e.key.toLowerCase() === 's') togglePanel('statPanel');
+  if (e.key.toLowerCase() === 'i') togglePanel('invPanel');
+});
+
+document.getElementById('chatSendBtn').addEventListener('click', sendChat);
+function sendChat() {
+  const input = document.getElementById('chatInput');
+  const text = input.value.trim();
+  input.value = '';
+  input.blur();
+  if (!text) return;
+
+  player.chatBubble = text;
+  player.chatTimer = 4.5;
+  addChat(player.name, text);
+  sendNetData({ type: 'chat', id: player.id, name: player.name, text });
+}
+
+function addChat(sender, text, cls = '') {
+  const log = document.getElementById('chatLog');
+  const div = document.createElement('div');
+  div.className = 'chat-msg ' + cls;
+  div.textContent = `${sender}: ${text}`;
+  log.appendChild(div);
+  log.scrollTop = log.scrollHeight;
+}
+
+// --- Visual Effects ---
+function spawnFloatingText(x, y, text, color = '#fff', size = 14) {
+  floatingTexts.push({ x, y, text: String(text), color, size, life: 1.0 });
+}
+function spawnVisualEffect(x, y, color, radius) {
+  effects.push({ x, y, color, radius, life: 0.35, maxLife: 0.35 });
+}
+
+// --- Main Loop ---
+let lastTime = performance.now();
+let netSyncTimer = 0;
+let regenTimer = 0;
+
+function update(dt) {
+  if (!gameStarted) return;
+
+  // Cooldowns & Chat Bubble
+  player.skillCd[0] = Math.max(0, player.skillCd[0] - dt);
+  player.skillCd[1] = Math.max(0, player.skillCd[1] - dt);
+  [0, 1].forEach(i => {
+    const el = document.getElementById(`sk${i}Cd`);
+    if (player.skillCd[i] > 0) {
+      el.style.display = 'flex';
+      el.textContent = player.skillCd[i].toFixed(1);
+    } else {
+      el.style.display = 'none';
+    }
+  });
+
+  if (player.chatTimer > 0) player.chatTimer -= dt;
+
+  // Natural HP/SP Regen
+  regenTimer += dt;
+  if (regenTimer >= 2.5) {
+    regenTimer = 0;
+    if (player.hp < player.maxHp) player.hp = Math.min(player.maxHp, player.hp + 3 + Math.floor(player.stats.vit * 0.5));
+    if (player.sp < player.maxSp) player.sp = Math.min(player.maxSp, player.sp + 2 + Math.floor(player.stats.int * 0.6));
+    updateHud();
+  }
+
+  // Target tracking & Auto-attack
+  const jobCfg = JOBS[player.job];
+  if (player.targetMobId !== null) {
+    const mob = monsters[player.targetMobId];
+    if (!mob || !mob.alive) {
+      player.targetMobId = null;
+    } else {
+      const dist = Math.hypot(mob.x - player.x, mob.y - player.y);
+      if (dist > jobCfg.range) {
+        player.tx = mob.x;
+        player.ty = mob.y;
+      } else {
+        player.tx = player.x;
+        player.ty = player.y;
+        player.atkTimer -= dt;
+        if (player.atkTimer <= 0) {
+          const aspd = jobCfg.atkSpeed + player.stats.agi * 0.04;
+          player.atkTimer = 1 / aspd;
+          if (player.job === 'Mage' || player.job === 'Archer') {
+            projectiles.push({
+              x: player.x, y: player.y, tx: mob.x, ty: mob.y,
+              color: player.job === 'Mage' ? '#60a5fa' : '#fef08a',
+              speed: 620
+            });
+          }
+          hitMonster(mob, calcPlayerDamage(1), '#ffffff');
+        }
+      }
+    }
+  }
+
+  // Player Movement
+  const dx = player.tx - player.x;
+  const dy = player.ty - player.y;
+  const dist = Math.hypot(dx, dy);
+  if (dist > 3) {
+    const moveSpeed = 195 + player.stats.agi * 2.5;
+    const step = Math.min(dist, moveSpeed * dt);
+    player.x += (dx / dist) * step;
+    player.y += (dy / dist) * step;
+  }
+
+  // Monster AI (Host or Solo runs AI)
+  if (isHost || Object.keys(connections).length === 0) {
+    monsters.forEach(m => {
+      if (!m.alive) {
+        m.respawnTimer -= dt;
+        if (m.respawnTimer <= 0) spawnMonster(m.id, m.typeIdx);
+        return;
+      }
+      const t = MONSTER_TYPES[m.typeIdx];
+      m.aiTimer -= dt;
+      if (m.aiTimer <= 0) {
+        m.aiTimer = 2 + Math.random() * 3.5;
+        m.tx = Math.max(80, Math.min(WORLD_W - 80, m.x + (Math.random() - 0.5) * 260));
+        m.ty = Math.max(80, Math.min(WORLD_H - 80, m.y + (Math.random() - 0.5) * 260));
+      }
+      const mdx = m.tx - m.x;
+      const mdy = m.ty - m.y;
+      const mdist = Math.hypot(mdx, mdy);
+      if (mdist > 4) {
+        m.x += (mdx / mdist) * t.speed * dt;
+        m.y += (mdy / mdist) * t.speed * dt;
+      }
+      // Retaliate if damaged and player is close
+      if (m.hp < m.maxHp && Math.hypot(player.x - m.x, player.y - m.y) < 52) {
+        if (Math.random() < dt * 0.85) {
+          const taken = Math.max(1, t.atk - Math.floor(player.stats.vit * 0.6));
+          player.hp = Math.max(1, player.hp - taken);
+          spawnFloatingText(player.x, player.y - 25, `-${taken}`, '#f87171', 13);
+          updateHud();
+        }
+      }
+    });
+  }
+
+  // Projectiles & Effects
+  projectiles.forEach(p => {
+    const pdx = p.tx - p.x;
+    const pdy = p.ty - p.y;
+    const pd = Math.hypot(pdx, pdy);
+    if (pd <= p.speed * dt) {
+      p.done = true;
+    } else {
+      p.x += (pdx / pd) * p.speed * dt;
+      p.y += (pdy / pd) * p.speed * dt;
+    }
+  });
+  projectiles = projectiles.filter(p => !p.done);
+
+  effects.forEach(ef => { ef.life -= dt; });
+  effects = effects.filter(ef => ef.life > 0);
+
+  floatingTexts.forEach(ft => {
+    ft.y -= 36 * dt;
+    ft.life -= dt;
+  });
+  floatingTexts = floatingTexts.filter(ft => ft.life > 0);
+
+  // Network Sync (15 times/sec)
+  netSyncTimer += dt;
+  if (netSyncTimer >= 0.066) {
+    netSyncTimer = 0;
+    sendNetData({ type: 'playerUpdate', player: serializePlayer() });
+    if (isHost && Object.keys(connections).length > 0) {
+      sendNetData({ type: 'mobSync', monsters });
+    }
+    // Prune timed-out remote players
+    const now = Date.now();
+    let changed = false;
+    Object.keys(remotePlayers).forEach(id => {
+      if (now - remotePlayers[id].lastSeen > 8000) {
+        delete remotePlayers[id];
+        changed = true;
+      }
+    });
+    if (changed) updatePlayerCount();
+  }
+}
+
+// --- Rendering (RO Classic 2.5D Aesthetic) ---
+function drawCharacter(ch, isSelf) {
+  const jobStyle = JOBS[ch.job] || JOBS.Novice;
+
+  // Shadow
+  ctx.fillStyle = 'rgba(0,0,0,0.28)';
+  ctx.beginPath();
+  ctx.ellipse(ch.x, ch.y + 16, 15, 7, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Body (Chibi 2.5D Sprite)
+  ctx.fillStyle = jobStyle.color;
+  ctx.beginPath();
+  ctx.roundRect(ch.x - 11, ch.y - 10, 22, 24, 6);
+  ctx.fill();
+  ctx.strokeStyle = '#1e293b';
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+
+  // Head
+  ctx.fillStyle = '#fde68a';
+  ctx.beginPath();
+  ctx.arc(ch.x, ch.y - 19, 12, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+
+  // Hair / Hat
+  ctx.fillStyle = jobStyle.hat;
+  ctx.beginPath();
+  ctx.arc(ch.x, ch.y - 22, 12, Math.PI, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+
+  // Eyes
+  ctx.fillStyle = '#0f172a';
+  ctx.fillRect(ch.x - 5, ch.y - 20, 2.5, 4);
+  ctx.fillRect(ch.x + 2.5, ch.y - 20, 2.5, 4);
+
+  // HP Bar under character
+  const hpPct = Math.max(0, Math.min(1, ch.hp / ch.maxHp));
+  ctx.fillStyle = '#1e293b';
+  ctx.fillRect(ch.x - 22, ch.y + 22, 44, 5);
+  ctx.fillStyle = isSelf ? '#22c55e' : '#38bdf8';
+  ctx.fillRect(ch.x - 21, ch.y + 23, 42 * hpPct, 3);
+
+  // Name & Job tag
+  ctx.font = 'bold 12px Sarabun, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillStyle = 'rgba(15, 23, 42, 0.65)';
+  const label = `${ch.name} [${ch.job}]`;
+  const w = ctx.measureText(label).width + 10;
+  ctx.fillRect(ch.x - w / 2, ch.y + 30, w, 16);
+  ctx.fillStyle = isSelf ? '#fef08a' : '#e0f2fe';
+  ctx.fillText(label, ch.x, ch.y + 42);
+
+  // RO Classic Speech Bubble
+  if (ch.chatBubble) {
+    const msg = `${ch.name} : ${ch.chatBubble}`;
+    ctx.font = '12px Sarabun, sans-serif';
+    const bw = Math.max(80, ctx.measureText(msg).width + 16);
+    const bx = ch.x - bw / 2;
+    const by = ch.y - 62;
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.94)';
+    ctx.strokeStyle = '#334155';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.roundRect(bx, by, bw, 22, 5);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = '#0f172a';
+    ctx.fillText(msg, ch.x, by + 15);
+  }
+}
+
+function drawMonster(m) {
+  if (!m.alive) return;
+  const t = MONSTER_TYPES[m.typeIdx];
+
+  // Target ring
+  if (player.targetMobId === m.id) {
+    ctx.strokeStyle = '#ef4444';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.ellipse(m.x, m.y + t.size * 0.6, t.size + 8, (t.size + 8) * 0.5, 0, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+
+  // Shadow
+  ctx.fillStyle = 'rgba(0,0,0,0.24)';
+  ctx.beginPath();
+  ctx.ellipse(m.x, m.y + t.size * 0.65, t.size * 0.85, t.size * 0.38, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Slime/Monster Blob Body
+  const bounce = Math.sin(performance.now() * 0.006 + m.id) * 2.5;
+  ctx.fillStyle = t.color;
+  ctx.strokeStyle = '#334155';
+  ctx.lineWidth = 1.6;
+  ctx.beginPath();
+  ctx.ellipse(m.x, m.y + bounce, t.size, t.size * 0.82, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+
+  // Angeling Wings
+  if (t.boss) {
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath();
+    ctx.ellipse(m.x - t.size - 6, m.y - 6 + bounce, 12, 6, -0.4, 0, Math.PI * 2);
+    ctx.ellipse(m.x + t.size + 6, m.y - 6 + bounce, 12, 6, 0.4, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+  }
+
+  // Cute Eyes
+  ctx.fillStyle = '#0f172a';
+  ctx.beginPath();
+  ctx.arc(m.x - t.size * 0.32, m.y - 2 + bounce, 2.3, 0, Math.PI * 2);
+  ctx.arc(m.x + t.size * 0.32, m.y - 2 + bounce, 2.3, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Monster HP & Name
+  const hpPct = Math.max(0, m.hp / m.maxHp);
+  ctx.fillStyle = '#1e293b';
+  ctx.fillRect(m.x - 20, m.y + t.size + 6, 40, 4);
+  ctx.fillStyle = '#ef4444';
+  ctx.fillRect(m.x - 19, m.y + t.size + 7, 38 * hpPct, 2);
+
+  ctx.font = '11px Sarabun, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#ffffff';
+  ctx.strokeStyle = 'rgba(0,0,0,0.75)';
+  ctx.lineWidth = 2.5;
+  ctx.strokeText(t.name, m.x, m.y + t.size + 21);
+  ctx.fillText(t.name, m.x, m.y + t.size + 21);
+}
+
+function render() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  const camX = player.x - canvas.width / 2;
+  const camY = player.y - canvas.height / 2;
+
+  ctx.save();
+  ctx.translate(-camX, -camY);
+
+  // Prontera Field Grass Ground
+  ctx.fillStyle = '#5da14e';
+  ctx.fillRect(0, 0, WORLD_W, WORLD_H);
+
+  // Subtle Isometric Grid Tiles
+  ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+  ctx.lineWidth = 1;
+  const tile = 80;
+  for (let x = 0; x <= WORLD_W; x += tile) {
+    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, WORLD_H); ctx.stroke();
+  }
+  for (let y = 0; y <= WORLD_H; y += tile) {
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(WORLD_W, y); ctx.stroke();
+  }
+
+  // World Border Fence
+  ctx.strokeStyle = '#3f6212';
+  ctx.lineWidth = 12;
+  ctx.strokeRect(6, 6, WORLD_W - 12, WORLD_H - 12);
+
+  // Field Props
+  props.forEach(p => {
+    if (p.type === 'flower') {
+      ctx.fillStyle = '#fef08a';
+      ctx.beginPath(); ctx.arc(p.x, p.y, 4, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#f43f5e';
+      ctx.beginPath(); ctx.arc(p.x + 6, p.y + 3, 3.5, 0, Math.PI * 2); ctx.fill();
+    } else if (p.type === 'rock') {
+      ctx.fillStyle = '#94a3b8';
+      ctx.beginPath(); ctx.ellipse(p.x, p.y, 14, 9, 0, 0, Math.PI * 2); ctx.fill();
+    } else {
+      ctx.fillStyle = '#78350f';
+      ctx.fillRect(p.x - 5, p.y - 10, 10, 22);
+      ctx.fillStyle = '#2f6f26';
+      ctx.beginPath(); ctx.arc(p.x, p.y - 24, 24, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#3f8f34';
+      ctx.beginPath(); ctx.arc(p.x - 6, p.y - 28, 16, 0, Math.PI * 2); ctx.fill();
+    }
+  });
+
+  // Render Monsters & Characters sorted by Y (2.5D depth)
+  const renderables = [];
+  monsters.forEach(m => { if (m.alive) renderables.push({ y: m.y, draw: () => drawMonster(m) }); });
+  Object.values(remotePlayers).forEach(rp => { renderables.push({ y: rp.y, draw: () => drawCharacter(rp, false) }); });
+  if (gameStarted) {
+    renderables.push({
+      y: player.y,
+      draw: () => drawCharacter({ ...player, chatBubble: player.chatTimer > 0 ? player.chatBubble : '' }, true)
+    });
+  }
+  renderables.sort((a, b) => a.y - b.y);
+  renderables.forEach(r => r.draw());
+
+  // Skill Effects
+  effects.forEach(ef => {
+    const alpha = ef.life / ef.maxLife;
+    ctx.save();
+    ctx.globalAlpha = alpha * 0.65;
+    ctx.strokeStyle = ef.color;
+    ctx.fillStyle = ef.color;
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.arc(ef.x, ef.y, ef.radius * (1.15 - alpha * 0.35), 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.globalAlpha = alpha * 0.22;
+    ctx.fill();
+    ctx.restore();
+  });
+
+  // Projectiles
+  projectiles.forEach(p => {
+    ctx.fillStyle = p.color;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, 6, 0, Math.PI * 2);
+    ctx.fill();
+  });
+
+  // Floating Damage / Heal Numbers
+  floatingTexts.forEach(ft => {
+    ctx.font = `bold ${ft.size}px Sarabun, sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.strokeStyle = '#0f172a';
+    ctx.lineWidth = 3;
+    ctx.strokeText(ft.text, ft.x, ft.y);
+    ctx.fillStyle = ft.color;
+    ctx.fillText(ft.text, ft.x, ft.y);
+  });
+
+  ctx.restore();
+}
+
+function loop(now) {
+  const dt = Math.min(0.05, (now - lastTime) / 1000);
+  lastTime = now;
+  update(dt);
+  render();
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
